@@ -9,6 +9,9 @@ import type { DiagramData } from "#lib/state/diagramData.svelte.js";
 import { defaultJourneysFilters } from "#lib/state/settingStore.ts";
 import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
 import type { ServerRequestData } from "#lib/api-client/ApiClient.ts";
+import { VahrplanError } from "#lib/VahrplanError.ts";
+import type { Locale } from "#lib/paraglide/runtime.js";
+import { m } from "#lib/paraglide/messages.js";
 
 const journeyApiClient = apiClient("GET", "journey");
 
@@ -103,23 +106,25 @@ function journeyNodesToPathGraph(subJourneys: SubJourney[], depth: number): Tree
 /**
  * determines all sub-stops for an array of sub-journeys
  * @param diagramData the sub-journeys
+ * @param lang
  * @returns the sub-stops with a key
  */
 function getKeyedLocationsFromDiagramData(
 	diagramData: DiagramData,
+	lang: Locale,
 ): KeyedItem<ParsedLocation, number>[] {
 	const columns = diagramData.columns;
 	const locations = columns.map((column) => {
 		const subJourney = column.journeys[0];
 		const startLocation = getBlockStart(subJourney?.blocks[0]);
 		if (startLocation === undefined) {
-			error(404);
+			error(404, m.error_not_found({ lang }), new VahrplanError("NOT_FOUND", lang));
 		}
 		return startLocation;
 	});
 	const lastLocation = getBlockEnd(columns?.at(-1)?.journeys.at(-1)?.blocks.at(-1));
 	if (lastLocation === undefined) {
-		error(404);
+		error(404, m.error_not_found({ lang }), new VahrplanError("NOT_FOUND", lang));
 	}
 	locations.push(lastLocation);
 	return locations.map((location) => {
@@ -129,11 +134,11 @@ function getKeyedLocationsFromDiagramData(
 
 function formDataFromDiagramData(
 	diagramData: DiagramData,
-	{ profileConfig }: ServerRequestData,
+	{ profileConfig, lang }: ServerRequestData,
 ): DisplayedFormData {
 	return {
 		filters: defaultJourneysFilters,
-		locations: getKeyedLocationsFromDiagramData(diagramData),
+		locations: getKeyedLocationsFromDiagramData(diagramData, lang),
 		timeData: {
 			type: "absolute",
 			scrollDirection: "later",
