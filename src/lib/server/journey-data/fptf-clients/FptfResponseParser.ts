@@ -238,7 +238,7 @@ export class FptfResponseParser<
 		return {
 			type: "currentLocation",
 			name: `${leg.line?.name} → ${leg.direction}`,
-			id: JSON.stringify({ type: "location" } as Location),
+			id: JSON.stringify({ type: "location" }),
 			position: {
 				lat: leg.currentLocation.latitude ?? 0,
 				lng: leg.currentLocation.longitude ?? 0,

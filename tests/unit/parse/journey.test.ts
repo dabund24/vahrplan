@@ -1,4 +1,4 @@
-import { beforeAll, expect, test, vi } from "vitest";
+import { expect, test, vi } from "vitest";
 import { berlinToBerlinFernsehturmJourney } from "../fixtures/journeyRealtimeArrivingWalk";
 import { lindauInselToAugsburgJourney } from "../fixtures/journeyRealtimeStartingOnwardJourney";
 import { FptfResponseParser } from "#lib/server/journey-data/fptf-clients/FptfResponseParser.ts";

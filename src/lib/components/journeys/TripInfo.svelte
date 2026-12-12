@@ -84,6 +84,7 @@
 	);
 
 	function showInfoModal(): Promise<void> {
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		return goto("", {
 			shallow: true,
 			state: { [`showTripInfoModal${blockKey}`]: true },

@@ -2,7 +2,7 @@ import { type VahrplanResult, VahrplanSuccess } from "#lib/VahrplanResult.ts";
 import { startLoading, stopLoading } from "#lib/state/loadingStore.ts";
 import { VahrplanError } from "#lib/VahrplanError.ts";
 import { toast } from "#lib/state/toastStore.ts";
-import { json, type RequestEvent, type RouteDefinition } from "@sveltejs/kit";
+import { type RequestEvent, type RouteDefinition } from "@sveltejs/kit";
 import { browser } from "$app/env";
 import { untrack } from "svelte";
 import type { PlausibleProp } from "#lib/api-client/PlausiblePropSettableApiClient.ts";

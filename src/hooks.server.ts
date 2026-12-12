@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { extractLocaleFromUrl, getTextDirection } from "#lib/paraglide/runtime.js";
 import { paraglideMiddleware } from "#lib/paraglide/server.js";
 import { sequence, type Handle } from "@sveltejs/kit/hooks";

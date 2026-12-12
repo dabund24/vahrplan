@@ -76,6 +76,7 @@
 	let modalLeg: LegBlock | undefined = $state();
 	function showLegModal(leg: LegBlock): Promise<void> {
 		modalLeg = { ...leg };
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		return goto("", { shallow: true, state: { showLegModal: true } });
 	}
 

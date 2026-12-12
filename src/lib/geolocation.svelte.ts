@@ -3,7 +3,6 @@ import { get } from "svelte/store";
 import { settings } from "#lib/state/settingStore.ts";
 import { toast } from "#lib/state/toastStore.ts";
 import { startLoading, stopLoading } from "#lib/state/loadingStore.ts";
-import type { Location } from "hafas-client";
 import { SvelteDate } from "svelte/reactivity";
 import type { LocalizedString } from "@inlang/paraglide-js";
 import { m } from "#lib/paraglide/messages.js";
@@ -158,7 +157,7 @@ export function getParsedGeolocation(
 			address: m.current_location(),
 			latitude: position.lat,
 			longitude: position.lng,
-		} as Location),
+		}),
 		position: position,
 		asAt: date,
 	};

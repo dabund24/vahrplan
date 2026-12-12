@@ -11,6 +11,7 @@
 	let { children, showModalKey, title }: Props = $props();
 
 	function handleButtonClick(): Promise<void> {
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		return goto("", { shallow: true, state: { [showModalKey]: true } });
 	}
 </script>

@@ -1,5 +1,4 @@
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
-import { json } from "@sveltejs/kit";
 import { expect, test, vi } from "vitest";
 import { VahrplanSuccess } from "#lib/VahrplanResult.ts";
 import { VahrplanError } from "#lib/VahrplanError.ts";
