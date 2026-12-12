@@ -13,7 +13,7 @@ test("api client success", async () => {
 
 	global.location = { origin: "http://localhost" } as Location;
 	global.fetch = vi.fn(async (_request: RequestInfo | URL, _?: RequestInit) => {
-		return Promise.resolve(json(new VahrplanSuccess(response)));
+		return Promise.resolve(Response.json(new VahrplanSuccess(response)));
 	});
 
 	const result = await client.request(input, {
@@ -35,7 +35,7 @@ test("api client error", async () => {
 
 	global.location = { origin: "http://localhost" } as Location;
 	global.fetch = vi.fn(async (_request: RequestInfo | URL, _?: RequestInit) =>
-		Promise.resolve(json(error)),
+		Promise.resolve(Response.json(error)),
 	);
 
 	const result = await client.request(input, {

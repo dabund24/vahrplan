@@ -110,7 +110,7 @@ export abstract class ApiClient<
 	 */
 	public formatResponse = (content: VahrplanResult<ResT>): Response => {
 		content.throwIfError();
-		const response = json(content, { status: 200 });
+		const response = Response.json(content, { status: 200 });
 		response.headers.set("Cache-Control", `max-age=${this.cacheMaxAge}`);
 		return response;
 	};

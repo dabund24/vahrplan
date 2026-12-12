@@ -22,7 +22,7 @@ const userRateLimiting: Handle = function ({ event, resolve }) {
 		lang,
 	);
 	if (result.isError) {
-		return json(result, { status: result.code });
+		return Response.json(result, { status: result.code });
 	}
 	return result.content;
 };
