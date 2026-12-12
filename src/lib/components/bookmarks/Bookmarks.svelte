@@ -74,25 +74,33 @@
 	</p>
 {/if}
 
-{#snippet bookmarks(bookmarkList: BookmarkList)}
+{#snippet bookmarks(bookmarkList: BookmarkList, bookmarkIdPrefix: string)}
 	<ol class="flex-column">
 		{#each bookmarkList as bookmark, i (bookmark.bookmark.link ?? bookmark.bookmark.id)}
 			<li class="flex-row" transition:scale animate:flip={{ duration: 400 }}>
 				{#if bookmark.type === "diagram"}
-					<DiagramBookmark bookmark={bookmark.bookmark} bookmarkIndex={i} />
+					<DiagramBookmark
+						bookmark={bookmark.bookmark}
+						bookmarkIndex={i}
+						{bookmarkIdPrefix}
+					/>
 				{:else}
-					<JourneyBookmark bookmark={bookmark.bookmark} bookmarkIndex={i} />
+					<JourneyBookmark
+						bookmark={bookmark.bookmark}
+						bookmarkIndex={i}
+						{bookmarkIdPrefix}
+					/>
 				{/if}
 			</li>
 		{/each}
 	</ol>
 {/snippet}
 
-{@render bookmarks(futureBookmarks)}
+{@render bookmarks(futureBookmarks, "future")}
 
 {#if pastBookmarks.length !== 0}
 	<AccordionElement title={m.bookmarks_old()}>
-		{@render bookmarks(pastBookmarks)}
+		{@render bookmarks(pastBookmarks, "past")}
 	</AccordionElement>
 {/if}
 
