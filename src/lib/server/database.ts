@@ -3,12 +3,12 @@ import { hash } from "node:crypto";
 import { createClient } from "redis";
 import { building } from "$app/env";
 
-let valkeyClient: Awaited<ReturnType<typeof createClient>>;
+const valkeyClient = createClient({
+	url: process.env.DATABASE_URL ?? "redis://localhost:6379",
+});
 
 if (!building && process.env.NODE_ENV !== "test") {
-	valkeyClient = await createClient({
-		url: process.env.DATABASE_URL ?? "redis://localhost:6379",
-	}).connect();
+	await valkeyClient.connect();
 }
 
 /**
