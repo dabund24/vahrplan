@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import { getBookmarks } from "$lib/bookmarks.svelte";
-	import ProfileSelectionEntry from "$lib/components/profiles/ProfileSelectionEntry.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import { getBookmarks } from "#lib/bookmarks.svelte.ts";
+	import ProfileSelectionEntry from "#lib/components/profiles/ProfileSelectionEntry.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 	import { flip } from "svelte/animate";
 	import { crossfade } from "svelte/transition";
 	const [send, receive] = crossfade({ duration: 400 });
@@ -15,7 +15,7 @@
 </p>
 
 <ul class="flex-column">
-	{#each page.data.allProfileConfigs.filter( ({ id }) => bookmarks.some(({ id: bookmarkId }) => bookmarkId === id), ) as profileConfig (profileConfig.id)}
+	{#each page.data.allProfileConfigs.filter( ({ id }) => bookmarks.some(({ id: bookmarkId }) => bookmarkId === id) ) as profileConfig (profileConfig.id)}
 		<li
 			class="flex-column padded-top-bottom"
 			aria-current={profileConfig.id === page.data.profileConfig.id}

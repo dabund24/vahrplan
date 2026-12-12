@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { BlockSvgData, SvgData } from "$lib/server/svgData/svgData.server";
+	import type { BlockSvgData, SvgData } from "#lib/server/svgData/svgData.server.ts";
 	import SvgSubJourney from "./SvgSubJourney.svelte";
-	import { getSelectedData } from "$lib/state/selectedData.svelte.js";
-	import type { DiagramData } from "$lib/state/diagramData.svelte.js";
+	import { getSelectedData } from "#lib/state/selectedData.svelte.js";
+	import type { DiagramData } from "#lib/state/diagramData.svelte.js";
 
 	type Props = {
 		columnData: SvgData["columns"][number];

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ParsedLocation } from "$lib/types";
+	import type { ParsedLocation } from "#lib/types.ts";
 	import { draw } from "svelte/transition";
 
 	type Props = {

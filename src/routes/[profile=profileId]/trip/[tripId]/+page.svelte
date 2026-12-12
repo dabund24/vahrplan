@@ -1,16 +1,16 @@
 <script lang="ts">
 	import type { PageProps } from "./$types";
-	import LineNameDirection from "$lib/components/LineNameDirection.svelte";
-	import JourneyDetailsWithMap from "$lib/components/JourneyDetailsWithMap.svelte";
-	import type { SelectedData } from "$lib/state/selectedData.svelte.js";
-	import TripInfo from "$lib/components/journeys/TripInfo.svelte";
-	import IconLeftArrow from "$lib/components/icons/IconLeftArrow.svelte";
-	import IconRefresh from "$lib/components/icons/IconRefresh.svelte";
+	import LineNameDirection from "#lib/components/LineNameDirection.svelte";
+	import JourneyDetailsWithMap from "#lib/components/JourneyDetailsWithMap.svelte";
+	import type { SelectedData } from "#lib/state/selectedData.svelte.js";
+	import TripInfo from "#lib/components/journeys/TripInfo.svelte";
+	import IconLeftArrow from "#lib/components/icons/IconLeftArrow.svelte";
+	import IconRefresh from "#lib/components/icons/IconRefresh.svelte";
 	import { refreshTrip } from "./tripUtils";
-	import IconHome from "$lib/components/icons/IconHome.svelte";
-	import { browser } from "$app/environment";
+	import IconHome from "#lib/components/icons/IconHome.svelte";
+	import { browser } from "$app/env";
 	import { page } from "$app/state";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	const { data }: PageProps = $props();
 
@@ -23,7 +23,6 @@
 	};
 
 	const isShowBackButton = $derived(
-		// @ts-expect-error new navigation api
 		!browser || !("navigation" in window) || navigation.canGoBack,
 	);
 </script>

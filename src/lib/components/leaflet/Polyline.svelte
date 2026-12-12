@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { LegBlock, OnwardJourneyBlock, PopupData, WalkingBlock } from "$lib/types";
+	import type { LegBlock, OnwardJourneyBlock, PopupData, WalkingBlock } from "#lib/types.ts";
 	import L from "leaflet";
 	import { getContext, onDestroy, onMount, setContext } from "svelte";
-	import Popup from "$lib/components/leaflet/Popup.svelte";
+	import Popup from "#lib/components/leaflet/Popup.svelte";
 
 	type Props = { block: LegBlock | WalkingBlock | OnwardJourneyBlock };
 

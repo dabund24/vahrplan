@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { PopupDataStation, TransitData } from "$lib/types";
+	import type { PopupDataStation, TransitData } from "#lib/types.ts";
 	import L from "leaflet";
 	import { getContext, onDestroy, onMount, setContext, type Snippet } from "svelte";
-	import Popup from "$lib/components/leaflet/Popup.svelte";
-	import IconFlashLight from "$lib/components/icons/IconFlashLight.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import Popup from "#lib/components/leaflet/Popup.svelte";
+	import IconFlashLight from "#lib/components/icons/IconFlashLight.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		data: TransitData;

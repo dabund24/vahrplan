@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { type Bookmarks, getBookmarks } from "$lib/bookmarks.svelte";
-	import { dateDifference } from "$lib/util";
-	import DiagramBookmark from "$lib/components/bookmarks/DiagramBookmark.svelte";
-	import JourneyBookmark from "$lib/components/bookmarks/JourneyBookmark.svelte";
+	import { type Bookmarks, getBookmarks } from "#lib/bookmarks.svelte.ts";
+	import { dateDifference } from "#lib/util.ts";
+	import DiagramBookmark from "#lib/components/bookmarks/DiagramBookmark.svelte";
+	import JourneyBookmark from "#lib/components/bookmarks/JourneyBookmark.svelte";
 	import { scale } from "svelte/transition";
 	import { flip } from "svelte/animate";
-	import AccordionElement from "$lib/components/AccordionElement.svelte";
-	import IconBookmark from "$lib/components/icons/IconBookmark.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import AccordionElement from "#lib/components/AccordionElement.svelte";
+	import IconBookmark from "#lib/components/icons/IconBookmark.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 
 	function splitBookmarksByDate<T extends "diagram" | "journey">(
 		bookmarks: Bookmarks[T],

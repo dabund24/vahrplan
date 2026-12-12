@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { dateDifference, dateToString } from "$lib/util.js";
-	import Time from "$lib/components/Time.svelte";
-	import IconStationLocation from "$lib/components/icons/IconStationLocation.svelte";
-	import Duration from "$lib/components/Duration.svelte";
-	import { type Bookmarks } from "$lib/bookmarks.svelte";
-	import BookmarkShell from "$lib/components/bookmarks/BookmarkShell.svelte";
+	import { dateDifference, dateToString } from "#lib/util.js";
+	import Time from "#lib/components/Time.svelte";
+	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
+	import Duration from "#lib/components/Duration.svelte";
+	import { type Bookmarks } from "#lib/bookmarks.svelte.ts";
+	import BookmarkShell from "#lib/components/bookmarks/BookmarkShell.svelte";
 	import { page } from "$app/state";
 
 	type Props = {

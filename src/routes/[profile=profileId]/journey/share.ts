@@ -1,12 +1,12 @@
-import type { Ctx, KeylessDatabaseEntry } from "$lib/types";
-import { toast } from "$lib/state/toastStore";
+import type { Ctx, KeylessDatabaseEntry } from "#lib/types.ts";
+import { toast } from "#lib/state/toastStore.ts";
 import { get } from "svelte/store";
-import { settings } from "$lib/state/settingStore";
-import type { DisplayedJourney } from "$lib/state/displayedJourney.svelte.js";
-import type { SelectedData } from "$lib/state/selectedData.svelte.js";
-import { apiClient } from "$lib/api-client/apiClientFactory";
-import { m } from "$lib/paraglide/messages";
-import { share } from "$lib/share";
+import { settings } from "#lib/state/settingStore.ts";
+import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
+import type { SelectedData } from "#lib/state/selectedData.svelte.js";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
+import { m } from "#lib/paraglide/messages.js";
+import { share } from "#lib/share.ts";
 
 /**
  * shares a journey if no sub-journey is unselected and shows the share dialog if supported.

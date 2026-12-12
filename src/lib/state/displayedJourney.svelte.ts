@@ -6,15 +6,15 @@ import type {
 	ParsedLocation,
 	SubJourney,
 	TransitType,
-} from "$lib/types";
-import { getDiagramData, type DiagramData } from "$lib/state/diagramData.svelte";
-import { getSelectedData, type SelectedData } from "$lib/state/selectedData.svelte";
+} from "#lib/types.ts";
+import { getDiagramData, type DiagramData } from "#lib/state/diagramData.svelte.ts";
+import { getSelectedData, type SelectedData } from "#lib/state/selectedData.svelte.ts";
 import {
 	type DisplayedFormData,
 	getDisplayedFormData,
-} from "$lib/state/displayedFormData.svelte.js";
-import { getMergingBlock } from "$lib/merge";
-import { browser } from "$app/environment";
+} from "#lib/state/displayedFormData.svelte.js";
+import { getMergingBlock } from "#lib/merge.ts";
+import { browser } from "$app/env";
 import { SvelteSet } from "svelte/reactivity";
 
 export type DisplayedJourney = {

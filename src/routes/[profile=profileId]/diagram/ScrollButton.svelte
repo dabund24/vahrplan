@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { scrollDiagramData } from "$lib/state/diagramData.svelte.js";
-	import type { RelativeTimeType } from "$lib/types";
-	import IconUpArrow from "$lib/components/icons/IconUpArrow.svelte";
-	import IconDownArrow from "$lib/components/icons/IconDownArrow.svelte";
-	import { toast } from "$lib/state/toastStore";
-	import { m } from "$lib/paraglide/messages";
+	import { scrollDiagramData } from "#lib/state/diagramData.svelte.js";
+	import type { RelativeTimeType } from "#lib/types.ts";
+	import IconUpArrow from "#lib/components/icons/IconUpArrow.svelte";
+	import IconDownArrow from "#lib/components/icons/IconDownArrow.svelte";
+	import { toast } from "#lib/state/toastStore.ts";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		isClickable: boolean;

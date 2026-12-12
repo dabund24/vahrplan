@@ -1,6 +1,6 @@
-import type { LegBlock, ParsedLocation, Product, TransitType } from "$lib/types";
-import { computeCoordinateX, computeCoordinateY } from "$lib/server/svgData/util";
-import type { SvgPosition } from "$lib/server/svgData/svgData.server";
+import type { LegBlock, ParsedLocation, Product, TransitType } from "#lib/types.ts";
+import { computeCoordinateX, computeCoordinateY } from "#lib/server/svgData/util.ts";
+import type { SvgPosition } from "#lib/server/svgData/svgData.server.ts";
 import {
 	getLocationRepresentative,
 	type LocationEquivalenceSystem,

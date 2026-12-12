@@ -1,18 +1,18 @@
-import { type VahrplanResult, VahrplanSuccess } from "$lib/VahrplanResult";
-import { startLoading, stopLoading } from "$lib/state/loadingStore";
-import { VahrplanError } from "$lib/VahrplanError";
-import { toast } from "$lib/state/toastStore";
-import { json, type RequestEvent, type RouteDefinition } from "@sveltejs/kit";
-import { browser } from "$app/environment";
+import { type VahrplanResult, VahrplanSuccess } from "#lib/VahrplanResult.ts";
+import { startLoading, stopLoading } from "#lib/state/loadingStore.ts";
+import { VahrplanError } from "#lib/VahrplanError.ts";
+import { toast } from "#lib/state/toastStore.ts";
+import { type RequestEvent, type RouteDefinition } from "@sveltejs/kit";
+import { browser } from "$app/env";
 import { untrack } from "svelte";
-import type { PlausibleProp } from "$lib/api-client/PlausiblePropSettableApiClient";
-import type { ProfileId } from "../../params/profileId";
+import type { PlausibleProp } from "#lib/api-client/PlausiblePropSettableApiClient.ts";
+import type { ProfileId } from "../../params.ts";
 import type { ProfileConfig } from "../server/profiles/profile";
-import { DEFAULT_LOCALE, EMPTY_PROFILE } from "$lib/constants";
-import type { Ctx } from "$lib/types";
+import { DEFAULT_LOCALE, EMPTY_PROFILE } from "#lib/constants.ts";
+import type { Ctx } from "#lib/types.ts";
 import type { RouteId } from "$app/types";
-import { extractLocaleFromUrl, type Locale } from "$lib/paraglide/runtime";
-import { m } from "$lib/paraglide/messages";
+import { extractLocaleFromUrl, type Locale } from "#lib/paraglide/runtime.js";
+import { m } from "#lib/paraglide/messages.js";
 
 export type RequestData = {
 	url: URL;
@@ -110,7 +110,7 @@ export abstract class ApiClient<
 	 */
 	public formatResponse = (content: VahrplanResult<ResT>): Response => {
 		content.throwIfError();
-		const response = json(content, { status: 200 });
+		const response = Response.json(content, { status: 200 });
 		response.headers.set("Cache-Control", `max-age=${this.cacheMaxAge}`);
 		return response;
 	};
@@ -151,6 +151,7 @@ export abstract class ApiClient<
 
 		requestInit.method = this.methodType;
 		const lang = extractLocaleFromUrl(url);
+
 		const result = await (
 			fetchFn?.(`${url.pathname}?${url.searchParams.toString()}`) ??
 			fetch(new Request(url, requestInit))

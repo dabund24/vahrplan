@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Time from "$lib/components/Time.svelte";
+	import Time from "#lib/components/Time.svelte";
 
 	type Props = { depth: number };
 

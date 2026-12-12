@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { LegBlock } from "$lib/types";
+	import type { LegBlock } from "#lib/types.ts";
 
 	type Props = {
 		legIconAnchorPrefix: string;

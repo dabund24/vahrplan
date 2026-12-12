@@ -1,38 +1,38 @@
 <script lang="ts">
 	import JourneyDiagram from "./JourneyDiagram.svelte";
 	import MainForm from "../MainForm.svelte";
-	import SplitPane from "$lib/components/splitPane/SplitPane.svelte";
+	import SplitPane from "#lib/components/splitPane/SplitPane.svelte";
 	import JourneyDiagramSkeleton from "./JourneyDiagramSkeleton.svelte";
 	import JourneySummary from "./JourneySummary.svelte";
-	import Journeys from "$lib/components/journeys/Journeys.svelte";
+	import Journeys from "#lib/components/journeys/Journeys.svelte";
 	import { page } from "$app/state";
-	import { browser } from "$app/environment";
+	import { browser } from "$app/env";
 	import { type ComponentProps, type Snippet } from "svelte";
-	import MiniTabs from "$lib/components/MiniTabs.svelte";
-	import IconMap from "$lib/components/icons/IconMap.svelte";
-	import IconJourneyInfo from "$lib/components/icons/IconJourneyInfo.svelte";
-	import { dateToString } from "$lib/util";
-	import { timeToString } from "$lib/util.js";
-	import { settings } from "$lib/state/settingStore";
+	import MiniTabs from "#lib/components/MiniTabs.svelte";
+	import IconMap from "#lib/components/icons/IconMap.svelte";
+	import IconJourneyInfo from "#lib/components/icons/IconJourneyInfo.svelte";
+	import { dateToString } from "#lib/util.ts";
+	import { timeToString } from "#lib/util.js";
+	import { settings } from "#lib/state/settingStore.ts";
 	import JourneyOptions from "../journey/JourneyOptions.svelte";
-	import TicketModal from "$lib/components/TicketModal.svelte";
+	import TicketModal from "#lib/components/TicketModal.svelte";
 	import {
 		getDisplayedFormData,
 		searchDiagram,
 		type DisplayedFormData,
-	} from "$lib/state/displayedFormData.svelte.js";
-	import { getDiagramData } from "$lib/state/diagramData.svelte.js";
-	import { getDisplayedJourney } from "$lib/state/displayedJourney.svelte.js";
+	} from "#lib/state/displayedFormData.svelte.js";
+	import { getDiagramData } from "#lib/state/diagramData.svelte.js";
+	import { getDisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
 	import ScrollButton from "./ScrollButton.svelte";
 	import SvgDiagram from "./SvgDiagram.svelte";
-	import IconTimeAxes from "$lib/components/icons/IconTimeAxes.svelte";
-	import IconHome from "$lib/components/icons/IconHome.svelte";
+	import IconTimeAxes from "#lib/components/icons/IconTimeAxes.svelte";
+	import IconHome from "#lib/components/icons/IconHome.svelte";
 	import SvgDiagramSkeleton from "./SvgDiagramSkeleton.svelte";
-	import ProfileChips from "$lib/components/profiles/ProfileChips.svelte";
-	import { getSelectedData } from "$lib/state/selectedData.svelte.js";
-	import type { JourneyNodesWithRefs } from "$lib/server/journey-data/JourneyDataService";
+	import ProfileChips from "#lib/components/profiles/ProfileChips.svelte";
+	import { getSelectedData } from "#lib/state/selectedData.svelte.js";
+	import type { JourneyNodesWithRefs } from "#lib/server/journey-data/JourneyDataService.ts";
 	import JourneyDiagramDateIndicator from "./JourneyDiagramDateIndicator.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	let displayedFormData = $derived(page.data.formData ?? getDisplayedFormData());
 	const displayedJourney = $derived(getDisplayedJourney());
@@ -104,7 +104,12 @@
 	}
 
 	const diagramTabData: ComponentProps<typeof MiniTabs>["tabs"] = [
-		{ title: m.diagram_standard_view(), icon: schematicIcon, content: schematicTabContent },
+		{
+			title: m.diagram_standard_view(),
+			icon: schematicIcon,
+			content: schematicTabContent,
+		},
+
 		{
 			title: m.diagram_coordinate_system_view(),
 			icon: timeSpaceIcon,
@@ -131,7 +136,9 @@
 		{#if firstDepartureDifferentDate !== undefined}
 			<JourneyDiagramDateIndicator time={firstDepartureDifferentDate} />
 		{/if}
+
 		<JourneyDiagram nodes={tree} {columns} {isNew} />
+
 		<ScrollButton isClickable={(columns[0]?.laterRef ?? "") !== ""} scrollDirection="later" />
 	{:catch err}
 		{err}
@@ -153,7 +160,9 @@
 			isTextHidden={true}
 			scrollDirection="earlier"
 		/>
+
 		<SvgDiagram {svgData} {isNew} formDate={displayedFormData?.timeData.time} />
+
 		<ScrollButton
 			isClickable={(columns[0]?.laterRef ?? "") !== ""}
 			isTextHidden={true}
@@ -218,7 +227,7 @@
 						<IconMap />
 					{/snippet}
 					{#snippet map()}
-						{#await import("$lib/components/leaflet/Leaflet.svelte") then { default: Leaflet }}
+						{#await import("#lib/components/leaflet/Leaflet.svelte") then { default: Leaflet }}
 							<Leaflet {displayedFormData} {displayedJourney} {selectedData} />
 						{/await}
 					{/snippet}

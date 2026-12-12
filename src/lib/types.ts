@@ -1,8 +1,8 @@
 import type { OptionId, PossibleOptionValues, ProfileConfig } from "./server/profiles/profile";
-import type { ProfileId } from "../params/profileId";
-import type { JourneyDataService } from "$lib/server/journey-data/JourneyDataService";
-import type { LineShape } from "$lib/server/journey-data/line-shapes/LineShapeParser";
-import type { Locale } from "$lib/paraglide/runtime";
+import type { JourneyDataService } from "#lib/server/journey-data/JourneyDataService.ts";
+import type { LineShape } from "#lib/server/journey-data/line-shapes/LineShapeParser.ts";
+import type { Locale } from "#lib/paraglide/runtime.js";
+import type { ProfileId } from "../params.ts";
 
 export type KeyedItem<T, K extends number | string> = {
 	value: T;
@@ -11,11 +11,7 @@ export type KeyedItem<T, K extends number | string> = {
 
 // see https://github.com/public-transport/hafas-client/blob/336a9ba115d6a7e6b946349376270907f5c0742c/lib/errors.js
 export type HafasErrorCode =
-	| "ACCESS_DENIED"
-	| "INVALID_REQUEST"
-	| "NOT_FOUND"
-	| "SERVER_ERROR"
-	| "QUOTA_EXCEEDED";
+	"ACCESS_DENIED" | "INVALID_REQUEST" | "NOT_FOUND" | "SERVER_ERROR" | "QUOTA_EXCEEDED";
 
 export type TransitType = "arrival" | "departure";
 
@@ -158,7 +154,7 @@ export type FillerBlock = Exclude<JourneyBlock, DefiningBlock>;
 
 /**
  * When merging two journeys all possibilities are covered by this type.
- * Check out the function {@linkcode getMergingBlock} in `$lib/merge.ts` for all merging possibilities
+ * Check out the function {@linkcode getMergingBlock} in `#lib/merge.ts` for all merging possibilities
  */
 export type AdhesiveBlock = LocationBlock | WalkingBlock | TransferBlock | undefined;
 

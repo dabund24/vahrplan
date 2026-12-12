@@ -1,13 +1,13 @@
 import type { RequestHandler } from "./$types";
 import { buildTree, subJourneyToNodeData } from "./treePlantation.server";
-import { apiClient } from "$lib/api-client/apiClientFactory";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { fetchJourneys } from "./fetchJourneys.server";
-import { VahrplanSuccess } from "$lib/VahrplanResult";
+import { VahrplanSuccess } from "#lib/VahrplanResult.ts";
 import recommendVias from "./viaRecommendations.server";
-import type { DiagramData } from "$lib/state/diagramData.svelte.js";
+import type { DiagramData } from "#lib/state/diagramData.svelte.js";
 import { buildTransferLocationEquivalenceSystemFromSubJourneys } from "./locationRepresentatives.server";
-import { generateSvgData } from "$lib/server/svgData/svgData.server";
-import { journeyDataService } from "$lib/server/profiles/profileRegistry";
+import { generateSvgData } from "#lib/server/svgData/svgData.server.ts";
+import { journeyDataService } from "#lib/server/profiles/profileRegistry.ts";
 
 export const GET: RequestHandler = async function (reqEvent) {
 	const client = apiClient("GET", reqEvent.route.id);

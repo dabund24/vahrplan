@@ -1,6 +1,6 @@
-import { ScopedHafasClientLineShapeParser } from "$lib/server/journey-data/line-shapes/ScopedHafasClientLineShapeParser";
+import { ScopedHafasClientLineShapeParser } from "#lib/server/journey-data/line-shapes/ScopedHafasClientLineShapeParser.ts";
 import type { Line } from "hafas-client";
-import type { LineShape } from "$lib/server/journey-data/line-shapes/LineShapeParser";
+import type { LineShape } from "#lib/server/journey-data/line-shapes/LineShapeParser.ts";
 
 export class SbahnmuenchenLineShapeParser extends ScopedHafasClientLineShapeParser {
 	public constructor() {

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ComponentProps, Snippet } from "svelte";
-	import SingleSelect from "$lib/components/SingleSelect.svelte";
+	import SingleSelect from "#lib/components/SingleSelect.svelte";
 	import type { LocalizedString } from "@inlang/paraglide-js";
 
 	type Props = {

@@ -1,21 +1,21 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import Warning from "$lib/components/Warning.svelte";
-	import { dateToString, timeToString } from "$lib/util.js";
+	import Warning from "#lib/components/Warning.svelte";
+	import { dateToString, timeToString } from "#lib/util.js";
 	import {
 		type DisplayedFormData,
 		getDisplayedFormData,
 		setDisplayedFormData,
-	} from "$lib/state/displayedFormData.svelte.js";
-	import { getSelectedData, setSelectedData } from "$lib/state/selectedData.svelte.js";
-	import { setDiagramData } from "$lib/state/diagramData.svelte.js";
-	import { browser } from "$app/environment";
-	import IconLeftArrow from "$lib/components/icons/IconLeftArrow.svelte";
-	import { apiClient } from "$lib/api-client/apiClientFactory";
-	import JourneyDetailsWithMap from "$lib/components/JourneyDetailsWithMap.svelte";
-	import { getDisplayedJourney } from "$lib/state/displayedJourney.svelte.js";
+	} from "#lib/state/displayedFormData.svelte.js";
+	import { getSelectedData, setSelectedData } from "#lib/state/selectedData.svelte.js";
+	import { setDiagramData } from "#lib/state/diagramData.svelte.js";
+	import { browser } from "$app/env";
+	import IconLeftArrow from "#lib/components/icons/IconLeftArrow.svelte";
+	import { apiClient } from "#lib/api-client/apiClientFactory.ts";
+	import JourneyDetailsWithMap from "#lib/components/JourneyDetailsWithMap.svelte";
+	import { getDisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
 	import JourneyOptions from "./JourneyOptions.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	const diagramApiClient = apiClient("GET", "diagram");
 

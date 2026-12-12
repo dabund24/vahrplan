@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { getDisplayedFormData } from "$lib/state/displayedFormData.svelte.js";
+	import { getDisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
 	import { type ComponentProps } from "svelte";
 	import { shareDiagram } from "./share";
 	import ViaRecommendations from "./ViaRecommendations.svelte";
-	import IconShare from "$lib/components/icons/IconShare.svelte";
-	import { getDiagramData } from "$lib/state/diagramData.svelte.js";
-	import Options from "$lib/components/Options.svelte";
-	import IconStationLocation from "$lib/components/icons/IconStationLocation.svelte";
-	import ResponsiveOptions from "$lib/components/ResponsiveOptions.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import IconShare from "#lib/components/icons/IconShare.svelte";
+	import { getDiagramData } from "#lib/state/diagramData.svelte.js";
+	import Options from "#lib/components/Options.svelte";
+	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
+	import ResponsiveOptions from "#lib/components/ResponsiveOptions.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 
 	const displayedFormData = $derived(getDisplayedFormData());
 	const diagramData = $derived(getDiagramData());

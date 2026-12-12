@@ -1,15 +1,15 @@
-import { ApiClient, type MinimalRequestEvent } from "$lib/api-client/ApiClient";
-import type { Ctx, JourneysFilters, RelativeTimeType, TreeNode } from "$lib/types";
+import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
+import type { Ctx, JourneysFilters, RelativeTimeType, TreeNode } from "#lib/types.ts";
 import type { RequestEvent } from "./$types";
-import { BodySettable } from "$lib/api-client/BodySettableApiClient";
-import { PathParamSettable } from "$lib/api-client/PathParamSettableApiClient";
-import type { DiagramData } from "$lib/state/diagramData.svelte.js";
+import { BodySettable } from "#lib/api-client/BodySettableApiClient.ts";
+import { PathParamSettable } from "#lib/api-client/PathParamSettableApiClient.ts";
+import type { DiagramData } from "#lib/state/diagramData.svelte.js";
 import type { LocationEquivalenceSystem } from "../../locationRepresentativesUtils";
 import type { RecommendedVia } from "../../viaRecommendations.server";
 import {
 	type PlausibleProp,
 	PlausiblePropSettable,
-} from "$lib/api-client/PlausiblePropSettableApiClient";
+} from "#lib/api-client/PlausiblePropSettableApiClient.ts";
 
 type ReqType = {
 	scrollDirection: RelativeTimeType;

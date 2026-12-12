@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { LocationBlock } from "$lib/types";
-	import Time from "$lib/components/Time.svelte";
-	import IconStationLocation from "$lib/components/icons/IconStationLocation.svelte";
-	import { getGeolocationString } from "$lib/geolocation.svelte";
-	import { getDisplayedFormData } from "$lib/state/displayedFormData.svelte.js";
-	import { m } from "$lib/paraglide/messages";
+	import type { LocationBlock } from "#lib/types.ts";
+	import Time from "#lib/components/Time.svelte";
+	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
+	import { getGeolocationString } from "#lib/geolocation.svelte.ts";
+	import { getDisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		block: LocationBlock;

@@ -3,7 +3,7 @@
  */
 
 import { expect, test, vi } from "vitest";
-import { type BookmarkData, type Bookmarks, toggleBookmark } from "$lib/bookmarks.svelte";
+import { type BookmarkData, type Bookmarks, toggleBookmark } from "#lib/bookmarks.svelte.ts";
 import { exampleProfileConfig } from "../../testUtils";
 
 const bookmarkData: BookmarkData<"location"> = {

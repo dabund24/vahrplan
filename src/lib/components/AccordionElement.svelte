@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import IconExpand from "$lib/components/icons/IconExpand.svelte";
+	import IconExpand from "#lib/components/icons/IconExpand.svelte";
 	import type { LocalizedString } from "@inlang/paraglide-js";
 
 	type Props = {

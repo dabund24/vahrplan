@@ -3,7 +3,7 @@
 		PUBLIC_IMPRINT_TOWN,
 		PUBLIC_IMPRINT_STREET,
 		PUBLIC_IMPRINT_EMAIL_ADDRESS,
-	} from "$env/static/public";
+	} from "$app/env/public";
 </script>
 
 <svelte:head>
@@ -114,7 +114,9 @@
 		der Daten vor dem Zugriff durch Dritte ist nicht m&ouml;glich.</p
 	>
 	<h3>Hinweis zur verantwortlichen Stelle</h3>
-	<p>Die verantwortliche Stelle f&uuml;r die Datenverarbeitung auf dieser Website ist:</p>
+
+	<p> Die verantwortliche Stelle f&uuml;r die Datenverarbeitung auf dieser Website ist: </p>
+
 	<p>
 		Daniel Bund<br />
 		{PUBLIC_IMPRINT_STREET}<br />

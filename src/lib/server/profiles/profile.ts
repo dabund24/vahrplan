@@ -1,9 +1,9 @@
-import type { Product } from "$lib/types";
-import type { AssertUniqueTuple, EmptyRecord } from "$lib/utilityTypes";
-import type { ProfileId } from "../../../params/profileId";
-import type { JourneyDataService } from "$lib/server/journey-data/JourneyDataService";
-import { version } from "$app/environment";
-import { type Locale } from "$lib/paraglide/runtime";
+import type { Product } from "#lib/types.ts";
+import type { AssertUniqueTuple, EmptyRecord } from "#lib/utilityTypes.ts";
+import type { JourneyDataService } from "#lib/server/journey-data/JourneyDataService.ts";
+import { version } from "$app/env";
+import { type Locale } from "#lib/paraglide/runtime.js";
+import type { ProfileId } from "../../../params.ts";
 
 type LocaleString = Record<Locale, string>;
 
@@ -36,22 +36,10 @@ export type PossibleOptionValues<T extends OptionId> =
 		? (typeof Profile.availableOptions)[T]["possibleValues"][number]
 		: boolean;
 
-type ProductConfig = {
-	name: LocaleString;
-};
-
-type DisabledNotice = {
-	name: LocaleString;
-};
-
-type InfoLink = {
-	name: LocaleString;
-	url: string;
-};
-
-type NameWithKnownLocale<T extends { name: LocaleString }> = Omit<T, "name"> & {
-	name: string;
-};
+type ProductConfig = { name: LocaleString };
+type DisabledNotice = { name: LocaleString };
+type InfoLink = { name: LocaleString; url: string };
+type NameWithKnownLocale<T extends { name: LocaleString }> = Omit<T, "name"> & { name: string };
 
 export type ProfileConfig = {
 	/** very short identifier used for urls */
@@ -61,9 +49,8 @@ export type ProfileConfig = {
 	lang: Locale;
 	supportedLanguages: Locale[];
 	products: Partial<Record<Product, NameWithKnownLocale<ProductConfig>>>;
-	options: {
-		[K in OptionId]?: NameWithKnownLocale<(typeof Profile.availableOptions)[K]>; // TODO option names are still hard coded!
-	};
+	options: { [K in OptionId]?: NameWithKnownLocale<(typeof Profile.availableOptions)[K]> };
+	// TODO option names are still hard coded!
 	disabledNotice?: NameWithKnownLocale<DisabledNotice>;
 	infoLink?: NameWithKnownLocale<InfoLink>;
 };

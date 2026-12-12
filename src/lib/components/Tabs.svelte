@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SlidingLine from "$lib/components/SlidingLine.svelte";
+	import SlidingLine from "#lib/components/SlidingLine.svelte";
 	import type { Snippet } from "svelte";
 	import type { LocalizedString } from "@inlang/paraglide-js";
 

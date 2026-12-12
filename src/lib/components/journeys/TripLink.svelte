@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { apiClient } from "$lib/api-client/apiClientFactory";
+	import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 	import { page } from "$app/state";
-	import IconRightArrow from "$lib/components/icons/IconRightArrow.svelte";
-	import type { LegBlock } from "$lib/types";
-	import { m } from "$lib/paraglide/messages";
+	import IconRightArrow from "#lib/components/icons/IconRightArrow.svelte";
+	import type { LegBlock } from "#lib/types.ts";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		leg: LegBlock;
@@ -29,7 +29,7 @@
 	);
 </script>
 
-<a {href} data-sveltekit-preload-data="off" class="flex-row hoverable hoverable--visible">
+<a {href} data-sveltekit-preload-data="false" class="flex-row hoverable hoverable--visible">
 	{m.journey_full_trip()}
 	<IconRightArrow />
 </a>

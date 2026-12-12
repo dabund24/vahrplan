@@ -1,6 +1,6 @@
 import type { ProfileConfig } from "./server/profiles/profile";
-import type { Locale } from "$lib/paraglide/runtime";
-import type { ProfileId } from "../params/profileId";
+import type { Locale } from "#lib/paraglide/runtime.js";
+import type { ProfileId } from "../params.ts";
 
 export const YEAR_IN_SECONDS = 31_536_000;
 export const DAY_IN_SECONDS = 86400;

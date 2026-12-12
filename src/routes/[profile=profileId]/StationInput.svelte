@@ -1,15 +1,15 @@
 <script lang="ts">
-	import type { ParsedLocation } from "$lib/types";
-	import IconStationLocation from "$lib/components/icons/IconStationLocation.svelte";
-	import IconClearInput from "$lib/components/icons/IconClearInput.svelte";
-	import { apiClient } from "$lib/api-client/apiClientFactory";
+	import type { ParsedLocation } from "#lib/types.ts";
+	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
+	import IconClearInput from "#lib/components/icons/IconClearInput.svelte";
+	import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 	import { flip } from "svelte/animate";
-	import BookmarkToggle from "$lib/components/bookmarks/BookmarkToggle.svelte";
-	import { getBookmarks } from "$lib/bookmarks.svelte.js";
-	import IconBookmark from "$lib/components/icons/IconBookmark.svelte";
-	import { getParsedGeolocation } from "$lib/geolocation.svelte.js";
+	import BookmarkToggle from "#lib/components/bookmarks/BookmarkToggle.svelte";
+	import { getBookmarks } from "#lib/bookmarks.svelte.js";
+	import IconBookmark from "#lib/components/icons/IconBookmark.svelte";
+	import { getParsedGeolocation } from "#lib/geolocation.svelte.js";
 	import { page } from "$app/state";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		selectedLocation: ParsedLocation | undefined;

@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { type KeyedItem, type ParsedLocation, type RelativeTimeType } from "$lib/types.js";
-	import { dateToInputDate, valueIsDefined } from "$lib/util.js";
-	import { settings } from "$lib/state/settingStore";
-	import SingleSelect from "$lib/components/SingleSelect.svelte";
+	import { type KeyedItem, type ParsedLocation, type RelativeTimeType } from "#lib/types.js";
+	import { dateToInputDate, valueIsDefined } from "#lib/util.js";
+	import { settings } from "#lib/state/settingStore.ts";
+	import SingleSelect from "#lib/components/SingleSelect.svelte";
 	import { get } from "svelte/store";
-	import { toast } from "$lib/state/toastStore";
-	import { getCurrentGeolocation } from "$lib/geolocation.svelte.js";
+	import { toast } from "#lib/state/toastStore.ts";
+	import { getCurrentGeolocation } from "#lib/geolocation.svelte.js";
 	import FilterModal from "./FilterModal.svelte";
-	import { searchDiagram, type DisplayedFormData } from "$lib/state/displayedFormData.svelte.js";
+	import { searchDiagram, type DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
 	import MainStationInputs from "./MainStationInputs.svelte";
 	import { SvelteDate } from "svelte/reactivity";
 	import { page } from "$app/state";
 	import { untrack } from "svelte";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		initialFormData?: DisplayedFormData;

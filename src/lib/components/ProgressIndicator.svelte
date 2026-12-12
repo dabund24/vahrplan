@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onDestroy, onMount, type Snippet } from "svelte";
-	import { browser } from "$app/environment";
+	import { browser } from "$app/env";
 
 	type Props = {
 		departureTime: number; // Unix timestamp of departure

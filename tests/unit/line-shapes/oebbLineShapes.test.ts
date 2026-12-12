@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { OebbLineShapeParser } from "$lib/server/profiles/profile-implementations/oebb/OebbLineShapeParser";
+import { OebbLineShapeParser } from "#lib/server/profiles/profile-implementations/oebb/OebbLineShapeParser.ts";
 
 const lineShapeParser = new OebbLineShapeParser();
 

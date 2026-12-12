@@ -1,7 +1,9 @@
 import { expect, test, vi } from "vitest";
-import { apiClient } from "$lib/api-client/apiClientFactory";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { apiClientParseFormatTest, apiClientPlausibleTest } from "./testApiClientUtils";
 import { exampleProfileConfig } from "../../testUtils";
+
+vi.mock("$app/env", () => ({ browser: true }));
 
 const route = "journey/shorturl/[shortJourneyId]";
 const client = apiClient("GET", route);
@@ -29,8 +31,6 @@ test(`GET ${route} api client non-api url parsing`, () => {
 
 test(`GET ${route} api client plausible`, async () => {
 	input = "fkjewfenjsg";
-	vi.mock("$app/environment", () => ({ browser: true }));
-
 	await apiClientPlausibleTest(client, input, {
 		goal: "GET /api/journey/shorturl/[shortJourneyId]",
 		props: {},

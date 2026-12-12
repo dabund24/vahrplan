@@ -1,6 +1,6 @@
 import { writable } from "svelte/store";
-import { browser } from "$app/environment";
-import type { JourneysFilters, Product } from "$lib/types";
+import { browser } from "$app/env";
+import type { JourneysFilters, Product } from "#lib/types.ts";
 import type { Profile } from "../server/profiles/profile";
 
 export type Settings = {
@@ -33,7 +33,9 @@ const defaultProducts: Record<Product, true> = {
 };
 
 const defaultOptions: {
-	[K in keyof typeof Profile.availableOptions]: (typeof Profile.availableOptions)[K]["defaultValue"];
+	[
+		K in keyof typeof Profile.availableOptions
+	]: (typeof Profile.availableOptions)[K]["defaultValue"];
 } = {
 	bike: false,
 	accessible: false,

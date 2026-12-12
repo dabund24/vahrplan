@@ -1,9 +1,9 @@
 import { type GetDiagramApiClient } from "../getClient";
-import type { Ctx, KeylessDatabaseEntry } from "$lib/types";
+import type { Ctx, KeylessDatabaseEntry } from "#lib/types.ts";
 import type { RequestEvent } from "./$types";
-import { BodySettable } from "$lib/api-client/BodySettableApiClient";
-import { ApiClient, type MinimalRequestEvent } from "$lib/api-client/ApiClient";
-import { YEAR_IN_SECONDS } from "$lib/constants";
+import { BodySettable } from "#lib/api-client/BodySettableApiClient.ts";
+import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
+import { YEAR_IN_SECONDS } from "#lib/constants.ts";
 
 type ReqType = KeylessDatabaseEntry<
 	GetDiagramApiClient extends ApiClient<infer ReqT, infer _A, infer _B, infer _C> ? ReqT : never

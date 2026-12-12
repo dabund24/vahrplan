@@ -1,5 +1,5 @@
-import { toast } from "$lib/state/toastStore";
-import { m } from "$lib/paraglide/messages";
+import { toast } from "#lib/state/toastStore.ts";
+import { m } from "#lib/paraglide/messages.js";
 
 export function share(title: string, url: string): Promise<void> {
 	if (navigator.canShare?.({ title, url }) === true) {

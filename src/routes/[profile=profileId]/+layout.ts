@@ -1,7 +1,7 @@
 import type { LayoutLoad } from "./$types";
-import { apiClient } from "$lib/api-client/apiClientFactory";
-import { DEFAULT_LOCALE, EMPTY_PROFILE } from "$lib/constants";
-import { extractLocaleFromUrl, localizeUrl } from "$lib/paraglide/runtime";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
+import { DEFAULT_LOCALE, EMPTY_PROFILE } from "#lib/constants.ts";
+import { extractLocaleFromUrl, localizeUrl } from "#lib/paraglide/runtime.js";
 import { redirect } from "@sveltejs/kit";
 
 export const load: LayoutLoad = async ({ params: { profile }, fetch, url }) => {

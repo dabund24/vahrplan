@@ -1,6 +1,8 @@
-import { apiClient } from "$lib/api-client/apiClientFactory";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { test, vi } from "vitest";
 import { apiClientParseFormatTest, apiClientPlausibleTest } from "./testApiClientUtils";
+
+vi.mock("$app/env", () => ({ browser: true }));
 
 const route = "diagram/scroll/[scrollDirection]";
 const client = apiClient("POST", route);
@@ -96,8 +98,6 @@ test(`POST ${route} api client parsing and formatting`, async () => {
 });
 
 test(`POST ${route} api client plausible`, async () => {
-	vi.mock("$app/environment", () => ({ browser: true }));
-
 	await apiClientPlausibleTest(client, input, {
 		goal: "POST /api/diagram/scroll/[scrollDirection]",
 		props: { viaCount: 0 },

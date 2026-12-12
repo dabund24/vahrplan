@@ -1,5 +1,5 @@
 import type { LocalizedString } from "@inlang/paraglide-js";
-import type { Locale } from "$lib/paraglide/runtime";
+import type { Locale } from "#lib/paraglide/runtime.js";
 
 export type ServerNews = {
 	id: string;

@@ -1,6 +1,6 @@
-import { type VahrplanResult, VahrplanSuccess } from "$lib/VahrplanResult";
-import { VahrplanError } from "$lib/VahrplanError";
-import type { Locale } from "$lib/paraglide/runtime";
+import { type VahrplanResult, VahrplanSuccess } from "#lib/VahrplanResult.ts";
+import { VahrplanError } from "#lib/VahrplanError.ts";
+import type { Locale } from "#lib/paraglide/runtime.js";
 
 /**
  * A utility class allowing to rate-limit access to a limited resource

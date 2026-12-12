@@ -1,5 +1,5 @@
 <script lang="ts">
-	import IconInfo from "$lib/components/icons/IconInfo.svelte";
+	import IconInfo from "#lib/components/icons/IconInfo.svelte";
 	import type { Snippet } from "svelte";
 
 	type Props = { color?: string; children: Snippet };

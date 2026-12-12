@@ -1,9 +1,13 @@
-import { beforeAll, expect, test, vi } from "vitest";
+import { expect, test, vi } from "vitest";
 import { berlinToBerlinFernsehturmJourney } from "../fixtures/journeyRealtimeArrivingWalk";
 import { lindauInselToAugsburgJourney } from "../fixtures/journeyRealtimeStartingOnwardJourney";
-import { FptfResponseParser } from "$lib/server/journey-data/fptf-clients/FptfResponseParser";
-import { DbnavLineShapeParser } from "$lib/server/profiles/profile-implementations/dbnav/DbnavLineShapeParser";
-import { DbnavTicketUrlParser } from "$lib/server/profiles/profile-implementations/dbnav/DbnavTicketUrlParser";
+import { FptfResponseParser } from "#lib/server/journey-data/fptf-clients/FptfResponseParser.ts";
+import { DbnavLineShapeParser } from "#lib/server/profiles/profile-implementations/dbnav/DbnavLineShapeParser.ts";
+import { DbnavTicketUrlParser } from "#lib/server/profiles/profile-implementations/dbnav/DbnavTicketUrlParser.ts";
+
+vi.mock("$app/server", () => ({
+	read: (): object => ({ text: () => "" }),
+}));
 
 const berlinToBerlinFernsehturmExpected = {
 	refreshToken:
@@ -624,12 +628,6 @@ const lindauInselToAugsburgExpected = {
 		url: "https://www.bahn.de/buchung/start?so=Lindau-Insel&zo=Augsburg+Hbf&soid=O%3DLindau-Insel&zoid=O%3DAugsburg+Hbf&cbs=true&hd=Fri+May+30+2025+14%3A50%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29&gh=%C2%B6HKI%C2%B6TF%24A%3D1%40O%3DLindau-Insel%40X%3D9680465%40Y%3D47544343%40L%3D8000230%40a%3D128%40%24A%3D1%40O%3DLindau-Reutin%40X%3D9703289%40Y%3D47552388%40L%3D8003693%40a%3D128%40%24202505301650%24202505301710%24%24%241%24%24%24%24%24%24%C2%A7T%24A%3D1%40O%3DLindau-Reutin%40X%3D9703289%40Y%3D47552388%40L%3D8003693%40a%3D128%40%24A%3D1%40O%3DBuchloe%40X%3D10716221%40Y%3D48033725%40L%3D8000057%40a%3D128%40%24202505301710%24202505301823%24ECE++195%24%241%24%24%24%24%24%24%C2%A7T%24A%3D1%40O%3DBuchloe%40X%3D10716221%40Y%3D48033725%40L%3D8000057%40a%3D128%40%24A%3D1%40O%3DAugsburg+Hbf%40X%3D10885568%40Y%3D48365444%40L%3D8000013%40a%3D128%40%24202505301838%24202505301909%24BRB62785%24%241%24%24%24%24%24%24#sts=true",
 	},
 };
-
-beforeAll(() => {
-	vi.mock("$app/server", () => ({
-		read: (): object => ({ text: () => "" }),
-	}));
-});
 
 const parser = new FptfResponseParser({
 	lineShapeParser: new DbnavLineShapeParser(),

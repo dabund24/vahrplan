@@ -1,13 +1,13 @@
-import type { KeylessDatabaseEntry } from "$lib/types";
-import type { DisplayedFormData } from "$lib/state/displayedFormData.svelte.js";
-import { toast } from "$lib/state/toastStore";
-import { settings } from "$lib/state/settingStore";
+import type { KeylessDatabaseEntry } from "#lib/types.ts";
+import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+import { toast } from "#lib/state/toastStore.ts";
+import { settings } from "#lib/state/settingStore.ts";
 import { get } from "svelte/store";
-import { apiClient } from "$lib/api-client/apiClientFactory";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { page } from "$app/state";
-import { deLocalizeHref } from "$lib/paraglide/runtime";
-import { m } from "$lib/paraglide/messages";
-import { share } from "$lib/share";
+import { deLocalizeHref } from "#lib/paraglide/runtime.js";
+import { m } from "#lib/paraglide/messages.js";
+import { share } from "#lib/share.ts";
 
 /**
  * shares a diagram and shows the share dialog if supported.

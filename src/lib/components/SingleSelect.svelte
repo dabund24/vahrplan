@@ -1,5 +1,5 @@
 <script lang="ts" generics="T extends 'text' | 'icon'">
-	import SlidingLine from "$lib/components/SlidingLine.svelte";
+	import SlidingLine from "#lib/components/SlidingLine.svelte";
 	import type { Snippet } from "svelte";
 
 	type Props = { selected: number } & (T extends "text"

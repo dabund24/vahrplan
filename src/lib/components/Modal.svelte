@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Header from "$lib/components/Header.svelte";
+	import Header from "#lib/components/Header.svelte";
 	import type { Snippet } from "svelte";
-	import IconClose from "$lib/components/icons/IconClose.svelte";
+	import IconClose from "#lib/components/icons/IconClose.svelte";
 	import { page } from "$app/state";
 	import type { LocalizedString } from "@inlang/paraglide-js";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		title: LocalizedString | Snippet;

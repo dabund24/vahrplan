@@ -1,14 +1,14 @@
-import { Profile } from "$lib/server/profiles/profile";
+import { Profile } from "#lib/server/profiles/profile.ts";
 import {
 	FptfDataService,
 	type FptfOptionId,
-} from "$lib/server/journey-data/fptf-clients/FptfDataService";
+} from "#lib/server/journey-data/fptf-clients/FptfDataService.ts";
 // @ts-expect-error missing motis-fptf-client types
 import { createClient } from "@motis-project/motis-fptf-client";
 // @ts-expect-error missing motis-fptf-client types
 import { profile } from "@motis-project/motis-fptf-client/p/transitous";
 import type { HafasClient } from "hafas-client";
-import { TransitousLineShapeParser } from "$lib/server/profiles/profile-implementations/transitous/TransitousLineShapeParser";
+import { TransitousLineShapeParser } from "#lib/server/profiles/profile-implementations/transitous/TransitousLineShapeParser.ts";
 
 export class TransitousProfile extends Profile<
 	"transitous",

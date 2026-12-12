@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { BvgLineShapeParser } from "$lib/server/profiles/profile-implementations/bvg/BvgLineShapeParser";
+import { BvgLineShapeParser } from "#lib/server/profiles/profile-implementations/bvg/BvgLineShapeParser.ts";
 
 const lineShapeParser = new BvgLineShapeParser();
 

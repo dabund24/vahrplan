@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import IconPencil from "$lib/components/icons/IconPencil.svelte";
-	import Modal from "$lib/components/Modal.svelte";
-	import ModalToggle from "$lib/components/ModalToggle.svelte";
-	import ProfileSelection from "$lib/components/profiles/ProfileSelection.svelte";
-	import { getBookmarks } from "$lib/bookmarks.svelte";
-	import Warning from "$lib/components/Warning.svelte";
+	import IconPencil from "#lib/components/icons/IconPencil.svelte";
+	import Modal from "#lib/components/Modal.svelte";
+	import ModalToggle from "#lib/components/ModalToggle.svelte";
+	import ProfileSelection from "#lib/components/profiles/ProfileSelection.svelte";
+	import { getBookmarks } from "#lib/bookmarks.svelte.ts";
+	import Warning from "#lib/components/Warning.svelte";
 	import { scale } from "svelte/transition";
 	import { flip } from "svelte/animate";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	const bookmarkedProfiles = $derived(
 		getBookmarks("profile").filter(({ id }) => page.data.profileConfig.id !== id),

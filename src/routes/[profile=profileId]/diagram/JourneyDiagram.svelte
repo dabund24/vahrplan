@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { TreeNode } from "$lib/types";
+	import type { TreeNode } from "#lib/types.ts";
 	import JourneyDiagram from "./JourneyDiagram.svelte";
 	import JourneyDiagramElement from "./JourneyDiagramElement.svelte";
-	import type { JourneyNodesWithRefs } from "$lib/server/journey-data/JourneyDataService";
-	import type { DiagramData } from "$lib/state/diagramData.svelte.js";
+	import type { JourneyNodesWithRefs } from "#lib/server/journey-data/JourneyDataService.ts";
+	import type { DiagramData } from "#lib/state/diagramData.svelte.js";
 
 	type Props = {
 		columns: JourneyNodesWithRefs[];

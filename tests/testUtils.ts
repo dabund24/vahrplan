@@ -1,4 +1,4 @@
-import type { ProfileConfig } from "$lib/server/profiles/profile";
+import type { ProfileConfig } from "#lib/server/profiles/profile.ts";
 
 export const exampleProfileConfig: ProfileConfig = {
 	name: "Beispiel",

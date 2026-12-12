@@ -1,10 +1,10 @@
 import { Profile } from "../profile";
-import { JourneyDataService } from "$lib/server/journey-data/JourneyDataService";
-import { VahrplanError } from "$lib/VahrplanError";
-import { JourneyDataRequestFormatter } from "$lib/server/journey-data/JourneyDataRequestFormatter";
-import { FptfResponseParser } from "$lib/server/journey-data/fptf-clients/FptfResponseParser";
-import { DbnavLineShapeParser } from "$lib/server/profiles/profile-implementations/dbnav/DbnavLineShapeParser";
-import { DEFAULT_LOCALE } from "$lib/constants";
+import { JourneyDataService } from "#lib/server/journey-data/JourneyDataService.ts";
+import { VahrplanError } from "#lib/VahrplanError.ts";
+import { JourneyDataRequestFormatter } from "#lib/server/journey-data/JourneyDataRequestFormatter.ts";
+import { FptfResponseParser } from "#lib/server/journey-data/fptf-clients/FptfResponseParser.ts";
+import { DbnavLineShapeParser } from "#lib/server/profiles/profile-implementations/dbnav/DbnavLineShapeParser.ts";
+import { DEFAULT_LOCALE } from "#lib/constants.ts";
 
 /**
  * used as a fallback if no profile is set yet

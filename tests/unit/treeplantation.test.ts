@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import type { TransitType } from "$lib/types";
+import type { TransitType } from "#lib/types.ts";
 import {
 	buildTree,
 	unfoldTree,

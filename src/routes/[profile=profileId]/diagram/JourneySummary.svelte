@@ -1,32 +1,32 @@
 <script lang="ts">
 	import { scale } from "svelte/transition";
 	import { flip } from "svelte/animate";
-	import type { JourneyBlock, LegBlock, ParsedTime } from "$lib/types.js";
-	import Time from "$lib/components/Time.svelte";
-	import Modal from "$lib/components/Modal.svelte";
-	import LegRegular from "$lib/components/journeys/LegRegular.svelte";
+	import type { JourneyBlock, LegBlock, ParsedTime } from "#lib/types.js";
+	import Time from "#lib/components/Time.svelte";
+	import Modal from "#lib/components/Modal.svelte";
+	import LegRegular from "#lib/components/journeys/LegRegular.svelte";
 	import SummaryStationIcon from "./SummaryStationIcon.svelte";
-	import { dateDifference } from "$lib/util";
-	import Duration from "$lib/components/Duration.svelte";
-	import DateDuration from "$lib/components/DateDuration.svelte";
-	import { pushState } from "$app/navigation";
-	import Warning from "$lib/components/Warning.svelte";
+	import { dateDifference } from "#lib/util.ts";
+	import Duration from "#lib/components/Duration.svelte";
+	import DateDuration from "#lib/components/DateDuration.svelte";
+	import { goto } from "$app/navigation";
+	import Warning from "#lib/components/Warning.svelte";
 	import { type Snippet } from "svelte";
-	import IconRightArrow from "$lib/components/icons/IconRightArrow.svelte";
-	import { getGeolocationString } from "$lib/geolocation.svelte.js";
-	import TrainProgressIndicator from "$lib/components/TrainProgressIndicator.svelte";
-	import { getSelectedData } from "$lib/state/selectedData.svelte.js";
+	import IconRightArrow from "#lib/components/icons/IconRightArrow.svelte";
+	import { getGeolocationString } from "#lib/geolocation.svelte.js";
+	import TrainProgressIndicator from "#lib/components/TrainProgressIndicator.svelte";
+	import { getSelectedData } from "#lib/state/selectedData.svelte.js";
 	import {
 		type DisplayedJourney,
 		getDisplayedJourney,
-	} from "$lib/state/displayedJourney.svelte.js";
-	import { getDiagramData } from "$lib/state/diagramData.svelte.js";
-	import { apiClient } from "$lib/api-client/apiClientFactory";
-	import LineNameDirection from "$lib/components/LineNameDirection.svelte";
+	} from "#lib/state/displayedJourney.svelte.js";
+	import { getDiagramData } from "#lib/state/diagramData.svelte.js";
+	import { apiClient } from "#lib/api-client/apiClientFactory.ts";
+	import LineNameDirection from "#lib/components/LineNameDirection.svelte";
 	import SvgTransferStations from "./SvgTransferStations.svelte";
 	import DiagramOptions from "./DiagramOptions.svelte";
 	import { page } from "$app/state";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		miniTabsSnippet: Snippet;
@@ -74,11 +74,10 @@
 	let pressedStationId = $state(0);
 
 	let modalLeg: LegBlock | undefined = $state();
-	function showLegModal(leg: LegBlock): void {
+	function showLegModal(leg: LegBlock): Promise<void> {
 		modalLeg = { ...leg };
-		pushState("", {
-			showLegModal: true,
-		});
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
+		return goto("", { shallow: true, state: { showLegModal: true } });
 	}
 
 	const areStopovers = $derived(computeAreStopovers(displayedJourney));
@@ -153,7 +152,7 @@
 										locationIndex={i}
 										isDisplayedLocation={false}
 										bind:pressedStationId
-									></SummaryStationIcon>
+									/>
 								</div>
 							{/each}
 						</div>

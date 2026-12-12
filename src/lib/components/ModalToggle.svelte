@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { pushState } from "$app/navigation";
+	import { goto } from "$app/navigation";
 
 	type Props = {
 		children: Snippet;
@@ -10,10 +10,9 @@
 
 	let { children, showModalKey, title }: Props = $props();
 
-	function handleButtonClick(): void {
-		pushState("", {
-			[showModalKey]: true,
-		});
+	function handleButtonClick(): Promise<void> {
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
+		return goto("", { shallow: true, state: { [showModalKey]: true } });
 	}
 </script>
 

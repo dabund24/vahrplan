@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ParsedTime } from "$lib/types";
-	import { timeToString } from "$lib/util.js";
+	import type { ParsedTime } from "#lib/types.ts";
+	import { timeToString } from "#lib/util.js";
 
 	type Props = {
 		time: ParsedTime;

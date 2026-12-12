@@ -1,10 +1,10 @@
-import type { Product } from "$lib/types";
-import { JourneyDataRequestFormatter } from "$lib/server/journey-data/JourneyDataRequestFormatter";
-import type { JourneyDataService } from "$lib/server/journey-data/JourneyDataService";
+import type { Product } from "#lib/types.ts";
+import { JourneyDataRequestFormatter } from "#lib/server/journey-data/JourneyDataRequestFormatter.ts";
+import type { JourneyDataService } from "#lib/server/journey-data/JourneyDataService.ts";
 import type {
 	FptfDataService,
 	FptfOptionId,
-} from "$lib/server/journey-data/fptf-clients/FptfDataService";
+} from "#lib/server/journey-data/fptf-clients/FptfDataService.ts";
 import type {
 	JourneysOptions as FptfJourneysOptions,
 	Location,
@@ -16,7 +16,7 @@ import type {
 	TripOptions,
 } from "hafas-client";
 import type { PossibleOptionValues } from "../../profiles/profile";
-import type { Locale } from "$lib/paraglide/runtime";
+import type { Locale } from "#lib/paraglide/runtime.js";
 
 export class FptfRequestFormatter<ProductT extends Product> extends JourneyDataRequestFormatter<
 	ProductT,

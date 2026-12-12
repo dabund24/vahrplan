@@ -3,20 +3,22 @@
 /// <reference lib="esnext" />
 /// <reference lib="webworker" />
 
-const sw = /** @type { ServiceWorkerGlobalScope } */ (/** @type { unknown } */ (self));
+const sw = /** @type { ServiceWorkerGlobalScope } */ self;
 
-import { build, files, version } from "$service-worker";
+import { version } from "$app/env";
+import { asset } from "$app/paths";
+import { immutable, assets } from "$app/manifest";
 
 // Create a unique cache name for this deployment
 const CACHE = `cache-${version}`;
 
 const ASSETS = [
-	...build, // the app itself
-	...files, // everything in `static`
+	...immutable.map((entry) => entry.path), // the app itself
+	...assets.map((entry) => asset(entry.path)), // everything in `static`
 ];
 
 sw.addEventListener("message", (event) => {
-	if (event.data === "skipWaiting") return skipWaiting();
+	if (event.data === "skipWaiting") return sw.skipWaiting();
 });
 
 sw.addEventListener("install", (event) => {
@@ -58,7 +60,7 @@ sw.addEventListener("fetch", (event) => {
 		}
 
 		// check if resource is in cache
-		const cachedResponse = await cache.match(event.request);
+		const cachedResponse = await cache.match(event.request, { ignoreSearch: true });
 		if (cachedResponse) {
 			// resource was found in cache, don't consult server
 			return cachedResponse;
@@ -89,11 +91,13 @@ sw.addEventListener("fetch", (event) => {
  * @returns {boolean} `true` if caching is preferred to be handled by the service worker, `false` if the node server decides on caching
  */
 function urlIsCachedByServiceWorker(url) {
-	return !(
-		(
+	return (
+		url.includes("__data.json") || // paraglide
+		!(
 			url.includes("/api/") || // api requests are always handled by the server
 			url.includes("/diagram?") || // loading diagrams with data includes api requests, so they are handled by the server
-			url.includes("/journey/")
-		) // loading a specific journey includes an api request, so it's handled by the server
+			url.includes("/journey?") || // loading a specific journey includes an api request, so it's handled by the server
+			url.includes("/trip/") // loading a specific trip includes an api request, so it's handled by the server
+		)
 	);
 }

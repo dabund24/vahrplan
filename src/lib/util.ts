@@ -7,9 +7,9 @@ import type {
 	KeyedItem,
 	TransitType,
 	ParsedTime,
-} from "$lib/types";
-import { MINUTE_IN_MS } from "$lib/constants";
-import type { Locale } from "$lib/paraglide/runtime";
+} from "#lib/types.ts";
+import { MINUTE_IN_MS } from "#lib/constants.ts";
+import type { Locale } from "#lib/paraglide/runtime.js";
 
 export function isDefined<T>(arg: T | undefined): arg is T {
 	return arg !== undefined;

@@ -1,20 +1,20 @@
 <script lang="ts">
-	import type { Route } from "$lib/components/navbar/util";
-	import IconDrawer from "$lib/components/icons/IconDrawer.svelte";
-	import MobileNavbarItem from "$lib/components/navbar/MobileNavbarItem.svelte";
-	import IconLogo from "$lib/components/icons/IconLogo.svelte";
-	import IconDetails from "$lib/components/icons/IconDetails.svelte";
-	import IconSettings from "$lib/components/icons/IconSettings.svelte";
-	import IconAbout from "$lib/components/icons/IconAbout.svelte";
-	import IconBookmarkLarge from "$lib/components/icons/IconBookmarkLarge.svelte";
+	import type { Route } from "#lib/components/navbar/util.ts";
+	import IconDrawer from "#lib/components/icons/IconDrawer.svelte";
+	import MobileNavbarItem from "#lib/components/navbar/MobileNavbarItem.svelte";
+	import IconLogo from "#lib/components/icons/IconLogo.svelte";
+	import IconDetails from "#lib/components/icons/IconDetails.svelte";
+	import IconSettings from "#lib/components/icons/IconSettings.svelte";
+	import IconAbout from "#lib/components/icons/IconAbout.svelte";
+	import IconBookmarkLarge from "#lib/components/icons/IconBookmarkLarge.svelte";
 	import { beforeNavigate } from "$app/navigation";
-	import IconJourneySelection from "$lib/components/icons/IconJourneySelection.svelte";
+	import IconJourneySelection from "#lib/components/icons/IconJourneySelection.svelte";
 	import { page } from "$app/state";
 	import { basePath } from "../../../routes/[profile=profileId]/basePath.svelte";
-	import IconDataOrigin from "$lib/components/icons/IconDataOrigin.svelte";
-	import IconTrip from "$lib/components/icons/IconTrip.svelte";
-	import { browser } from "$app/environment";
-	import { m } from "$lib/paraglide/messages";
+	import IconDataOrigin from "#lib/components/icons/IconDataOrigin.svelte";
+	import IconTrip from "#lib/components/icons/IconTrip.svelte";
+	import { browser } from "$app/env";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		currentRoute: Route | null;

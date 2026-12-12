@@ -1,12 +1,12 @@
-import { Profile } from "$lib/server/profiles/profile";
+import { Profile } from "#lib/server/profiles/profile.ts";
 import {
 	FptfDataService,
 	type FptfOptionId,
-} from "$lib/server/journey-data/fptf-clients/FptfDataService";
+} from "#lib/server/journey-data/fptf-clients/FptfDataService.ts";
 import { createClient } from "hafas-client";
 import { profile } from "hafas-client/p/oebb";
-import { OebbTicketUrlParser } from "$lib/server/profiles/profile-implementations/oebb/OebbTicketUrlParser";
-import { OebbLineShapeParser } from "$lib/server/profiles/profile-implementations/oebb/OebbLineShapeParser";
+import { OebbTicketUrlParser } from "#lib/server/profiles/profile-implementations/oebb/OebbTicketUrlParser.ts";
+import { OebbLineShapeParser } from "#lib/server/profiles/profile-implementations/oebb/OebbLineShapeParser.ts";
 
 export class OebbProfile extends Profile<
 	"oebb",

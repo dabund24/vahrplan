@@ -1,14 +1,14 @@
 <script lang="ts">
-	import type { ProfileConfig } from "$lib/server/profiles/profile";
-	import BookmarkToggle from "$lib/components/bookmarks/BookmarkToggle.svelte";
-	import IconRightArrow from "$lib/components/icons/IconRightArrow.svelte";
+	import type { ProfileConfig } from "#lib/server/profiles/profile.ts";
+	import BookmarkToggle from "#lib/components/bookmarks/BookmarkToggle.svelte";
+	import IconRightArrow from "#lib/components/icons/IconRightArrow.svelte";
 	import { page } from "$app/state";
-	import IconCheckmark from "$lib/components/icons/IconCheckmark.svelte";
+	import IconCheckmark from "#lib/components/icons/IconCheckmark.svelte";
 	import { goto } from "$app/navigation";
-	import { toast } from "$lib/state/toastStore";
-	import Warning from "$lib/components/Warning.svelte";
+	import { toast } from "#lib/state/toastStore.ts";
+	import Warning from "#lib/components/Warning.svelte";
 	import { resolve } from "$app/paths";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		profileConfig: ProfileConfig;
@@ -28,7 +28,7 @@
 			return;
 		}
 		if (profileConfig.id !== page.data.profileConfig.id) {
-			void goto(resolve(`/${page.data.lang}/${profileConfig.id}`));
+			void goto(resolve(`${page.data.lang}/${profileConfig.id}`));
 		} else {
 			history.back();
 		}

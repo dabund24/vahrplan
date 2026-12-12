@@ -1,5 +1,5 @@
-import type { SvgData } from "$lib/server/svgData/svgData.server";
-import { HOUR_IN_MINUTES } from "$lib/constants";
+import type { SvgData } from "#lib/server/svgData/svgData.server.ts";
+import { HOUR_IN_MINUTES } from "#lib/constants.ts";
 
 export function computeTimeMarksData(
 	minTime: number,

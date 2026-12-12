@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { journeyDataService } from "$lib/server/profiles/profileRegistry";
+import { journeyDataService } from "#lib/server/profiles/profileRegistry.ts";
 import type { HafasClient, Journeys } from "hafas-client";
 import { bvgScrollParsedRes } from "./bvgScroll-parsedRes";
 import { bvgScrollFormattedReq } from "./bvgScroll-formattedReq";
@@ -8,21 +8,18 @@ import { bvgScrollRawRes } from "./bvgScroll-rawRes";
 vi.mock("$app/server", () => ({
 	read: (): object => ({ text: () => "" }),
 }));
+vi.mock("hafas-client", () => {
+	return {
+		createClient: (): Pick<HafasClient, "journeys"> => ({
+			journeys(...params): Promise<Journeys> {
+				expect(params, "request was formatted incorrectly").toEqual(bvgScrollFormattedReq);
+				return Promise.resolve(bvgScrollRawRes);
+			},
+		}),
+	};
+});
 
 test("fptf data service scroll", async () => {
-	vi.mock("hafas-client", () => {
-		return {
-			createClient: (): Pick<HafasClient, "journeys"> => ({
-				journeys(...params): Promise<Journeys> {
-					expect(params, "request was formatted incorrectly").toEqual(
-						bvgScrollFormattedReq,
-					);
-					return Promise.resolve(bvgScrollRawRes);
-				},
-			}),
-		};
-	});
-
 	const dataService = journeyDataService("bvg", "de");
 	const res = await dataService.journeys(
 		{ from: "900003201", to: "900260009" },

@@ -1,7 +1,7 @@
-import type { ProfileId } from "../../params/profileId";
-import type { Page } from "@sveltejs/kit";
-import { type Locale } from "$lib/paraglide/runtime";
-import { DEFAULT_PROFILE } from "$lib/constants";
+import type { Page } from "$app/state";
+import type { ProfileId } from "../../params.ts";
+import { type Locale } from "#lib/paraglide/runtime.js";
+import { DEFAULT_PROFILE } from "#lib/constants.ts";
 
 export function basePath(page: Page): `/${Locale}/${ProfileId}` {
 	const lang = page.data.lang;

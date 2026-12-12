@@ -1,15 +1,15 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import IconJourneyInfo from "$lib/components/icons/IconJourneyInfo.svelte";
-	import Journeys from "$lib/components/journeys/Journeys.svelte";
-	import MiniTabs from "$lib/components/MiniTabs.svelte";
-	import TicketModal from "$lib/components/TicketModal.svelte";
-	import IconMap from "$lib/components/icons/IconMap.svelte";
-	import { settings } from "$lib/state/settingStore";
-	import type { DisplayedJourney } from "$lib/state/displayedJourney.svelte";
-	import type { SelectedData } from "$lib/state/selectedData.svelte";
-	import type { DisplayedFormData } from "$lib/state/displayedFormData.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import IconJourneyInfo from "#lib/components/icons/IconJourneyInfo.svelte";
+	import Journeys from "#lib/components/journeys/Journeys.svelte";
+	import MiniTabs from "#lib/components/MiniTabs.svelte";
+	import TicketModal from "#lib/components/TicketModal.svelte";
+	import IconMap from "#lib/components/icons/IconMap.svelte";
+	import { settings } from "#lib/state/settingStore.ts";
+	import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
+	import type { SelectedData } from "#lib/state/selectedData.svelte.ts";
+	import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.ts";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		header: Snippet;
@@ -47,7 +47,7 @@
 	<Journeys {displayedJourney} {selectedData} {isCompact} />
 {/snippet}
 {#snippet map()}
-	{#await import("$lib/components/leaflet/Leaflet.svelte") then { default: Leaflet }}
+	{#await import("#lib/components/leaflet/Leaflet.svelte") then { default: Leaflet }}
 		<Leaflet {displayedFormData} {displayedJourney} {selectedData} />
 	{/await}
 {/snippet}

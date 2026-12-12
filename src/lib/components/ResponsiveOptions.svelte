@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { ComponentProps } from "svelte";
-	import Options from "$lib/components/Options.svelte";
-	import ModalToggle from "$lib/components/ModalToggle.svelte";
-	import BookmarkToggle from "$lib/components/bookmarks/BookmarkToggle.svelte";
+	import Options from "#lib/components/Options.svelte";
+	import ModalToggle from "#lib/components/ModalToggle.svelte";
+	import BookmarkToggle from "#lib/components/bookmarks/BookmarkToggle.svelte";
 
 	type Props = ComponentProps<typeof Options>;
 

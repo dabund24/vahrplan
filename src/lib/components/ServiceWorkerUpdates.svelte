@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { browser } from "$app/environment";
-	import StaticToast from "$lib/components/StaticToast.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import { browser } from "$app/env";
+	import StaticToast from "#lib/components/StaticToast.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 
 	let isUpdatable = $state(false);
 	let updateFn: () => void = $state(() => void {}); // the function to run when user clicks "update"

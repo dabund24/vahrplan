@@ -1,11 +1,11 @@
 <script lang="ts">
-	import Modal from "$lib/components/Modal.svelte";
-	import IconStationLocation from "$lib/components/icons/IconStationLocation.svelte";
-	import { type ParsedLocation } from "$lib/types";
-	import { getDisplayedFormData } from "$lib/state/displayedFormData.svelte.js";
-	import { getDisplayedJourney } from "$lib/state/displayedJourney.svelte";
+	import Modal from "#lib/components/Modal.svelte";
+	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
+	import { type ParsedLocation } from "#lib/types.ts";
+	import { getDisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+	import { getDisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
 	import { page } from "$app/state";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	const displayedFormData = $derived(getDisplayedFormData());
 	let locations = $derived(displayedFormData?.locations.map((l) => l.value) ?? []);

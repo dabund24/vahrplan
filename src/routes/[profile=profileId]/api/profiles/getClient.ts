@@ -1,10 +1,10 @@
-import { ApiClient, type MinimalRequestEvent } from "$lib/api-client/ApiClient";
-import { DAY_IN_SECONDS, DEFAULT_LOCALE } from "$lib/constants";
-import { PathParamSettable } from "$lib/api-client/PathParamSettableApiClient";
+import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
+import { DAY_IN_SECONDS, DEFAULT_LOCALE } from "#lib/constants.ts";
+import { PathParamSettable } from "#lib/api-client/PathParamSettableApiClient.ts";
 import type { RequestEvent } from "./$types";
-import type { Ctx } from "$lib/types";
-import type { ProfileConfig } from "$lib/server/profiles/profile";
-import { extractLocaleFromUrl, type Locale } from "$lib/paraglide/runtime";
+import type { Ctx } from "#lib/types.ts";
+import type { ProfileConfig } from "#lib/server/profiles/profile.ts";
+import { extractLocaleFromUrl, type Locale } from "#lib/paraglide/runtime.js";
 
 type ReqType = {
 	lang: Locale;

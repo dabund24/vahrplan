@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { onMount, type Snippet } from "svelte";
 	import { constrain } from "./utils";
-	import type { Length } from "$lib/components/splitPane/types";
+	import type { Length } from "#lib/components/splitPane/types.ts";
 
 	type Props = {
 		id?: string;

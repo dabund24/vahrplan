@@ -1,14 +1,14 @@
 <script lang="ts" generics="T extends BookmarkType">
-	import IconBookmark from "$lib/components/icons/IconBookmark.svelte";
+	import IconBookmark from "#lib/components/icons/IconBookmark.svelte";
 	import {
 		type BookmarkData,
 		bookmarkToString,
 		type BookmarkType,
 		getIsBookmarked,
 		toggleBookmark,
-	} from "$lib/bookmarks.svelte";
+	} from "#lib/bookmarks.svelte.ts";
 	import { page } from "$app/state";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		type: T;

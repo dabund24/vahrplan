@@ -2,7 +2,7 @@ import type { Line } from "hafas-client";
 import {
 	type LineShape,
 	LineShapeParser,
-} from "$lib/server/journey-data/line-shapes/LineShapeParser";
+} from "#lib/server/journey-data/line-shapes/LineShapeParser.ts";
 
 export class OebbLineShapeParser extends LineShapeParser<Line> {
 	private readonly matchIdInfixWithShortOperatorName: [string, string][] = [

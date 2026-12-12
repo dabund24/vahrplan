@@ -1,8 +1,8 @@
 import type { RequestHandler } from "./$types";
-import { apiClient } from "$lib/api-client/apiClientFactory";
-import { journeyDataService } from "$lib/server/profiles/profileRegistry";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
+import { journeyDataService } from "#lib/server/profiles/profileRegistry.ts";
 import type { GetTripApiClient } from "./getClient";
-import type { LegBlock, Trip } from "$lib/types";
+import type { LegBlock, Trip } from "#lib/types.ts";
 
 export const GET: RequestHandler = async function (reqEvent) {
 	const client = apiClient("GET", reqEvent.route.id);

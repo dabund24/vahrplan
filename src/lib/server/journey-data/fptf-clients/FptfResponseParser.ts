@@ -1,4 +1,4 @@
-import { JourneyDataResponseParser } from "$lib/server/journey-data/JourneyDataResponseParser";
+import { JourneyDataResponseParser } from "#lib/server/journey-data/JourneyDataResponseParser.ts";
 import type {
 	JourneyBlock,
 	LegBlock,
@@ -13,15 +13,15 @@ import type {
 	TransitData,
 	TransitType,
 	WalkingBlock,
-} from "$lib/types";
+} from "#lib/types.ts";
 import type {
 	FptfDataService,
 	FptfDataServiceConfig,
-} from "$lib/server/journey-data/fptf-clients/FptfDataService";
-import type { LineShapeParser } from "$lib/server/journey-data/line-shapes/LineShapeParser";
-import type { TicketUrlParser } from "$lib/server/journey-data/TicketUrlParser";
-import type { UnpackedVahrplanResult } from "$lib/VahrplanResult";
-import { dateDifference, getFirstAndLastTime } from "$lib/util";
+} from "#lib/server/journey-data/fptf-clients/FptfDataService.ts";
+import type { LineShapeParser } from "#lib/server/journey-data/line-shapes/LineShapeParser.ts";
+import type { TicketUrlParser } from "#lib/server/journey-data/TicketUrlParser.ts";
+import type { UnpackedVahrplanResult } from "#lib/VahrplanResult.ts";
+import { dateDifference, getFirstAndLastTime } from "#lib/util.ts";
 import type {
 	FeatureCollection,
 	Journey,
@@ -32,7 +32,7 @@ import type {
 	Stop,
 	StopOver,
 } from "hafas-client";
-import { transferToBlock } from "$lib/merge";
+import { transferToBlock } from "#lib/merge.ts";
 
 type FptfResponseFormatterConfig<ProductT extends Product> = Pick<
 	FptfDataServiceConfig<ProductT>,
@@ -238,7 +238,7 @@ export class FptfResponseParser<
 		return {
 			type: "currentLocation",
 			name: `${leg.line?.name} → ${leg.direction}`,
-			id: JSON.stringify({ type: "location" } as Location),
+			id: JSON.stringify({ type: "location" }),
 			position: {
 				lat: leg.currentLocation.latitude ?? 0,
 				lng: leg.currentLocation.longitude ?? 0,

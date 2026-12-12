@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Product } from "$lib/types";
-	import { settings } from "$lib/state/settingStore";
+	import type { Product } from "#lib/types.ts";
+	import { settings } from "#lib/state/settingStore.ts";
 
 	type Props = {
 		productId: Product;

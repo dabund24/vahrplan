@@ -1,12 +1,11 @@
-import type { ParsedGeolocation, ParsedLocation } from "$lib/types";
+import type { ParsedGeolocation, ParsedLocation } from "#lib/types.ts";
 import { get } from "svelte/store";
-import { settings } from "$lib/state/settingStore";
-import { toast } from "$lib/state/toastStore";
-import { startLoading, stopLoading } from "$lib/state/loadingStore";
-import type { Location } from "hafas-client";
+import { settings } from "#lib/state/settingStore.ts";
+import { toast } from "#lib/state/toastStore.ts";
+import { startLoading, stopLoading } from "#lib/state/loadingStore.ts";
 import { SvelteDate } from "svelte/reactivity";
 import type { LocalizedString } from "@inlang/paraglide-js";
-import { m } from "$lib/paraglide/messages";
+import { m } from "#lib/paraglide/messages.js";
 
 export type CurrentPositionData = {
 	position: ParsedLocation["position"] | undefined;
@@ -158,7 +157,7 @@ export function getParsedGeolocation(
 			address: m.current_location(),
 			latitude: position.lat,
 			longitude: position.lng,
-		} as Location),
+		}),
 		position: position,
 		asAt: date,
 	};

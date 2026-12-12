@@ -1,19 +1,21 @@
 <script lang="ts">
-	import { locales, localizeUrl } from "$lib/paraglide/runtime";
+	import { locales, localizeUrl } from "#lib/paraglide/runtime.js";
 	import "./styles.css";
-	import Navbar from "$lib/components/navbar/Navbar.svelte";
-	import ProgressBar from "$lib/components/ProgressBar.svelte";
+	import Navbar from "#lib/components/navbar/Navbar.svelte";
+	import ProgressBar from "#lib/components/ProgressBar.svelte";
 	import { afterNavigate, beforeNavigate } from "$app/navigation";
-	import { startLoading, stopLoading } from "$lib/state/loadingStore";
-	import Toasts from "$lib/components/Toasts.svelte";
-	import { PUBLIC_ANALYTICS_SCRIPT } from "$env/static/public";
+	import { startLoading, stopLoading } from "#lib/state/loadingStore.ts";
+	import Toasts from "#lib/components/Toasts.svelte";
+	import { PUBLIC_ANALYTICS_SCRIPT } from "$app/env/public";
 	import type { LayoutProps } from "./$types";
 	import { page } from "$app/state";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	let { children, data }: LayoutProps = $props();
 
 	beforeNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === "goto") return;
+
 		if (navigation.to?.url.origin !== location.origin) {
 			// ignore requests to other domains
 			return;
@@ -26,6 +28,8 @@
 	});
 
 	afterNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === "goto") return;
+
 		if (navigation.to?.url.href !== navigation.from?.url.href) {
 			// @ts-expect-error plausible
 			plausible("pageview", { u: `${location.origin}${page.route.id}` });
@@ -65,7 +69,7 @@
 
 <div style="display:none">
 	{#each locales as locale (locale)}
-		<a href={localizeUrl(page.url, { locale }).href}>{locale}</a>
+		<a href={localizeUrl(page.url.href, { locale }).href}>{locale}</a>
 	{/each}
 </div>
 

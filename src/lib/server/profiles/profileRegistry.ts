@@ -1,11 +1,11 @@
 import type { Profile, ProfileConfig } from "./profile";
-import type { ProfileId } from "../../../params/profileId";
+import type { ProfileId } from "../../../params.ts";
 import { EmptyProfile } from "./profile-implementations/emptyProfile";
-import { BvgProfile } from "$lib/server/profiles/profile-implementations/bvg/bvgProfile";
-import { OebbProfile } from "$lib/server/profiles/profile-implementations/oebb/oebbProfile";
-import { SbahnmuenchenProfile } from "$lib/server/profiles/profile-implementations/sbahnmuenchen/sbahnmuenchenProfile";
-import { TransitousProfile } from "$lib/server/profiles/profile-implementations/transitous/transitousProfile";
-import type { Locale } from "$lib/paraglide/runtime";
+import { BvgProfile } from "#lib/server/profiles/profile-implementations/bvg/bvgProfile.ts";
+import { OebbProfile } from "#lib/server/profiles/profile-implementations/oebb/oebbProfile.ts";
+import { SbahnmuenchenProfile } from "#lib/server/profiles/profile-implementations/sbahnmuenchen/sbahnmuenchenProfile.ts";
+import { TransitousProfile } from "#lib/server/profiles/profile-implementations/transitous/transitousProfile.ts";
+import type { Locale } from "#lib/paraglide/runtime.js";
 
 const profiles = {
 	empty: new EmptyProfile(),

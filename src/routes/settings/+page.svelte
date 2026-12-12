@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Setting from "$lib/components/Setting.svelte";
-	import { settings } from "$lib/state/settingStore";
-	import ButtonModal from "$lib/components/ModalToggle.svelte";
-	import Warning from "$lib/components/Warning.svelte";
-	import Modal from "$lib/components/Modal.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import Setting from "#lib/components/Setting.svelte";
+	import { settings } from "#lib/state/settingStore.ts";
+	import ButtonModal from "#lib/components/ModalToggle.svelte";
+	import Warning from "#lib/components/Warning.svelte";
+	import Modal from "#lib/components/Modal.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 </script>
 
 <svelte:head>

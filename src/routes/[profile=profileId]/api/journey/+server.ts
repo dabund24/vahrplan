@@ -1,11 +1,11 @@
 import type { RequestHandler } from "./$types";
-import { apiClient } from "$lib/api-client/apiClientFactory";
-import { VahrplanSuccess } from "$lib/VahrplanResult";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
+import { VahrplanSuccess } from "#lib/VahrplanResult.ts";
 import { buildTransferLocationEquivalenceSystemFromSubJourneys } from "../diagram/locationRepresentatives.server";
-import { generateSvgData } from "$lib/server/svgData/svgData.server";
-import type { LegBlock, SubJourney, TransitType } from "$lib/types";
-import { journeyDataService } from "$lib/server/profiles/profileRegistry";
-import { postprocessSubJourney } from "$lib/server/postprocessSubJourney";
+import { generateSvgData } from "#lib/server/svgData/svgData.server.ts";
+import type { LegBlock, SubJourney, TransitType } from "#lib/types.ts";
+import { journeyDataService } from "#lib/server/profiles/profileRegistry.ts";
+import { postprocessSubJourney } from "#lib/server/postprocessSubJourney.ts";
 
 export const GET: RequestHandler = async function (reqEvent) {
 	const client = apiClient("GET", reqEvent.route.id);

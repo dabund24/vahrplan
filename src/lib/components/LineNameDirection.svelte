@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { settings } from "$lib/state/settingStore";
-	import type { LineShape } from "$lib/server/journey-data/line-shapes/LineShapeParser";
-	import type { Product } from "$lib/types";
+	import { settings } from "#lib/state/settingStore.ts";
+	import type { LineShape } from "#lib/server/journey-data/line-shapes/LineShapeParser.ts";
+	import type { Product } from "#lib/types.ts";
 
 	type Props = {
 		lineName?: string;

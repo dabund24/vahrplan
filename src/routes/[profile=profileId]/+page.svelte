@@ -1,8 +1,8 @@
 <script lang="ts">
 	import MainForm from "./MainForm.svelte";
-	import Bookmarks from "$lib/components/bookmarks/Bookmarks.svelte";
-	import ProfileChips from "$lib/components/profiles/ProfileChips.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import Bookmarks from "#lib/components/bookmarks/Bookmarks.svelte";
+	import ProfileChips from "#lib/components/profiles/ProfileChips.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 </script>
 
 <svelte:head>
@@ -18,7 +18,7 @@
 	<ProfileChips />
 	<MainForm />
 </section>
-<section class="bookmarks content-wrapper" data-sveltekit-preload-data="off">
+<section class="bookmarks content-wrapper" data-sveltekit-preload-data="false">
 	<hr />
 	<h2>{m.bookmarks()}</h2>
 	<Bookmarks />

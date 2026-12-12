@@ -1,10 +1,9 @@
-import { extractLocaleFromUrl, getTextDirection } from "$lib/paraglide/runtime";
-import { paraglideMiddleware } from "$lib/paraglide/server";
-import { sequence } from "@sveltejs/kit/hooks";
-import { type Handle, json } from "@sveltejs/kit";
-import { RateLimiter } from "$lib/server/RateLimiter";
-import { building } from "$app/environment";
-import { DEFAULT_LOCALE } from "$lib/constants";
+import { extractLocaleFromUrl, getTextDirection } from "#lib/paraglide/runtime.js";
+import { paraglideMiddleware } from "#lib/paraglide/server.js";
+import { sequence, type Handle } from "@sveltejs/kit/hooks";
+import { RateLimiter } from "#lib/server/RateLimiter.ts";
+import { building } from "$app/env";
+import { DEFAULT_LOCALE } from "#lib/constants.ts";
 
 const userRateLimiter = new RateLimiter({ interval: 60, threshold: 40 });
 
@@ -22,21 +21,22 @@ const userRateLimiting: Handle = function ({ event, resolve }) {
 		lang,
 	);
 	if (result.isError) {
-		return json(result, { status: result.code });
+		return Response.json(result, { status: result.code });
 	}
 	return result.content;
 };
 
 const handleParaglide: Handle = ({ event, resolve }) =>
 	paraglideMiddleware(event.request, ({ request, locale }) => {
-		event.request = request;
-
-		return resolve(event, {
-			transformPageChunk: ({ html }) =>
-				html
-					.replace("%paraglide.lang%", locale)
-					.replace("%paraglide.dir%", getTextDirection(locale)),
-		});
+		return resolve(
+			{ ...event, request },
+			{
+				transformPageChunk: ({ html }) =>
+					html
+						.replace("%paraglide.lang%", locale)
+						.replace("%paraglide.dir%", getTextDirection(locale)),
+			},
+		);
 	});
 
 export const handle = sequence(userRateLimiting, handleParaglide);
