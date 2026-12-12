@@ -1,7 +1,7 @@
+import { json } from "@sveltejs/kit";
 import { extractLocaleFromUrl, getTextDirection } from "$lib/paraglide/runtime";
 import { paraglideMiddleware } from "$lib/paraglide/server";
-import { sequence } from "@sveltejs/kit/hooks";
-import { type Handle, json } from "@sveltejs/kit";
+import { sequence, type Handle } from "@sveltejs/kit/hooks";
 import { RateLimiter } from "$lib/server/RateLimiter";
 import { building } from "$app/env";
 import { DEFAULT_LOCALE } from "$lib/constants";
