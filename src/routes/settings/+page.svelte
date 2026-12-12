@@ -63,7 +63,7 @@
 			],
 		}}
 	/>
-	<h2>Karte</h2>
+	<h2>{m.settings_map()}</h2>
 	<Setting
 		settingName={m.settings_map_show_live_location()}
 		bind:setting={$settings.general.mapGeolocation}
