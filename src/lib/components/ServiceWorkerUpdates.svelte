@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { browser } from "$app/environment";
+	import { browser } from "$app/env";
 	import StaticToast from "$lib/components/StaticToast.svelte";
 	import { m } from "$lib/paraglide/messages";
 

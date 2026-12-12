@@ -2,7 +2,7 @@ import type { PageLoad } from "./$types";
 import type { Ctx, KeyedItem, ParsedLocation, SubJourney, TreeNode } from "$lib/types";
 import { getBlockEnd, getBlockStart } from "$lib/util";
 import { error } from "@sveltejs/kit";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { apiClient } from "$lib/api-client/apiClientFactory";
 import { type DisplayedJourney, getDisplayedJourney } from "$lib/state/displayedJourney.svelte.js";
 import type { DiagramData } from "$lib/state/diagramData.svelte.js";

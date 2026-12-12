@@ -3,7 +3,7 @@ import { paraglideMiddleware } from "$lib/paraglide/server";
 import { sequence } from "@sveltejs/kit/hooks";
 import { type Handle, json } from "@sveltejs/kit";
 import { RateLimiter } from "$lib/server/RateLimiter";
-import { building } from "$app/environment";
+import { building } from "$app/env";
 import { DEFAULT_LOCALE } from "$lib/constants";
 
 const userRateLimiter = new RateLimiter({ interval: 60, threshold: 40 });

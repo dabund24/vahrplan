@@ -3,7 +3,7 @@ import { startLoading, stopLoading } from "$lib/state/loadingStore";
 import { VahrplanError } from "$lib/VahrplanError";
 import { toast } from "$lib/state/toastStore";
 import { json, type RequestEvent, type RouteDefinition } from "@sveltejs/kit";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { untrack } from "svelte";
 import type { PlausibleProp } from "$lib/api-client/PlausiblePropSettableApiClient";
 import type { ProfileId } from "../../params/profileId";
@@ -139,9 +139,12 @@ export abstract class ApiClient<
 		// @ts-expect-error plausible
 		if (browser && plausible) {
 			void import("$app/state").then(
-				({ page }) =>
+				(
+					{ page },
+
 					// @ts-expect-error plausible
 					// eslint-disable-next-line @typescript-eslint/no-unsafe-call
+				) =>
 					void plausible(`${this.methodType} /api/${this.route}`, {
 						props: plausibleProps,
 						u: `${location.origin}${page.route.id}`,
@@ -151,6 +154,7 @@ export abstract class ApiClient<
 
 		requestInit.method = this.methodType;
 		const lang = extractLocaleFromUrl(url);
+
 		const result = await (
 			fetchFn?.(`${url.pathname}?${url.searchParams.toString()}`) ??
 			fetch(new Request(url, requestInit))

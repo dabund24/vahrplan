@@ -9,7 +9,7 @@
 	} from "$lib/state/displayedFormData.svelte.js";
 	import { getSelectedData, setSelectedData } from "$lib/state/selectedData.svelte.js";
 	import { setDiagramData } from "$lib/state/diagramData.svelte.js";
-	import { browser } from "$app/environment";
+	import { browser } from "$app/env";
 	import IconLeftArrow from "$lib/components/icons/IconLeftArrow.svelte";
 	import { apiClient } from "$lib/api-client/apiClientFactory";
 	import JourneyDetailsWithMap from "$lib/components/JourneyDetailsWithMap.svelte";

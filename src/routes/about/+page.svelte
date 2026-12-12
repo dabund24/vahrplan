@@ -1,7 +1,7 @@
 <script lang="ts">
 	import AccordionElement from "$lib/components/AccordionElement.svelte";
-	import { PUBLIC_PAYPAL_LINK } from "$env/static/public";
-	import { version } from "$app/environment";
+	import { PUBLIC_PAYPAL_LINK } from "$app/env/public";
+	import { version } from "$app/env";
 	import { m } from "$lib/paraglide/messages";
 </script>
 
@@ -20,9 +20,8 @@
 		<li>{useCase}: <a href={link}>{name}</a></li>
 	{/snippet}
 	<AccordionElement title={m.about_q_idea()}>
-		<p>
-			{m.about_a_idea()}
-		</p>
+		<p>{m.about_a_idea()}</p>
+
 		<p>
 			<a class="hoverable hoverable--visible" href="https://tespace.traines.eu">Tespace</a
 			>&nbsp;<a
@@ -147,17 +146,15 @@
 		</ul>
 	</AccordionElement>
 	<AccordionElement title={m.about_q_support()}>
-		<p>
-			{m.about_a_support()}
-		</p>
+		<p>{m.about_a_support()}</p>
+
 		<p>
 			<a class="hoverable hoverable--visible" href={PUBLIC_PAYPAL_LINK}>Paypal</a>
 		</p>
 	</AccordionElement>
 	<AccordionElement title={m.about_q_bug()}>
-		<p>
-			{m.about_a_bug()}
-		</p>
+		<p>{m.about_a_bug()}</p>
+
 		<p>
 			<a
 				href="https://github.com/dabund24/vahrplan/issues/new?assignees=&labels=&projects=&template=bug_report.md&title="

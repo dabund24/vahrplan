@@ -13,7 +13,7 @@
 	import { basePath } from "../../../routes/[profile=profileId]/basePath.svelte";
 	import IconDataOrigin from "$lib/components/icons/IconDataOrigin.svelte";
 	import IconTrip from "$lib/components/icons/IconTrip.svelte";
-	import { browser } from "$app/environment";
+	import { browser } from "$app/env";
 	import { m } from "$lib/paraglide/messages";
 
 	type Props = {

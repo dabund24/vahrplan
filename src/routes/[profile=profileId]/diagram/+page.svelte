@@ -6,7 +6,7 @@
 	import JourneySummary from "./JourneySummary.svelte";
 	import Journeys from "$lib/components/journeys/Journeys.svelte";
 	import { page } from "$app/state";
-	import { browser } from "$app/environment";
+	import { browser } from "$app/env";
 	import { type ComponentProps, type Snippet } from "svelte";
 	import MiniTabs from "$lib/components/MiniTabs.svelte";
 	import IconMap from "$lib/components/icons/IconMap.svelte";
@@ -104,7 +104,12 @@
 	}
 
 	const diagramTabData: ComponentProps<typeof MiniTabs>["tabs"] = [
-		{ title: m.diagram_standard_view(), icon: schematicIcon, content: schematicTabContent },
+		{
+			title: m.diagram_standard_view(),
+			icon: schematicIcon,
+			content: schematicTabContent,
+		},
+
 		{
 			title: m.diagram_coordinate_system_view(),
 			icon: timeSpaceIcon,
@@ -131,7 +136,9 @@
 		{#if firstDepartureDifferentDate !== undefined}
 			<JourneyDiagramDateIndicator time={firstDepartureDifferentDate} />
 		{/if}
+
 		<JourneyDiagram nodes={tree} {columns} {isNew} />
+
 		<ScrollButton isClickable={(columns[0]?.laterRef ?? "") !== ""} scrollDirection="later" />
 	{:catch err}
 		{err}
@@ -153,7 +160,9 @@
 			isTextHidden={true}
 			scrollDirection="earlier"
 		/>
+
 		<SvgDiagram {svgData} {isNew} formDate={displayedFormData?.timeData.time} />
+
 		<ScrollButton
 			isClickable={(columns[0]?.laterRef ?? "") !== ""}
 			isTextHidden={true}

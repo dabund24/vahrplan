@@ -1,6 +1,6 @@
 import type { PageLoad } from "./$types";
 import type { Ctx, KeyedItem, ParsedLocation } from "$lib/types";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { error, redirect } from "@sveltejs/kit";
 import { apiClient } from "$lib/api-client/apiClientFactory";
 import {

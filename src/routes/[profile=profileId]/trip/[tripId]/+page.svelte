@@ -8,7 +8,7 @@
 	import IconRefresh from "$lib/components/icons/IconRefresh.svelte";
 	import { refreshTrip } from "./tripUtils";
 	import IconHome from "$lib/components/icons/IconHome.svelte";
-	import { browser } from "$app/environment";
+	import { browser } from "$app/env";
 	import { page } from "$app/state";
 	import { m } from "$lib/paraglide/messages";
 

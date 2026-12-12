@@ -4,7 +4,7 @@ import { PathParamSettable } from "$lib/api-client/PathParamSettableApiClient";
 import { ApiClient, type MinimalRequestEvent } from "$lib/api-client/ApiClient";
 import { YEAR_IN_SECONDS } from "$lib/constants";
 import { NonApiUsable } from "$lib/api-client/NonApiUsableApiClient";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import type { Ctx } from "$lib/types";
 
 type ResType =

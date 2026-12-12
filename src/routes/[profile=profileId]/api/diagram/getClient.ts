@@ -14,7 +14,7 @@ import {
 	DIAGRAM_MIN_COLUMNS,
 } from "$lib/constants";
 import { VahrplanError } from "$lib/VahrplanError";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import {
 	type PlausibleProp,
 	PlausiblePropSettable,
@@ -192,12 +192,9 @@ export class GetDiagramApiClient extends NonApiUsable<ReqType, DiagramData, Requ
 
 	protected override estimateUpstreamCalls = (reqContent: ReqType): number =>
 		1 + (reqContent.stops.length - 2) * DIAGRAM_COLUMN_MAX_REQUESTS; // first column is always one request
-
 	protected override formatProps = (
 		content: ReqType,
-	): Record<PlausibleProp, string | number> => ({
-		viaCount: content.stops.length - 2,
-	});
+	): Record<PlausibleProp, string | number> => ({ viaCount: content.stops.length - 2 });
 
 	protected override formatNonApiUrlSuffix = (
 		content: ReqType,

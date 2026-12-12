@@ -3,7 +3,7 @@ import { type DisplayedFormData } from "$lib/state/displayedFormData.svelte.js";
 import { toast } from "$lib/state/toastStore";
 import type { DisplayedJourney } from "$lib/state/displayedJourney.svelte";
 import { apiClient } from "$lib/api-client/apiClientFactory";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import type { DiagramData } from "$lib/state/diagramData.svelte";
 import type { ProfileId } from "../params/profileId";
 import type { ProfileConfig } from "$lib/server/profiles/profile";

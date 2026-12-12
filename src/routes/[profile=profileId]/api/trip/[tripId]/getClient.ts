@@ -3,7 +3,7 @@ import { QueryParamSettable } from "$lib/api-client/QueryParamSettableApiClient"
 import { ApiClient, type MinimalRequestEvent } from "$lib/api-client/ApiClient";
 import type { RequestEvent } from "./$types";
 import type { Ctx, Trip } from "$lib/types";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { PathParamSettable } from "$lib/api-client/PathParamSettableApiClient";
 
 type ReqType = {

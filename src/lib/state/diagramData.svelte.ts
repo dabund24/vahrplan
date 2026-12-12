@@ -10,7 +10,7 @@ import {
 	type SelectedData,
 	setSelectedData,
 } from "$lib/state/selectedData.svelte";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { toast } from "$lib/state/toastStore";
 import type { LocationEquivalenceSystem } from "../../routes/[profile=profileId]/api/diagram/locationRepresentativesUtils";
 import type { SvgData } from "$lib/server/svgData/svgData.server";

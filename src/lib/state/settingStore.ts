@@ -1,5 +1,5 @@
 import { writable } from "svelte/store";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import type { JourneysFilters, Product } from "$lib/types";
 import type { Profile } from "../server/profiles/profile";
 

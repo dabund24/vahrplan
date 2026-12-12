@@ -2,7 +2,7 @@ import { setDiagramDataFromFormData } from "$lib/state/diagramData.svelte";
 import { setSelectedData } from "$lib/state/selectedData.svelte";
 import { toast } from "$lib/state/toastStore";
 import type { JourneysFilters, KeyedItem, ParsedLocation, TimeData } from "$lib/types";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { goto } from "$app/navigation";
 import { apiClient } from "$lib/api-client/apiClientFactory";
 import { DIAGRAM_MAX_COLUMNS, DIAGRAM_MIN_COLUMNS } from "$lib/constants";

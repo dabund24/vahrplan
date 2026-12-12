@@ -6,7 +6,7 @@
 	import { afterNavigate, beforeNavigate } from "$app/navigation";
 	import { startLoading, stopLoading } from "$lib/state/loadingStore";
 	import Toasts from "$lib/components/Toasts.svelte";
-	import { PUBLIC_ANALYTICS_SCRIPT } from "$env/static/public";
+	import { PUBLIC_ANALYTICS_SCRIPT } from "$app/env/public";
 	import type { LayoutProps } from "./$types";
 	import { page } from "$app/state";
 	import { m } from "$lib/paraglide/messages";

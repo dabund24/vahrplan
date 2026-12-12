@@ -3,7 +3,7 @@ import type { RequestEvent } from "./$types";
 import { QueryParamSettable } from "$lib/api-client/QueryParamSettableApiClient";
 import { NonApiUsable } from "$lib/api-client/NonApiUsableApiClient";
 import { ApiClient, type MinimalRequestEvent } from "$lib/api-client/ApiClient";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import type { LocationEquivalenceSystem } from "../diagram/locationRepresentativesUtils";
 import type { SvgData } from "$lib/server/svgData/svgData.server";
 import {
@@ -42,7 +42,6 @@ export class GetJourneyApiClient extends NonApiUsable<string[], ResType, Request
 		reqEvent: MinimalRequestEvent<"GET", RequestEvent>,
 	): string[] =>
 		this.readArrayQueryParameter(reqEvent.url.searchParams, this.queryParamNames.tokens);
-
 	protected override estimateUpstreamCalls = (reqContent: string[]): number =>
 		reqContent.length - 1;
 

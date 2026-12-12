@@ -3,7 +3,7 @@
 		PUBLIC_IMPRINT_TOWN,
 		PUBLIC_IMPRINT_STREET,
 		PUBLIC_IMPRINT_EMAIL_ADDRESS,
-	} from "$env/static/public";
+	} from "$app/env/public";
 	import { m } from "$lib/paraglide/messages";
 </script>
 

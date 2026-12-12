@@ -14,7 +14,7 @@ import {
 	getDisplayedFormData,
 } from "$lib/state/displayedFormData.svelte.js";
 import { getMergingBlock } from "$lib/merge";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { SvelteSet } from "svelte/reactivity";
 
 export type DisplayedJourney = {

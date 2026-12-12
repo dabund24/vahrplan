@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import { browser } from "$app/environment";
+	import { browser } from "$app/env";
 	import { getDisplayedFormData } from "$lib/state/displayedFormData.svelte.js";
 	import { getSelectedData } from "$lib/state/selectedData.svelte.js";
 	import { apiClient } from "$lib/api-client/apiClientFactory";

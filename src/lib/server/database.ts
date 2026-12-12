@@ -1,7 +1,7 @@
 import type { DatabaseEntry, DatabaseEntryType, KeylessDatabaseEntry } from "$lib/types";
 import { hash } from "node:crypto";
 import { createClient } from "redis";
-import { building } from "$app/environment";
+import { building } from "$app/env";
 
 let valkeyClient: Awaited<ReturnType<typeof createClient>>;
 
