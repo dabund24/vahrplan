@@ -5,7 +5,7 @@ import { fileURLToPath } from "url";
 
 /// <reference types="vitest/config" />
 import { sveltekit } from "@sveltejs/kit/vite";
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
 
 const file = fileURLToPath(new URL("package.json", import.meta.url));
