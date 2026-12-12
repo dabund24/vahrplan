@@ -14,6 +14,8 @@
 	let { children, data }: LayoutProps = $props();
 
 	beforeNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === "goto") return;
+
 		if (navigation.to?.url.origin !== location.origin) {
 			// ignore requests to other domains
 			return;
@@ -26,6 +28,8 @@
 	});
 
 	afterNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === "goto") return;
+
 		if (navigation.to?.url.href !== navigation.from?.url.href) {
 			// @ts-expect-error plausible
 			plausible("pageview", { u: `${location.origin}${page.route.id}` });

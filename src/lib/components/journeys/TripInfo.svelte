@@ -3,7 +3,7 @@
 	import Modal from "$lib/components/Modal.svelte";
 	import Warning from "$lib/components/Warning.svelte";
 	import IconInfo from "$lib/components/icons/IconInfo.svelte";
-	import { pushState } from "$app/navigation";
+	import { goto } from "$app/navigation";
 	import MiniTabs from "$lib/components/MiniTabs.svelte";
 	import type { ComponentProps, Snippet } from "svelte";
 	import LineNameDirection from "$lib/components/LineNameDirection.svelte";
@@ -84,8 +84,9 @@
 	);
 
 	function showInfoModal(): void {
-		pushState("", {
-			[`showTripInfoModal${blockKey}`]: true,
+		goto("", {
+			shallow: true,
+			state: { [`showTripInfoModal${blockKey}`]: true },
 		});
 	}
 </script>

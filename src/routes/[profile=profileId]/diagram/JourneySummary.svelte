@@ -9,7 +9,7 @@
 	import { dateDifference } from "$lib/util";
 	import Duration from "$lib/components/Duration.svelte";
 	import DateDuration from "$lib/components/DateDuration.svelte";
-	import { pushState } from "$app/navigation";
+	import { goto } from "$app/navigation";
 	import Warning from "$lib/components/Warning.svelte";
 	import { type Snippet } from "svelte";
 	import IconRightArrow from "$lib/components/icons/IconRightArrow.svelte";
@@ -76,9 +76,7 @@
 	let modalLeg: LegBlock | undefined = $state();
 	function showLegModal(leg: LegBlock): void {
 		modalLeg = { ...leg };
-		pushState("", {
-			showLegModal: true,
-		});
+		goto("", { shallow: true, state: { showLegModal: true } });
 	}
 
 	const areStopovers = $derived(computeAreStopovers(displayedJourney));
@@ -153,7 +151,7 @@
 										locationIndex={i}
 										isDisplayedLocation={false}
 										bind:pressedStationId
-									></SummaryStationIcon>
+									/>
 								</div>
 							{/each}
 						</div>
