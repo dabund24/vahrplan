@@ -9,7 +9,7 @@
 	<meta name="description" content={m.profiles_intro()} />
 </svelte:head>
 
-<div class="content-wrapper" data-sveltekit-preload-data="off">
+<div class="content-wrapper" data-sveltekit-preload-data="false">
 	<h1>{m.profiles()}</h1>
 	<ProfileSelection />
 </div>

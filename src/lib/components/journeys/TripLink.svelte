@@ -29,7 +29,7 @@
 	);
 </script>
 
-<a {href} data-sveltekit-preload-data="off" class="flex-row hoverable hoverable--visible">
+<a {href} data-sveltekit-preload-data="false" class="flex-row hoverable hoverable--visible">
 	{m.journey_full_trip()}
 	<IconRightArrow />
 </a>

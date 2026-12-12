@@ -18,7 +18,7 @@
 	<ProfileChips />
 	<MainForm />
 </section>
-<section class="bookmarks content-wrapper" data-sveltekit-preload-data="off">
+<section class="bookmarks content-wrapper" data-sveltekit-preload-data="false">
 	<hr />
 	<h2>{m.bookmarks()}</h2>
 	<Bookmarks />
