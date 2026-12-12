@@ -6,6 +6,8 @@ const route = "journey/shorturl";
 const client = apiClient("PUT", route);
 let input: Parameters<(typeof client)["request"]>[0];
 
+vi.mock("$app/env", () => ({ browser: true }));
+
 test(`PUT ${route} api client parsing and formatting`, async () => {
 	input = {
 		type: "journey",
@@ -24,8 +26,6 @@ test(`PUT ${route} api client plausible`, async () => {
 		value: ["123", "456", "789"],
 		expirationDate: 123456789,
 	};
-	vi.mock("$app/environment", () => ({ browser: true }));
-
 	await apiClientPlausibleTest(client, input, {
 		goal: "PUT /api/journey/shorturl",
 		props: {},

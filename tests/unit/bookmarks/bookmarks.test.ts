@@ -14,6 +14,8 @@ import {
 } from "#lib/bookmarks.svelte.ts";
 import { exampleProfileConfig, exampleProfileConfig2 } from "../../testUtils";
 
+vi.mock("$app/server", () => ({ read: (): object => ({ text: () => "" }) }));
+
 const sunBookmarkData: BookmarkData<"location"> = {
 	id: "sun",
 	type: "poi",
@@ -47,9 +49,6 @@ describe("load initial bookmarks", () => {
 });
 
 describe.sequential("add and remove bookmarks", () => {
-	beforeAll(() => {
-		vi.mock("$app/server", () => ({ read: (): object => ({ text: () => "" }) }));
-	});
 	let storedBookmarks: Bookmarks["location"];
 	describe.sequential("add first bookmark", () => {
 		beforeAll(() =>

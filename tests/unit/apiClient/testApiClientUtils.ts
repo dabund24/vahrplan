@@ -8,6 +8,15 @@ import { type PlausibleProp } from "#lib/api-client/PlausiblePropSettableApiClie
 import { expect, vi } from "vitest";
 import { exampleProfileConfig } from "../../testUtils";
 
+vi.mock("$app/state", () => ({
+	page: {
+		route: { id: "/foo/bar/baz" },
+		data: { profileConfig: exampleProfileConfig, lang: "de" },
+	},
+}));
+vi.mock("$app/server", () => ({ read: (): object => ({ text: () => "" }) }));
+vi.mock("$app/env", () => ({ version: (): string => "test" }));
+
 export async function apiClientParseFormatTest<
 	ReqT,
 	ResT,
@@ -25,11 +34,6 @@ export async function apiClientParseFormatTest<
 	let url: URL | undefined = undefined;
 	let parsed = {} as ReturnType<typeof client.parseRequest>;
 
-	vi.mock("$app/state", () => ({
-		page: { data: { profileConfig: exampleProfileConfig, lang: "de" } },
-	}));
-	vi.mock("$app/server", () => ({ read: (): object => ({ text: () => "" }) }));
-	vi.mock("$app/environment", () => ({ version: (): string => "test" }));
 	// @ts-expect-error plausible
 	global.plausible = () => void {};
 	global.location = { origin: "http://localhost", href: "http://localhost" } as Location;
@@ -65,13 +69,6 @@ export async function apiClientPlausibleTest<
 	input: ReqT,
 	expected: { goal: string; props: Partial<Record<PlausibleProp, string | number>> },
 ): Promise<void> {
-	vi.mock("$app/state", () => ({
-		page: {
-			route: { id: "/foo/bar/baz" },
-			data: { profileConfig: exampleProfileConfig, lang: "de" },
-		},
-	}));
-
 	global.location = { ...global.location, origin: "https://vahrplan.de" };
 
 	// a hack to ensure that plausible was actually called

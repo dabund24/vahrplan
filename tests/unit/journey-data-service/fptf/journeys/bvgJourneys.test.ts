@@ -8,21 +8,20 @@ import { bvgJourneysFormattedReq } from "./bvgJourneys-formattedReq";
 vi.mock("$app/server", () => ({
 	read: (): object => ({ text: () => "" }),
 }));
+vi.mock("hafas-client", () => {
+	return {
+		createClient: (): Pick<HafasClient, "journeys"> => ({
+			journeys(...params): Promise<Journeys> {
+				expect(params, "request was formatted incorrectly").toEqual(
+					bvgJourneysFormattedReq,
+				);
+				return Promise.resolve(bvgJourneysRawRes);
+			},
+		}),
+	};
+});
 
 test("fptf data service journeys()", async () => {
-	vi.mock("hafas-client", () => {
-		return {
-			createClient: (): Pick<HafasClient, "journeys"> => ({
-				journeys(...params): Promise<Journeys> {
-					expect(params, "request was formatted incorrectly").toEqual(
-						bvgJourneysFormattedReq,
-					);
-					return Promise.resolve(bvgJourneysRawRes);
-				},
-			}),
-		};
-	});
-
 	const dataService = journeyDataService("bvg", "de");
 	const res = await dataService.journeys(
 		{ from: "900003201", to: "900260009" },

@@ -3,6 +3,8 @@ import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { apiClientParseFormatTest, apiClientPlausibleTest } from "./testApiClientUtils";
 import { exampleProfileConfig } from "../../testUtils";
 
+vi.mock("$app/env", () => ({ browser: true }));
+
 const route = "diagram/shorturl/[shortDiagramId]";
 const client = apiClient("GET", route);
 let input: Parameters<(typeof client)["request"]>[0];
@@ -29,8 +31,6 @@ test(`GET ${route} api client non-api url parsing`, () => {
 
 test(`GET ${route} api client plausible`, async () => {
 	input = "hellloew";
-	vi.mock("$app/environment", () => ({ browser: true }));
-
 	await apiClientPlausibleTest(client, input, {
 		goal: "GET /api/diagram/shorturl/[shortDiagramId]",
 		props: {},

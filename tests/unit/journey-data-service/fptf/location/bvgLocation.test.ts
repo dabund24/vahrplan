@@ -12,21 +12,20 @@ import { bvgLocationRawRes } from "./bvgLocation-rawRes";
 vi.mock("$app/server", () => ({
 	read: (): object => ({ text: () => "" }),
 }));
+vi.mock("hafas-client", () => {
+	return {
+		createClient: (): Pick<HafasClient, "stop"> => ({
+			stop(...params): Promise<Station | Stop | Location> {
+				expect(params, "request was formatted incorrectly").toEqual(
+					bvgLocationFormattedReq,
+				);
+				return Promise.resolve(bvgLocationRawRes);
+			},
+		}),
+	};
+});
 
 test("fptf data service station location", async () => {
-	vi.mock("hafas-client", () => {
-		return {
-			createClient: (): Pick<HafasClient, "stop"> => ({
-				stop(...params): Promise<Station | Stop | Location> {
-					expect(params, "request was formatted incorrectly").toEqual(
-						bvgLocationFormattedReq,
-					);
-					return Promise.resolve(bvgLocationRawRes);
-				},
-			}),
-		};
-	});
-
 	const dataService = journeyDataService("bvg", "de");
 	const res = await dataService.location("900100003", { lang: "de" });
 

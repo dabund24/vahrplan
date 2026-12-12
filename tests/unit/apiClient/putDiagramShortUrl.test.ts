@@ -2,6 +2,8 @@ import { test, vi } from "vitest";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { apiClientParseFormatTest, apiClientPlausibleTest } from "./testApiClientUtils";
 
+vi.mock("$app/env", () => ({ browser: true }));
+
 const route = "diagram/shorturl";
 const client = apiClient("PUT", route);
 const input: Parameters<(typeof client)["request"]>[0] = {
@@ -45,8 +47,6 @@ test(`PUT ${route} api client parsing and formatting`, async () => {
 });
 
 test(`PUT ${route} api client plausible`, async () => {
-	vi.mock("$app/environment", () => ({ browser: true }));
-
 	await apiClientPlausibleTest(client, input, {
 		goal: "PUT /api/diagram/shorturl",
 		props: {},
