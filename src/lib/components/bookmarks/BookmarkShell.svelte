@@ -10,10 +10,11 @@
 		bookmarkType: T;
 		bookmark: Bookmarks[T][number];
 		bookmarkIndex: number;
+		bookmarkIdPrefix: string;
 		children: Snippet;
 	};
 
-	const { bookmarkType, bookmark, children, bookmarkIndex }: Props = $props();
+	const { bookmarkType, bookmark, children, bookmarkIndex, bookmarkIdPrefix }: Props = $props();
 
 	const url = $derived(bookmark.id);
 
@@ -63,7 +64,7 @@
 
 <div class="options-container">
 	<Options
-		id={`journey-bookmark__${bookmarkIndex}`}
+		id={`journey-bookmark__${bookmarkIdPrefix}__${bookmarkIndex}`}
 		options={getOptions()}
 		isAccent={isCurrentBookmark}
 	/>

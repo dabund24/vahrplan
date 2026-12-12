@@ -10,12 +10,13 @@
 	type Props = {
 		bookmark: Bookmarks["journey"][number];
 		bookmarkIndex: number;
+		bookmarkIdPrefix: string;
 	};
 
-	const { bookmark, bookmarkIndex }: Props = $props();
+	const { bookmark, bookmarkIndex, bookmarkIdPrefix }: Props = $props();
 </script>
 
-<BookmarkShell bookmarkType="journey" {bookmark} {bookmarkIndex}>
+<BookmarkShell bookmarkType="journey" {bookmark} {bookmarkIndex} {bookmarkIdPrefix}>
 	<div class="padded-top-bottom">{dateToString(bookmark.departure, page.data.lang)}</div>
 
 	<div class="journey-data flex-row">

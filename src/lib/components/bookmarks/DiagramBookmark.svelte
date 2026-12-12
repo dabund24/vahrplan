@@ -9,12 +9,13 @@
 	type Props = {
 		bookmark: Bookmarks["diagram"][number];
 		bookmarkIndex: number;
+		bookmarkIdPrefix: string;
 	};
 
-	const { bookmark, bookmarkIndex }: Props = $props();
+	const { bookmark, bookmarkIndex, bookmarkIdPrefix }: Props = $props();
 </script>
 
-<BookmarkShell bookmarkType="diagram" {bookmark} {bookmarkIndex}>
+<BookmarkShell bookmarkType="diagram" {bookmark} {bookmarkIndex} {bookmarkIdPrefix}>
 	<div class="time-data">
 		{bookmark.scrollDirection === "later" ? m.arrival() : m.departure()}: {dateToString(
 			bookmark.time,
