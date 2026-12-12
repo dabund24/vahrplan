@@ -48,9 +48,9 @@ describe("load initial bookmarks", () => {
 	});
 });
 
-describe.sequential("add and remove bookmarks", () => {
+describe("add and remove bookmarks", { concurrent: false }, () => {
 	let storedBookmarks: Bookmarks["location"];
-	describe.sequential("add first bookmark", () => {
+	describe("add first bookmark", { concurrent: false }, () => {
 		beforeAll(() =>
 			toggleBookmark("location", sunBookmarkData, { profileConfig: exampleProfileConfig }),
 		);
