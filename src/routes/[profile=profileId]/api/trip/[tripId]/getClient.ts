@@ -1,10 +1,10 @@
-import { NonApiUsable } from "$lib/api-client/NonApiUsableApiClient";
-import { QueryParamSettable } from "$lib/api-client/QueryParamSettableApiClient";
-import { ApiClient, type MinimalRequestEvent } from "$lib/api-client/ApiClient";
+import { NonApiUsable } from "#lib/api-client/NonApiUsableApiClient.ts";
+import { QueryParamSettable } from "#lib/api-client/QueryParamSettableApiClient.ts";
+import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
 import type { RequestEvent } from "./$types";
-import type { Ctx, Trip } from "$lib/types";
+import type { Ctx, Trip } from "#lib/types.ts";
 import { browser } from "$app/env";
-import { PathParamSettable } from "$lib/api-client/PathParamSettableApiClient";
+import { PathParamSettable } from "#lib/api-client/PathParamSettableApiClient.ts";
 
 type ReqType = {
 	tripId: string;

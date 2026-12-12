@@ -1,16 +1,16 @@
 import type { PageLoad } from "./$types";
-import type { Ctx, KeyedItem, ParsedLocation } from "$lib/types";
+import type { Ctx, KeyedItem, ParsedLocation } from "#lib/types.ts";
 import { browser } from "$app/env";
 import { error, redirect } from "@sveltejs/kit";
-import { apiClient } from "$lib/api-client/apiClientFactory";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import {
 	getDisplayedFormData,
 	type DisplayedFormData,
-} from "$lib/state/displayedFormData.svelte.js";
+} from "#lib/state/displayedFormData.svelte.js";
 import type { GetDiagramApiClient } from "../api/diagram/getClient";
-import { VahrplanError } from "$lib/VahrplanError";
-import type { ServerRequestData } from "$lib/api-client/ApiClient";
-import { m } from "$lib/paraglide/messages";
+import { VahrplanError } from "#lib/VahrplanError.ts";
+import type { ServerRequestData } from "#lib/api-client/ApiClient.ts";
+import { m } from "#lib/paraglide/messages.js";
 
 const diagramApiClient = apiClient("GET", "diagram");
 

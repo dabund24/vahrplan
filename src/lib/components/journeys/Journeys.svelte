@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { flip } from "svelte/animate";
 	import { scale } from "svelte/transition";
-	import LegRegular from "$lib/components/journeys/LegRegular.svelte";
-	import Filler from "$lib/components/journeys/Filler.svelte";
-	import Location from "$lib/components/journeys/Location.svelte";
-	import DateDuration from "$lib/components/DateDuration.svelte";
-	import { dateDifference } from "$lib/util";
-	import Warning from "$lib/components/Warning.svelte";
-	import { type DisplayedJourney } from "$lib/state/displayedJourney.svelte";
-	import { type SelectedData } from "$lib/state/selectedData.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import LegRegular from "#lib/components/journeys/LegRegular.svelte";
+	import Filler from "#lib/components/journeys/Filler.svelte";
+	import Location from "#lib/components/journeys/Location.svelte";
+	import DateDuration from "#lib/components/DateDuration.svelte";
+	import { dateDifference } from "#lib/util.ts";
+	import Warning from "#lib/components/Warning.svelte";
+	import { type DisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
+	import { type SelectedData } from "#lib/state/selectedData.svelte.ts";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		displayedJourney: DisplayedJourney;

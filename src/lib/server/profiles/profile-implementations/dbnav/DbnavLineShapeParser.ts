@@ -1,7 +1,7 @@
 import {
 	type LineShape,
 	LineShapeParser,
-} from "$lib/server/journey-data/line-shapes/LineShapeParser";
+} from "#lib/server/journey-data/line-shapes/LineShapeParser.ts";
 import type { Line } from "hafas-client";
 
 export class DbnavLineShapeParser extends LineShapeParser<Line> {

@@ -1,12 +1,12 @@
-import { Profile } from "$lib/server/profiles/profile";
+import { Profile } from "#lib/server/profiles/profile.ts";
 import {
 	FptfDataService,
 	type FptfOptionId,
-} from "$lib/server/journey-data/fptf-clients/FptfDataService";
+} from "#lib/server/journey-data/fptf-clients/FptfDataService.ts";
 import { createClient } from "hafas-client";
 import { profile } from "hafas-client/p/sbahn-muenchen";
-import { SbahnmuenchenLineShapeParser } from "$lib/server/profiles/profile-implementations/sbahnmuenchen/SbahnmuenchenLineShapeParser";
-import { DbnavTicketUrlParser } from "$lib/server/profiles/profile-implementations/dbnav/DbnavTicketUrlParser";
+import { SbahnmuenchenLineShapeParser } from "#lib/server/profiles/profile-implementations/sbahnmuenchen/SbahnmuenchenLineShapeParser.ts";
+import { DbnavTicketUrlParser } from "#lib/server/profiles/profile-implementations/dbnav/DbnavTicketUrlParser.ts";
 
 export class SbahnmuenchenProfile extends Profile<
 	"sbahnmuenchen",

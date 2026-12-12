@@ -1,10 +1,10 @@
-import { apiClient } from "$lib/api-client/apiClientFactory";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { json } from "@sveltejs/kit";
 import { expect, test, vi } from "vitest";
-import { VahrplanSuccess } from "$lib/VahrplanResult";
-import { VahrplanError } from "$lib/VahrplanError";
+import { VahrplanSuccess } from "#lib/VahrplanResult.ts";
+import { VahrplanError } from "#lib/VahrplanError.ts";
 import { exampleProfileConfig } from "../../testUtils";
-import { DEFAULT_LOCALE } from "$lib/constants";
+import { DEFAULT_LOCALE } from "#lib/constants.ts";
 
 test("api client success", async () => {
 	const client = apiClient("GET", "journey/shorturl/[shortJourneyId]");

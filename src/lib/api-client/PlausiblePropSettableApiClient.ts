@@ -4,8 +4,8 @@ import {
 	type ApiClientRequestEvent,
 	type HttpMethod,
 	type RequestData,
-} from "$lib/api-client/ApiClient";
-import type { VahrplanResult } from "$lib/VahrplanResult";
+} from "#lib/api-client/ApiClient.ts";
+import type { VahrplanResult } from "#lib/VahrplanResult.ts";
 
 export type PlausibleProp = "viaCount";
 

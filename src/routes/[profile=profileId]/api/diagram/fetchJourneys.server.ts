@@ -1,11 +1,11 @@
-import type { Ctx, JourneysFilters, RelativeTimeType, SubJourney, TimeData } from "$lib/types";
-import { type JourneyNodesWithRefs } from "$lib/server/journey-data/JourneyDataService";
-import { type VahrplanResult, VahrplanSuccess } from "$lib/VahrplanResult";
-import { DIAGRAM_COLUMN_MAX_REQUESTS, MAX_DATE } from "$lib/constants";
-import { VahrplanError } from "$lib/VahrplanError";
-import { dateDifference } from "$lib/util";
-import { m } from "$lib/paraglide/messages";
-import { postprocessSubJourney } from "$lib/server/postprocessSubJourney";
+import type { Ctx, JourneysFilters, RelativeTimeType, SubJourney, TimeData } from "#lib/types.ts";
+import { type JourneyNodesWithRefs } from "#lib/server/journey-data/JourneyDataService.ts";
+import { type VahrplanResult, VahrplanSuccess } from "#lib/VahrplanResult.ts";
+import { DIAGRAM_COLUMN_MAX_REQUESTS, MAX_DATE } from "#lib/constants.ts";
+import { VahrplanError } from "#lib/VahrplanError.ts";
+import { dateDifference } from "#lib/util.ts";
+import { m } from "#lib/paraglide/messages.js";
+import { postprocessSubJourney } from "#lib/server/postprocessSubJourney.ts";
 
 type RequestData = {
 	fromTo: { from: string; to: string };

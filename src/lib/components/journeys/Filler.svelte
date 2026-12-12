@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { FillerBlock } from "$lib/types";
-	import IconFiller from "$lib/components/icons/IconFiller.svelte";
-	import Duration from "$lib/components/Duration.svelte";
-	import Time from "$lib/components/Time.svelte";
-	import NameDelayPlatform from "$lib/components/journeys/NameDelayPlatform.svelte";
-	import IconStationLocation from "$lib/components/icons/IconStationLocation.svelte";
-	import TrainProgressIndicator from "$lib/components/TrainProgressIndicator.svelte";
-	import { m } from "$lib/paraglide/messages";
-	import { capFirstLetter } from "$lib/util";
+	import type { FillerBlock } from "#lib/types.ts";
+	import IconFiller from "#lib/components/icons/IconFiller.svelte";
+	import Duration from "#lib/components/Duration.svelte";
+	import Time from "#lib/components/Time.svelte";
+	import NameDelayPlatform from "#lib/components/journeys/NameDelayPlatform.svelte";
+	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
+	import TrainProgressIndicator from "#lib/components/TrainProgressIndicator.svelte";
+	import { m } from "#lib/paraglide/messages.js";
+	import { capFirstLetter } from "#lib/util.ts";
 
 	type Props = {
 		block: FillerBlock;

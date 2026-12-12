@@ -1,16 +1,16 @@
 <script lang="ts">
-	import IconStationLocation from "$lib/components/icons/IconStationLocation.svelte";
+	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
 	import { fade, fly } from "svelte/transition";
-	import type { ParsedLocation } from "$lib/types";
-	import IconClose from "$lib/components/icons/IconClose.svelte";
-	import IconPlus from "$lib/components/icons/IconPlus.svelte";
+	import type { ParsedLocation } from "#lib/types.ts";
+	import IconClose from "#lib/components/icons/IconClose.svelte";
+	import IconPlus from "#lib/components/icons/IconPlus.svelte";
 	import {
 		addDisplayedLocation,
 		removeDisplayedLocation,
-	} from "$lib/state/displayedFormData.svelte.js";
-	import { getDiagramData } from "$lib/state/diagramData.svelte.js";
+	} from "#lib/state/displayedFormData.svelte.js";
+	import { getDiagramData } from "#lib/state/diagramData.svelte.js";
 	import { getLocationRepresentative } from "../api/diagram/locationRepresentativesUtils";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		location: ParsedLocation;

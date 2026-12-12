@@ -1,10 +1,10 @@
 <script lang="ts" generics="T extends 'journey' | 'diagram'">
 	import type { ComponentProps, Snippet } from "svelte";
-	import Options from "$lib/components/Options.svelte";
-	import { type Bookmarks, removeBookmark } from "$lib/bookmarks.svelte";
-	import IconRightArrow from "$lib/components/icons/IconRightArrow.svelte";
-	import IconClose from "$lib/components/icons/IconClose.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import Options from "#lib/components/Options.svelte";
+	import { type Bookmarks, removeBookmark } from "#lib/bookmarks.svelte.ts";
+	import IconRightArrow from "#lib/components/icons/IconRightArrow.svelte";
+	import IconClose from "#lib/components/icons/IconClose.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		bookmarkType: T;

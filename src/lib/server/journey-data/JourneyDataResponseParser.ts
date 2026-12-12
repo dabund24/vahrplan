@@ -11,12 +11,12 @@ import type {
 	TransitAttribute,
 	TransitData,
 	WalkingBlock,
-} from "$lib/types";
+} from "#lib/types.ts";
 import type {
 	JourneyDataService,
 	JourneyDataServiceConfig,
-} from "$lib/server/journey-data/JourneyDataService";
-import type { UnpackedVahrplanResult } from "$lib/VahrplanResult";
+} from "#lib/server/journey-data/JourneyDataService.ts";
+import type { UnpackedVahrplanResult } from "#lib/VahrplanResult.ts";
 
 export abstract class JourneyDataResponseParser<ProductT extends Product> {
 	protected readonly productMapping: Record<string, ProductT>;

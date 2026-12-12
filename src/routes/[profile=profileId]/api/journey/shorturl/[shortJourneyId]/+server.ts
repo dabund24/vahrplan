@@ -1,9 +1,9 @@
-import { getDatabaseEntry } from "$lib/server/database";
+import { getDatabaseEntry } from "#lib/server/database.ts";
 import type { RequestHandler } from "./$types";
-import { VahrplanSuccess } from "$lib/VahrplanResult";
-import { VahrplanError } from "$lib/VahrplanError";
-import { apiClient } from "$lib/api-client/apiClientFactory";
-import { m } from "$lib/paraglide/messages";
+import { VahrplanSuccess } from "#lib/VahrplanResult.ts";
+import { VahrplanError } from "#lib/VahrplanError.ts";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
+import { m } from "#lib/paraglide/messages.js";
 
 export const GET: RequestHandler = async function (reqEvent) {
 	const client = apiClient("GET", reqEvent.route.id);

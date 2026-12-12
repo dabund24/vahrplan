@@ -1,8 +1,8 @@
 <script lang="ts">
-	import AccordionElement from "$lib/components/AccordionElement.svelte";
+	import AccordionElement from "#lib/components/AccordionElement.svelte";
 	import { PUBLIC_PAYPAL_LINK } from "$app/env/public";
 	import { version } from "$app/env";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 </script>
 
 <svelte:head>

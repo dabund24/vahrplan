@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ProfileConfig } from "$lib/server/profiles/profile";
+	import type { ProfileConfig } from "#lib/server/profiles/profile.ts";
 	import { page } from "$app/state";
 
 	type Props = { profileConfig: ProfileConfig };

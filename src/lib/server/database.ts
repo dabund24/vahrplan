@@ -1,4 +1,4 @@
-import type { DatabaseEntry, DatabaseEntryType, KeylessDatabaseEntry } from "$lib/types";
+import type { DatabaseEntry, DatabaseEntryType, KeylessDatabaseEntry } from "#lib/types.ts";
 import { hash } from "node:crypto";
 import { createClient } from "redis";
 import { building } from "$app/env";

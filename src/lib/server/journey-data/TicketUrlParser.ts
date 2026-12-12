@@ -1,4 +1,4 @@
-import type { SubJourney } from "$lib/types";
+import type { SubJourney } from "#lib/types.ts";
 
 export abstract class TicketUrlParser {
 	/**

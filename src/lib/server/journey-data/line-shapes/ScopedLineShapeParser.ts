@@ -1,4 +1,4 @@
-import { LineShapeParser } from "$lib/server/journey-data/line-shapes/LineShapeParser";
+import { LineShapeParser } from "#lib/server/journey-data/line-shapes/LineShapeParser.ts";
 
 export abstract class ScopedLineShapeParser<T> extends LineShapeParser<T> {
 	protected scopedLineShapes: Record<

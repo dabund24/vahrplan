@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { type LoadingStatus, loadingStatus } from "$lib/state/loadingStore";
+	import { type LoadingStatus, loadingStatus } from "#lib/state/loadingStore.ts";
 
 	let isWidthReset = $state(false);
 

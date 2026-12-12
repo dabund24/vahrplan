@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MINUTE_IN_MS, MINUTE_IN_SECONDS } from "$lib/constants";
+	import { MINUTE_IN_MS, MINUTE_IN_SECONDS } from "#lib/constants.ts";
 	import { onDestroy, onMount } from "svelte";
 
 	type Props = { minTime: number; maxTime: number; columnCount: number };

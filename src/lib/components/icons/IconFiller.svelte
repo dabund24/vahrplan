@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { FillerBlock } from "$lib/types";
+	import type { FillerBlock } from "#lib/types.ts";
 
 	type Props = {
 		type: FillerBlock["type"];

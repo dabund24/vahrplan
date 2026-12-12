@@ -4,7 +4,7 @@
 		PUBLIC_IMPRINT_STREET,
 		PUBLIC_IMPRINT_EMAIL_ADDRESS,
 	} from "$app/env/public";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 </script>
 
 <svelte:head>

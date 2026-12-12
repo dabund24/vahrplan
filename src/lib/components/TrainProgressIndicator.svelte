@@ -1,7 +1,7 @@
 <script lang="ts">
-	import IconTrainLocation from "$lib/components/IconTrainLocation.svelte";
-	import type { Product } from "$lib/types";
-	import ProgressIndicator from "$lib/components/ProgressIndicator.svelte";
+	import IconTrainLocation from "#lib/components/IconTrainLocation.svelte";
+	import type { Product } from "#lib/types.ts";
+	import ProgressIndicator from "#lib/components/ProgressIndicator.svelte";
 
 	type Props = {
 		departureTime: number; // Unix timestamp of departure

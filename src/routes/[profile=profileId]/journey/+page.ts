@@ -1,14 +1,14 @@
 import type { PageLoad } from "./$types";
-import type { Ctx, KeyedItem, ParsedLocation, SubJourney, TreeNode } from "$lib/types";
-import { getBlockEnd, getBlockStart } from "$lib/util";
+import type { Ctx, KeyedItem, ParsedLocation, SubJourney, TreeNode } from "#lib/types.ts";
+import { getBlockEnd, getBlockStart } from "#lib/util.ts";
 import { error } from "@sveltejs/kit";
 import { browser } from "$app/env";
-import { apiClient } from "$lib/api-client/apiClientFactory";
-import { type DisplayedJourney, getDisplayedJourney } from "$lib/state/displayedJourney.svelte.js";
-import type { DiagramData } from "$lib/state/diagramData.svelte.js";
-import { defaultJourneysFilters } from "$lib/state/settingStore";
-import type { DisplayedFormData } from "$lib/state/displayedFormData.svelte.js";
-import type { ServerRequestData } from "$lib/api-client/ApiClient";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
+import { type DisplayedJourney, getDisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
+import type { DiagramData } from "#lib/state/diagramData.svelte.js";
+import { defaultJourneysFilters } from "#lib/state/settingStore.ts";
+import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+import type { ServerRequestData } from "#lib/api-client/ApiClient.ts";
 
 const journeyApiClient = apiClient("GET", "journey");
 

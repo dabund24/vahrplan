@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Duration from "$lib/components/Duration.svelte";
-	import { dateToString } from "$lib/util";
+	import Duration from "#lib/components/Duration.svelte";
+	import { dateToString } from "#lib/util.ts";
 	import { page } from "$app/state";
 
 	type Props = {

@@ -1,15 +1,18 @@
-import type { JourneyBlock, ParsedLocation, SubJourney, TransitType } from "$lib/types";
-import { DEFAULT_LOCALE, MAX_DATE } from "$lib/constants";
+import type { JourneyBlock, ParsedLocation, SubJourney, TransitType } from "#lib/types.ts";
+import { DEFAULT_LOCALE, MAX_DATE } from "#lib/constants.ts";
 import {
 	getLocationRepresentative,
 	type LocationEquivalenceSystem,
 } from "../../../routes/[profile=profileId]/api/diagram/locationRepresentativesUtils";
-import { computeTransferSvgData, type TransferSvgData } from "$lib/server/svgData/transferSvgData";
-import { computeLegSvgData, type LegSvgData } from "$lib/server/svgData/legSvgData";
+import {
+	computeTransferSvgData,
+	type TransferSvgData,
+} from "#lib/server/svgData/transferSvgData.ts";
+import { computeLegSvgData, type LegSvgData } from "#lib/server/svgData/legSvgData.ts";
 import { error } from "@sveltejs/kit";
-import { VahrplanError } from "$lib/VahrplanError";
-import { computeCoordinateY } from "$lib/server/svgData/util";
-import { computeTimeMarksData } from "$lib/server/svgData/timeMarks";
+import { VahrplanError } from "#lib/VahrplanError.ts";
+import { computeCoordinateY } from "#lib/server/svgData/util.ts";
+import { computeTimeMarksData } from "#lib/server/svgData/timeMarks.ts";
 
 export type SvgData = {
 	minTime: number;

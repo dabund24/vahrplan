@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { SvgData } from "$lib/server/svgData/svgData.server";
+	import type { SvgData } from "#lib/server/svgData/svgData.server.ts";
 	import SvgColumn from "./SvgColumn.svelte";
-	import { getSelectedData } from "$lib/state/selectedData.svelte.js";
+	import { getSelectedData } from "#lib/state/selectedData.svelte.js";
 	import { svgJourneyToPolylinePoints, timeMarkIt } from "./svgDiagramUtils";
 	import SvgNowLine from "./SvgNowLine.svelte";
 	import SvgDiagramWrapper from "./SvgDiagramWrapper.svelte";
-	import type { DiagramData } from "$lib/state/diagramData.svelte";
+	import type { DiagramData } from "#lib/state/diagramData.svelte.ts";
 	import { computeDisplayedInitialDate } from "./svgDiagramUtils";
 
 	type Props = {

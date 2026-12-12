@@ -7,8 +7,8 @@ import type {
 	TransferBlock,
 	TransitData,
 	WalkingBlock,
-} from "$lib/types";
-import { dateDifference, getRawLocationBlock, mergeTransitData } from "$lib/util";
+} from "#lib/types.ts";
+import { dateDifference, getRawLocationBlock, mergeTransitData } from "#lib/util.ts";
 import type { Product } from "./types";
 
 /**

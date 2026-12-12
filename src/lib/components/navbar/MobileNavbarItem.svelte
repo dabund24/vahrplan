@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import type { Route } from "$lib/components/navbar/util";
+	import type { Route } from "#lib/components/navbar/util.ts";
 	import type { LocalizedString } from "@inlang/paraglide-js";
 
 	type Props = {

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { scale } from "svelte/transition";
-	import IconClose from "$lib/components/icons/IconClose.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import IconClose from "#lib/components/icons/IconClose.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		isVisible?: boolean;

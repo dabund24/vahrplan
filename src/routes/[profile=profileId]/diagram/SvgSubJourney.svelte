@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { SubJourneySvgData, SvgPosition } from "$lib/server/svgData/svgData.server";
-	import { toggleJourneySelection } from "$lib/state/selectedData.svelte.js";
+	import type { SubJourneySvgData, SvgPosition } from "#lib/server/svgData/svgData.server.ts";
+	import { toggleJourneySelection } from "#lib/state/selectedData.svelte.js";
 	import { svgJourneyToPolylinePoints, svgBlockToPolylinePoints } from "./svgDiagramUtils";
 
 	type Props = {

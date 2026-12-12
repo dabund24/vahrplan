@@ -6,18 +6,18 @@ import type {
 	SubJourney,
 	TimeData,
 	Trip,
-} from "$lib/types";
-import { VahrplanError } from "$lib/VahrplanError";
+} from "#lib/types.ts";
+import { VahrplanError } from "#lib/VahrplanError.ts";
 import {
 	type UnpackedVahrplanResult,
 	type VahrplanResult,
 	VahrplanSuccess,
-} from "$lib/VahrplanResult";
+} from "#lib/VahrplanResult.ts";
 import type { OptionId } from "../profiles/profile";
-import { RateLimiter } from "$lib/server/RateLimiter";
-import type { JourneyDataRequestFormatter } from "$lib/server/journey-data/JourneyDataRequestFormatter";
-import type { JourneyDataResponseParser } from "$lib/server/journey-data/JourneyDataResponseParser";
-import type { Locale } from "$lib/paraglide/runtime";
+import { RateLimiter } from "#lib/server/RateLimiter.ts";
+import type { JourneyDataRequestFormatter } from "#lib/server/journey-data/JourneyDataRequestFormatter.ts";
+import type { JourneyDataResponseParser } from "#lib/server/journey-data/JourneyDataResponseParser.ts";
+import type { Locale } from "#lib/paraglide/runtime.js";
 
 export type JourneyNodesWithRefs = {
 	journeys: SubJourney[];

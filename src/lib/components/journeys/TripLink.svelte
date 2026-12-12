@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { apiClient } from "$lib/api-client/apiClientFactory";
+	import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 	import { page } from "$app/state";
-	import IconRightArrow from "$lib/components/icons/IconRightArrow.svelte";
-	import type { LegBlock } from "$lib/types";
-	import { m } from "$lib/paraglide/messages";
+	import IconRightArrow from "#lib/components/icons/IconRightArrow.svelte";
+	import type { LegBlock } from "#lib/types.ts";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		leg: LegBlock;

@@ -1,9 +1,9 @@
-import type { Product } from "$lib/types";
+import type { Product } from "#lib/types.ts";
 import { type OptionId, type PossibleOptionValues } from "../profiles/profile";
 import type {
 	JourneyDataService,
 	JourneyDataServiceConfig,
-} from "$lib/server/journey-data/JourneyDataService";
+} from "#lib/server/journey-data/JourneyDataService.ts";
 
 export abstract class JourneyDataRequestFormatter<
 	ProductT extends Product,

@@ -1,4 +1,4 @@
-import type { SubJourney, TransitType, TreeNode } from "$lib/types";
+import type { SubJourney, TransitType, TreeNode } from "#lib/types.ts";
 
 const MAX_DATE = 8_640_000_000_000_000;
 

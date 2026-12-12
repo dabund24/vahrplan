@@ -1,8 +1,8 @@
-import type { Ctx, ParsedLocation } from "$lib/types";
+import type { Ctx, ParsedLocation } from "#lib/types.ts";
 import type { RequestEvent } from "./$types";
-import { PathParamSettable } from "$lib/api-client/PathParamSettableApiClient";
-import { ApiClient, type MinimalRequestEvent } from "$lib/api-client/ApiClient";
-import { YEAR_IN_SECONDS } from "$lib/constants";
+import { PathParamSettable } from "#lib/api-client/PathParamSettableApiClient.ts";
+import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
+import { YEAR_IN_SECONDS } from "#lib/constants.ts";
 
 export class GetLocationApiClient extends PathParamSettable<string, ParsedLocation, RequestEvent>()(
 	ApiClient<string, ParsedLocation, "GET", RequestEvent>,

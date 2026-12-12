@@ -3,9 +3,9 @@ import type {
 	SubJourneySvgData,
 	SvgData,
 	SvgPosition,
-} from "$lib/server/svgData/svgData.server";
-import { dateToShortString, timeToString } from "$lib/util";
-import { MINUTE_IN_MS } from "$lib/constants";
+} from "#lib/server/svgData/svgData.server.ts";
+import { dateToShortString, timeToString } from "#lib/util.ts";
+import { MINUTE_IN_MS } from "#lib/constants.ts";
 
 export function svgJourneyToPolylinePoints(
 	journey: SubJourneySvgData,

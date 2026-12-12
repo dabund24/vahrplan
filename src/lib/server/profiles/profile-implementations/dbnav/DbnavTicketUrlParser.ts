@@ -1,6 +1,6 @@
-import { TicketUrlParser } from "$lib/server/journey-data/TicketUrlParser";
-import type { SubJourney } from "$lib/types";
-import { getBlockEnd, getBlockStart } from "$lib/util";
+import { TicketUrlParser } from "#lib/server/journey-data/TicketUrlParser.ts";
+import type { SubJourney } from "#lib/types.ts";
+import { getBlockEnd, getBlockStart } from "#lib/util.ts";
 
 export class DbnavTicketUrlParser extends TicketUrlParser {
 	/**

@@ -1,6 +1,6 @@
 // Stolen and adapted from here: https://github.com/Rich-Harris/svelte-split-pane
 
-import type { Length } from "$lib/components/splitPane/types";
+import type { Length } from "#lib/components/splitPane/types.ts";
 
 export function constrain(
 	element: HTMLElement | undefined,

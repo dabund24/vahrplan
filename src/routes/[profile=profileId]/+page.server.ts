@@ -1,5 +1,5 @@
 import type { EntryGenerator } from "./$types";
-import { profileIds } from "../../params/profileId";
+import { profileIds } from "../../params.ts";
 
 export const entries: EntryGenerator = () => profileIds.map((id) => ({ profile: id }));
 

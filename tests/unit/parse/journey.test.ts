@@ -1,9 +1,9 @@
 import { beforeAll, expect, test, vi } from "vitest";
 import { berlinToBerlinFernsehturmJourney } from "../fixtures/journeyRealtimeArrivingWalk";
 import { lindauInselToAugsburgJourney } from "../fixtures/journeyRealtimeStartingOnwardJourney";
-import { FptfResponseParser } from "$lib/server/journey-data/fptf-clients/FptfResponseParser";
-import { DbnavLineShapeParser } from "$lib/server/profiles/profile-implementations/dbnav/DbnavLineShapeParser";
-import { DbnavTicketUrlParser } from "$lib/server/profiles/profile-implementations/dbnav/DbnavTicketUrlParser";
+import { FptfResponseParser } from "#lib/server/journey-data/fptf-clients/FptfResponseParser.ts";
+import { DbnavLineShapeParser } from "#lib/server/profiles/profile-implementations/dbnav/DbnavLineShapeParser.ts";
+import { DbnavTicketUrlParser } from "#lib/server/profiles/profile-implementations/dbnav/DbnavTicketUrlParser.ts";
 
 const berlinToBerlinFernsehturmExpected = {
 	refreshToken:

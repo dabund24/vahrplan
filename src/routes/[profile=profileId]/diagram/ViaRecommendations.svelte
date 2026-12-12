@@ -1,15 +1,15 @@
 <script lang="ts">
-	import type { KeyedItem, ParsedLocation } from "$lib/types.js";
-	import Setting from "$lib/components/Setting.svelte";
-	import IconStationLocation from "$lib/components/icons/IconStationLocation.svelte";
-	import Modal from "$lib/components/Modal.svelte";
+	import type { KeyedItem, ParsedLocation } from "#lib/types.js";
+	import Setting from "#lib/components/Setting.svelte";
+	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
+	import Modal from "#lib/components/Modal.svelte";
 	import {
 		getDisplayedFormData,
 		type DisplayedFormData,
 		updateDisplayedLocations,
-	} from "$lib/state/displayedFormData.svelte.js";
+	} from "#lib/state/displayedFormData.svelte.js";
 	import type { RecommendedVia } from "../api/diagram/viaRecommendations.server";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 	import type { LocalizedString } from "@inlang/paraglide-js";
 
 	type Props = {

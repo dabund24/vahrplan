@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { TransitousLineShapeParser } from "$lib/server/profiles/profile-implementations/transitous/TransitousLineShapeParser";
+import { TransitousLineShapeParser } from "#lib/server/profiles/profile-implementations/transitous/TransitousLineShapeParser.ts";
 
 const lineShapeParser = new TransitousLineShapeParser();
 

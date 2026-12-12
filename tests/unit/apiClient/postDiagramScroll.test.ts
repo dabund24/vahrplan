@@ -1,4 +1,4 @@
-import { apiClient } from "$lib/api-client/apiClientFactory";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { test, vi } from "vitest";
 import { apiClientParseFormatTest, apiClientPlausibleTest } from "./testApiClientUtils";
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Bookmarks from "$lib/components/bookmarks/Bookmarks.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import Bookmarks from "#lib/components/bookmarks/Bookmarks.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 </script>
 
 <svelte:head>

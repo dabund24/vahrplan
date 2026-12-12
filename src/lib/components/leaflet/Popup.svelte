@@ -1,15 +1,15 @@
 <script lang="ts">
 	import L from "leaflet";
 	import { getContext, onDestroy, onMount, type Snippet } from "svelte";
-	import type { PopupData } from "$lib/types";
-	import Time from "$lib/components/Time.svelte";
-	import NameDelayPlatform from "$lib/components/journeys/NameDelayPlatform.svelte";
+	import type { PopupData } from "#lib/types.ts";
+	import Time from "#lib/components/Time.svelte";
+	import NameDelayPlatform from "#lib/components/journeys/NameDelayPlatform.svelte";
 	import "./popup.css";
-	import IconFiller from "$lib/components/icons/IconFiller.svelte";
-	import Duration from "$lib/components/Duration.svelte";
-	import LineNameDirection from "$lib/components/LineNameDirection.svelte";
-	import { m } from "$lib/paraglide/messages";
-	import { capFirstLetter } from "$lib/util";
+	import IconFiller from "#lib/components/icons/IconFiller.svelte";
+	import Duration from "#lib/components/Duration.svelte";
+	import LineNameDirection from "#lib/components/LineNameDirection.svelte";
+	import { m } from "#lib/paraglide/messages.js";
+	import { capFirstLetter } from "#lib/util.ts";
 
 	type Props = {
 		popupData: PopupData;

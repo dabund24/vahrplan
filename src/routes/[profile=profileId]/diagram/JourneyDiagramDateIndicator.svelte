@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { dateToString } from "$lib/util";
+	import { dateToString } from "#lib/util.ts";
 	import { page } from "$app/state";
 
 	type Props = {

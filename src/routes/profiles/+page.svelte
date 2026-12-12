@@ -1,6 +1,6 @@
 <script lang="ts">
-	import ProfileSelection from "$lib/components/profiles/ProfileSelection.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import ProfileSelection from "#lib/components/profiles/ProfileSelection.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 </script>
 
 <svelte:head>

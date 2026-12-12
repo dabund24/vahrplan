@@ -1,27 +1,27 @@
-import type { Ctx, JourneysFilters, Product, RelativeTimeType, TimeData } from "$lib/types";
+import type { Ctx, JourneysFilters, Product, RelativeTimeType, TimeData } from "#lib/types.ts";
 import type { RequestEvent } from "./$types";
 import { error } from "@sveltejs/kit";
-import { QueryParamSettable } from "$lib/api-client/QueryParamSettableApiClient";
-import type { CamelToKebab } from "$lib/utilityTypes";
-import type { DiagramData } from "$lib/state/diagramData.svelte.js";
-import { NonApiUsable } from "$lib/api-client/NonApiUsableApiClient";
-import type { DisplayedFormData } from "$lib/state/displayedFormData.svelte.js";
-import { ApiClient, type MinimalRequestEvent } from "$lib/api-client/ApiClient";
+import { QueryParamSettable } from "#lib/api-client/QueryParamSettableApiClient.ts";
+import type { CamelToKebab } from "#lib/utilityTypes.ts";
+import type { DiagramData } from "#lib/state/diagramData.svelte.js";
+import { NonApiUsable } from "#lib/api-client/NonApiUsableApiClient.ts";
+import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
 import {
 	DEFAULT_LOCALE,
 	DIAGRAM_COLUMN_MAX_REQUESTS,
 	DIAGRAM_MAX_COLUMNS,
 	DIAGRAM_MIN_COLUMNS,
-} from "$lib/constants";
-import { VahrplanError } from "$lib/VahrplanError";
+} from "#lib/constants.ts";
+import { VahrplanError } from "#lib/VahrplanError.ts";
 import { browser } from "$app/env";
 import {
 	type PlausibleProp,
 	PlausiblePropSettable,
-} from "$lib/api-client/PlausiblePropSettableApiClient";
-import type { OptionId, PossibleOptionValues, Profile } from "$lib/server/profiles/profile";
-import { m } from "$lib/paraglide/messages";
-import { extractLocaleFromUrl } from "$lib/paraglide/runtime";
+} from "#lib/api-client/PlausiblePropSettableApiClient.ts";
+import type { OptionId, PossibleOptionValues, Profile } from "#lib/server/profiles/profile.ts";
+import { m } from "#lib/paraglide/messages.js";
+import { extractLocaleFromUrl } from "#lib/paraglide/runtime.js";
 
 type ReqType = {
 	stops: string[];

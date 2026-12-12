@@ -1,13 +1,13 @@
-import { setDiagramDataFromFormData } from "$lib/state/diagramData.svelte";
-import { setSelectedData } from "$lib/state/selectedData.svelte";
-import { toast } from "$lib/state/toastStore";
-import type { JourneysFilters, KeyedItem, ParsedLocation, TimeData } from "$lib/types";
+import { setDiagramDataFromFormData } from "#lib/state/diagramData.svelte.ts";
+import { setSelectedData } from "#lib/state/selectedData.svelte.ts";
+import { toast } from "#lib/state/toastStore.ts";
+import type { JourneysFilters, KeyedItem, ParsedLocation, TimeData } from "#lib/types.ts";
 import { browser } from "$app/env";
 import { goto } from "$app/navigation";
-import { apiClient } from "$lib/api-client/apiClientFactory";
-import { DIAGRAM_MAX_COLUMNS, DIAGRAM_MIN_COLUMNS } from "$lib/constants";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
+import { DIAGRAM_MAX_COLUMNS, DIAGRAM_MIN_COLUMNS } from "#lib/constants.ts";
 import type { ProfileConfig } from "../server/profiles/profile";
-import { m } from "$lib/paraglide/messages";
+import { m } from "#lib/paraglide/messages.js";
 
 export type DisplayedFormData = {
 	locations: KeyedItem<ParsedLocation, number>[];
@@ -49,7 +49,6 @@ export async function searchDiagram(newFormData: DisplayedFormData): Promise<voi
 	);
 	displayedFormData = { ...newFormData };
 	if (location.href !== diagramUrl.href) {
-		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		await goto(diagramUrl);
 	}
 

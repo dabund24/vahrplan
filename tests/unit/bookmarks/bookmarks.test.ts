@@ -11,7 +11,7 @@ import {
 	getBookmarks,
 	initBookmarks,
 	removeBookmark,
-} from "$lib/bookmarks.svelte";
+} from "#lib/bookmarks.svelte.ts";
 import { exampleProfileConfig, exampleProfileConfig2 } from "../../testUtils";
 
 const sunBookmarkData: BookmarkData<"location"> = {

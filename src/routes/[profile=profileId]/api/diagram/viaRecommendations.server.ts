@@ -1,4 +1,4 @@
-import type { ParsedLocation, SubJourney } from "$lib/types";
+import type { ParsedLocation, SubJourney } from "#lib/types.ts";
 
 export type RecommendedVia = {
 	location: ParsedLocation;

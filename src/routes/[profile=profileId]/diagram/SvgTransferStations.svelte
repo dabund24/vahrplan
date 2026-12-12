@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { SvgData } from "$lib/server/svgData/svgData.server";
-	import { getSelectedData } from "$lib/state/selectedData.svelte.js";
+	import type { SvgData } from "#lib/server/svgData/svgData.server.ts";
+	import { getSelectedData } from "#lib/state/selectedData.svelte.js";
 	import type { LocationEquivalenceSystem } from "../api/diagram/locationRepresentativesUtils";
 	import { getLocationRepresentative } from "../api/diagram/locationRepresentativesUtils.js";
 

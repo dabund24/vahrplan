@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { journeyDataService } from "$lib/server/profiles/profileRegistry";
+import { journeyDataService } from "#lib/server/profiles/profileRegistry.ts";
 import type { HafasClient, Location, Station, Stop } from "hafas-client";
 import { bvgLocationsParsedRes } from "./bvgLocations-parsedRes";
 import { bvgLocationsFormattedReq } from "./bvgLocations-formattedReq";

@@ -5,14 +5,14 @@ import type {
 	TransferBlock,
 	TransitType,
 	WalkingBlock,
-} from "$lib/types";
+} from "#lib/types.ts";
 import {
 	getLocationRepresentative,
 	type LocationEquivalenceSystem,
 } from "../../../routes/[profile=profileId]/api/diagram/locationRepresentativesUtils";
-import { type SvgPosition, type TransferPosition } from "$lib/server/svgData/svgData.server";
-import { computeCoordinateX, computeCoordinateY } from "$lib/server/svgData/util";
-import { MINUTE_IN_MS } from "$lib/constants";
+import { type SvgPosition, type TransferPosition } from "#lib/server/svgData/svgData.server.ts";
+import { computeCoordinateX, computeCoordinateY } from "#lib/server/svgData/util.ts";
+import { MINUTE_IN_MS } from "#lib/constants.ts";
 
 export type TransferSvgData = {
 	type: "transfer";

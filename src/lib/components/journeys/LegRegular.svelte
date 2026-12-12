@@ -1,16 +1,16 @@
 <script lang="ts">
-	import Time from "$lib/components/Time.svelte";
-	import IconStationLocation from "$lib/components/icons/IconStationLocation.svelte";
-	import NameDelayPlatform from "$lib/components/journeys/NameDelayPlatform.svelte";
+	import Time from "#lib/components/Time.svelte";
+	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
+	import NameDelayPlatform from "#lib/components/journeys/NameDelayPlatform.svelte";
 	import Stopovers from "./Stopovers.svelte";
-	import type { LegBlock } from "$lib/types";
-	import Duration from "$lib/components/Duration.svelte";
-	import JourneyInfo from "$lib/components/journeys/TripInfo.svelte";
-	import TrainProgressIndicator from "$lib/components/TrainProgressIndicator.svelte";
-	import IconExpand from "$lib/components/icons/IconExpand.svelte";
-	import LineNameDirection from "$lib/components/LineNameDirection.svelte";
-	import TripLink from "$lib/components/journeys/TripLink.svelte";
-	import LegHighlighter from "$lib/components/journeys/LegHighlighter.svelte";
+	import type { LegBlock } from "#lib/types.ts";
+	import Duration from "#lib/components/Duration.svelte";
+	import JourneyInfo from "#lib/components/journeys/TripInfo.svelte";
+	import TrainProgressIndicator from "#lib/components/TrainProgressIndicator.svelte";
+	import IconExpand from "#lib/components/icons/IconExpand.svelte";
+	import LineNameDirection from "#lib/components/LineNameDirection.svelte";
+	import TripLink from "#lib/components/journeys/TripLink.svelte";
+	import LegHighlighter from "#lib/components/journeys/LegHighlighter.svelte";
 
 	type Props = {
 		block: LegBlock;

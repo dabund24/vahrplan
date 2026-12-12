@@ -1,8 +1,8 @@
-import type { KeylessDatabaseEntry } from "$lib/types";
+import type { KeylessDatabaseEntry } from "#lib/types.ts";
 import type { RequestEvent } from "./$types";
-import { BodySettable } from "$lib/api-client/BodySettableApiClient";
-import { ApiClient, type MinimalRequestEvent } from "$lib/api-client/ApiClient";
-import { YEAR_IN_SECONDS } from "$lib/constants";
+import { BodySettable } from "#lib/api-client/BodySettableApiClient.ts";
+import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
+import { YEAR_IN_SECONDS } from "#lib/constants.ts";
 
 type ReqType = KeylessDatabaseEntry<string[]>;
 

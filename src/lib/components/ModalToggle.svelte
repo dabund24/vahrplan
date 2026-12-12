@@ -10,8 +10,8 @@
 
 	let { children, showModalKey, title }: Props = $props();
 
-	function handleButtonClick(): void {
-		goto("", { shallow: true, state: { [showModalKey]: true } });
+	function handleButtonClick(): Promise<void> {
+		return goto("", { shallow: true, state: { [showModalKey]: true } });
 	}
 </script>
 

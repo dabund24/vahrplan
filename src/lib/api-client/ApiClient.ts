@@ -1,18 +1,18 @@
-import { type VahrplanResult, VahrplanSuccess } from "$lib/VahrplanResult";
-import { startLoading, stopLoading } from "$lib/state/loadingStore";
-import { VahrplanError } from "$lib/VahrplanError";
-import { toast } from "$lib/state/toastStore";
+import { type VahrplanResult, VahrplanSuccess } from "#lib/VahrplanResult.ts";
+import { startLoading, stopLoading } from "#lib/state/loadingStore.ts";
+import { VahrplanError } from "#lib/VahrplanError.ts";
+import { toast } from "#lib/state/toastStore.ts";
 import { json, type RequestEvent, type RouteDefinition } from "@sveltejs/kit";
 import { browser } from "$app/env";
 import { untrack } from "svelte";
-import type { PlausibleProp } from "$lib/api-client/PlausiblePropSettableApiClient";
-import type { ProfileId } from "../../params/profileId";
+import type { PlausibleProp } from "#lib/api-client/PlausiblePropSettableApiClient.ts";
+import type { ProfileId } from "../../params.ts";
 import type { ProfileConfig } from "../server/profiles/profile";
-import { DEFAULT_LOCALE, EMPTY_PROFILE } from "$lib/constants";
-import type { Ctx } from "$lib/types";
+import { DEFAULT_LOCALE, EMPTY_PROFILE } from "#lib/constants.ts";
+import type { Ctx } from "#lib/types.ts";
 import type { RouteId } from "$app/types";
-import { extractLocaleFromUrl, type Locale } from "$lib/paraglide/runtime";
-import { m } from "$lib/paraglide/messages";
+import { extractLocaleFromUrl, type Locale } from "#lib/paraglide/runtime.js";
+import { m } from "#lib/paraglide/messages.js";
 
 export type RequestData = {
 	url: URL;
@@ -139,12 +139,9 @@ export abstract class ApiClient<
 		// @ts-expect-error plausible
 		if (browser && plausible) {
 			void import("$app/state").then(
-				(
-					{ page },
-
+				({ page }) =>
 					// @ts-expect-error plausible
 					// eslint-disable-next-line @typescript-eslint/no-unsafe-call
-				) =>
 					void plausible(`${this.methodType} /api/${this.route}`, {
 						props: plausibleProps,
 						u: `${location.origin}${page.route.id}`,

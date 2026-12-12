@@ -1,4 +1,4 @@
-import type { ParsedLocation } from "$lib/types";
+import type { ParsedLocation } from "#lib/types.ts";
 
 export type LocationEquivalenceSystem = {
 	idToRepresentative: Partial<Record<string, string>>; // resolve location id to key for representatives

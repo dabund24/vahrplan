@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { dateToString, timeToString } from "$lib/util.js";
-	import IconStationLocation from "$lib/components/icons/IconStationLocation.svelte";
-	import { type Bookmarks } from "$lib/bookmarks.svelte";
-	import BookmarkShell from "$lib/components/bookmarks/BookmarkShell.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import { dateToString, timeToString } from "#lib/util.js";
+	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
+	import { type Bookmarks } from "#lib/bookmarks.svelte.ts";
+	import BookmarkShell from "#lib/components/bookmarks/BookmarkShell.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 	import { page } from "$app/state";
 
 	type Props = {

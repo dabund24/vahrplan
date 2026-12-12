@@ -1,4 +1,4 @@
-import type { ParsedLocation, SubJourney } from "$lib/types";
+import type { ParsedLocation, SubJourney } from "#lib/types.ts";
 import type { LocationEquivalenceSystem } from "./locationRepresentativesUtils";
 
 export function buildTransferLocationEquivalenceSystemFromSubJourneys(

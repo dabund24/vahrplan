@@ -1,5 +1,5 @@
-import type { ParsedLocation, TransitType } from "$lib/types";
-import { MINUTE_IN_MS } from "$lib/constants";
+import type { ParsedLocation, TransitType } from "#lib/types.ts";
+import { MINUTE_IN_MS } from "#lib/constants.ts";
 
 /**
  * compute the x-coordinate for a location in a svg diagram

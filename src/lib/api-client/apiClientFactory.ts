@@ -1,5 +1,5 @@
 import type { RequestEvent } from "@sveltejs/kit";
-import { ApiClient, type HttpMethod } from "$lib/api-client/ApiClient";
+import { ApiClient, type HttpMethod } from "#lib/api-client/ApiClient.ts";
 import { GetDiagramApiClient } from "../../routes/[profile=profileId]/api/diagram/getClient";
 import { PostDiagramScrollApiClient } from "../../routes/[profile=profileId]/api/diagram/scroll/[scrollDirection]/postClient";
 import { GetDiagramShortUrlApiClient } from "../../routes/[profile=profileId]/api/diagram/shorturl/[shortDiagramId]/getClient";
@@ -10,7 +10,7 @@ import { GetLocationsApiClient } from "../../routes/[profile=profileId]/api/loca
 import { PutDiagramShortApiClient } from "../../routes/[profile=profileId]/api/diagram/shorturl/putClient";
 import { PutJourneyShortUrlApiClient } from "../../routes/[profile=profileId]/api/journey/shorturl/putClient";
 import { GetProfileApiClient } from "../../routes/[profile=profileId]/api/profile/getClient";
-import type { ProfileId } from "../../params/profileId";
+import type { ProfileId } from "../../params.ts";
 import { GetProfilesApiClient } from "../../routes/[profile=profileId]/api/profiles/getClient";
 import { GetTripApiClient } from "../../routes/[profile=profileId]/api/trip/[tripId]/getClient";
 

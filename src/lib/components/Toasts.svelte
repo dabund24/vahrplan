@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { toasts } from "$lib/state/toastStore";
+	import { toasts } from "#lib/state/toastStore.ts";
 	import { flip } from "svelte/animate";
 	import { scale } from "svelte/transition";
-	import IconClose from "$lib/components/icons/IconClose.svelte";
-	import IconInfo from "$lib/components/icons/IconInfo.svelte";
-	import IconCheckmark from "$lib/components/icons/IconCheckmark.svelte";
-	import ServiceWorkerUpdates from "$lib/components/ServiceWorkerUpdates.svelte";
-	import ServerNotifications from "$lib/components/ServerNotifications.svelte";
+	import IconClose from "#lib/components/icons/IconClose.svelte";
+	import IconInfo from "#lib/components/icons/IconInfo.svelte";
+	import IconCheckmark from "#lib/components/icons/IconCheckmark.svelte";
+	import ServiceWorkerUpdates from "#lib/components/ServiceWorkerUpdates.svelte";
+	import ServerNotifications from "#lib/components/ServerNotifications.svelte";
 	import type { ServerNews } from "../server/news.server";
 
 	type Props = {

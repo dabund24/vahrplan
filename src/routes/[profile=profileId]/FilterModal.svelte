@@ -1,15 +1,15 @@
 <script lang="ts">
-	import Tabs from "$lib/components/Tabs.svelte";
-	import ModalToggle from "$lib/components/ModalToggle.svelte";
-	import { settings } from "$lib/state/settingStore";
+	import Tabs from "#lib/components/Tabs.svelte";
+	import ModalToggle from "#lib/components/ModalToggle.svelte";
+	import { settings } from "#lib/state/settingStore.ts";
 	import type { ComponentProps } from "svelte";
-	import Setting from "$lib/components/Setting.svelte";
-	import Modal from "$lib/components/Modal.svelte";
+	import Setting from "#lib/components/Setting.svelte";
+	import Modal from "#lib/components/Modal.svelte";
 	import { page } from "$app/state";
-	import type { Product } from "$lib/types";
-	import type { ProfileConfig } from "$lib/server/profiles/profile";
+	import type { Product } from "#lib/types.ts";
+	import type { ProfileConfig } from "#lib/server/profiles/profile.ts";
 	import ProductToggle from "./ProductToggle.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 	import type { LocalizedString } from "@inlang/paraglide-js";
 
 	const products = $derived(

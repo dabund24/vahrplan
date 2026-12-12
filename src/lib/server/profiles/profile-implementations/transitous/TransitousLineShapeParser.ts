@@ -1,9 +1,9 @@
 import {
 	type LineShape,
 	LineShapeParser,
-} from "$lib/server/journey-data/line-shapes/LineShapeParser";
+} from "#lib/server/journey-data/line-shapes/LineShapeParser.ts";
 import type { Line } from "hafas-client";
-import { TransitousProfile } from "$lib/server/profiles/profile-implementations/transitous/transitousProfile";
+import { TransitousProfile } from "#lib/server/profiles/profile-implementations/transitous/transitousProfile.ts";
 
 export class TransitousLineShapeParser extends LineShapeParser<Line> {
 	override getLineShape(lineDetails: Line | undefined): LineShape | undefined {

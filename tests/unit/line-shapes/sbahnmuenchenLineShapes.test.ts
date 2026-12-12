@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { SbahnmuenchenLineShapeParser } from "$lib/server/profiles/profile-implementations/sbahnmuenchen/SbahnmuenchenLineShapeParser";
+import { SbahnmuenchenLineShapeParser } from "#lib/server/profiles/profile-implementations/sbahnmuenchen/SbahnmuenchenLineShapeParser.ts";
 
 const lineShapeParser = new SbahnmuenchenLineShapeParser();
 

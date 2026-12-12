@@ -2,22 +2,22 @@
 	import "leaflet/dist/leaflet.css";
 	import "./map.css";
 	import { onDestroy, onMount, setContext } from "svelte";
-	import { isTimeDefined } from "$lib/util";
-	import Polyline from "$lib/components/leaflet/Polyline.svelte";
-	import Marker from "$lib/components/leaflet/Marker.svelte";
-	import IconStationLocation from "$lib/components/icons/IconStationLocation.svelte";
-	import { settings } from "$lib/state/settingStore";
+	import { isTimeDefined } from "#lib/util.ts";
+	import Polyline from "#lib/components/leaflet/Polyline.svelte";
+	import Marker from "#lib/components/leaflet/Marker.svelte";
+	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
+	import { settings } from "#lib/state/settingStore.ts";
 	import L from "leaflet";
 	import {
 		cleanupCurrentPositionData,
 		currentPositionData,
 		setupCurrentPositionData,
-	} from "$lib/geolocation.svelte.js";
-	import IconTrainLocation from "$lib/components/IconTrainLocation.svelte";
-	import { type DisplayedFormData } from "$lib/state/displayedFormData.svelte.js";
-	import { type DisplayedJourney } from "$lib/state/displayedJourney.svelte";
-	import { type SelectedData } from "$lib/state/selectedData.svelte";
-	import { m } from "$lib/paraglide/messages";
+	} from "#lib/geolocation.svelte.js";
+	import IconTrainLocation from "#lib/components/IconTrainLocation.svelte";
+	import { type DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+	import { type DisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
+	import { type SelectedData } from "#lib/state/selectedData.svelte.ts";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		displayedFormData: DisplayedFormData | undefined;

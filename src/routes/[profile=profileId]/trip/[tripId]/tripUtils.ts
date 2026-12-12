@@ -1,9 +1,9 @@
-import type { Trip } from "$lib/types";
-import type { DisplayedJourney } from "$lib/state/displayedJourney.svelte.js";
+import type { Trip } from "#lib/types.ts";
+import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
 import type { GetTripApiClient } from "../../api/trip/[tripId]/getClient";
-import { apiClient } from "$lib/api-client/apiClientFactory";
-import { toast } from "$lib/state/toastStore";
-import { m } from "$lib/paraglide/messages";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
+import { toast } from "#lib/state/toastStore.ts";
+import { m } from "#lib/paraglide/messages.js";
 
 export function tripToDisplayedJourney(trip: Trip): DisplayedJourney {
 	const departureTime = trip.leg.departureData.time.departure;

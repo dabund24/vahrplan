@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { journeyDataService } from "$lib/server/profiles/profileRegistry";
+import { journeyDataService } from "#lib/server/profiles/profileRegistry.ts";
 import type { HafasClient, Journeys } from "hafas-client";
 import { bvgScrollParsedRes } from "./bvgScroll-parsedRes";
 import { bvgScrollFormattedReq } from "./bvgScroll-formattedReq";

@@ -1,11 +1,11 @@
 <script lang="ts" generics="T extends BookmarkType">
-	import IconOptions from "$lib/components/icons/IconOptions.svelte";
+	import IconOptions from "#lib/components/icons/IconOptions.svelte";
 	import type { Snippet } from "svelte";
-	import ModalToggle from "$lib/components/ModalToggle.svelte";
-	import type { BookmarkData, BookmarkType } from "$lib/bookmarks.svelte";
-	import BookmarkToggle from "$lib/components/bookmarks/BookmarkToggle.svelte";
+	import ModalToggle from "#lib/components/ModalToggle.svelte";
+	import type { BookmarkData, BookmarkType } from "#lib/bookmarks.svelte.ts";
+	import BookmarkToggle from "#lib/components/bookmarks/BookmarkToggle.svelte";
 	import type { LocalizedString } from "@inlang/paraglide-js";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type OptionElement = {
 		name: LocalizedString;

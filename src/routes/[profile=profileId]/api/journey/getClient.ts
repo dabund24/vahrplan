@@ -1,15 +1,15 @@
-import type { Ctx, SubJourney } from "$lib/types";
+import type { Ctx, SubJourney } from "#lib/types.ts";
 import type { RequestEvent } from "./$types";
-import { QueryParamSettable } from "$lib/api-client/QueryParamSettableApiClient";
-import { NonApiUsable } from "$lib/api-client/NonApiUsableApiClient";
-import { ApiClient, type MinimalRequestEvent } from "$lib/api-client/ApiClient";
+import { QueryParamSettable } from "#lib/api-client/QueryParamSettableApiClient.ts";
+import { NonApiUsable } from "#lib/api-client/NonApiUsableApiClient.ts";
+import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
 import { browser } from "$app/env";
 import type { LocationEquivalenceSystem } from "../diagram/locationRepresentativesUtils";
-import type { SvgData } from "$lib/server/svgData/svgData.server";
+import type { SvgData } from "#lib/server/svgData/svgData.server.ts";
 import {
 	type PlausibleProp,
 	PlausiblePropSettable,
-} from "$lib/api-client/PlausiblePropSettableApiClient";
+} from "#lib/api-client/PlausiblePropSettableApiClient.ts";
 
 type ResType = {
 	subJourneys: SubJourney[];

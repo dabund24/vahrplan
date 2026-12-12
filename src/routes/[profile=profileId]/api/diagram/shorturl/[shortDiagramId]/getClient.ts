@@ -1,11 +1,11 @@
 import type { GetDiagramApiClient } from "../../getClient";
 import type { RequestEvent } from "./$types";
-import { PathParamSettable } from "$lib/api-client/PathParamSettableApiClient";
-import { ApiClient, type MinimalRequestEvent } from "$lib/api-client/ApiClient";
-import { YEAR_IN_SECONDS } from "$lib/constants";
-import { NonApiUsable } from "$lib/api-client/NonApiUsableApiClient";
+import { PathParamSettable } from "#lib/api-client/PathParamSettableApiClient.ts";
+import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
+import { YEAR_IN_SECONDS } from "#lib/constants.ts";
+import { NonApiUsable } from "#lib/api-client/NonApiUsableApiClient.ts";
 import { browser } from "$app/env";
-import type { Ctx } from "$lib/types";
+import type { Ctx } from "#lib/types.ts";
 
 type ResType =
 	GetDiagramApiClient extends ApiClient<infer ReqT, infer _A, infer _B, infer _C> ? ReqT : never;

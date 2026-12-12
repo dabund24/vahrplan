@@ -3,8 +3,8 @@ import {
 	type ApiClientRequestEvent,
 	type HttpMethod,
 	type MinimalRequestEvent,
-} from "$lib/api-client/ApiClient";
-import { type PlausibleProp } from "$lib/api-client/PlausiblePropSettableApiClient";
+} from "#lib/api-client/ApiClient.ts";
+import { type PlausibleProp } from "#lib/api-client/PlausiblePropSettableApiClient.ts";
 import { expect, vi } from "vitest";
 import { exampleProfileConfig } from "../../testUtils";
 

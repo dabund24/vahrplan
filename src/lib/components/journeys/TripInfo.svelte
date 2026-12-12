@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { LegBlock } from "$lib/types";
-	import Modal from "$lib/components/Modal.svelte";
-	import Warning from "$lib/components/Warning.svelte";
-	import IconInfo from "$lib/components/icons/IconInfo.svelte";
+	import type { LegBlock } from "#lib/types.ts";
+	import Modal from "#lib/components/Modal.svelte";
+	import Warning from "#lib/components/Warning.svelte";
+	import IconInfo from "#lib/components/icons/IconInfo.svelte";
 	import { goto } from "$app/navigation";
-	import MiniTabs from "$lib/components/MiniTabs.svelte";
+	import MiniTabs from "#lib/components/MiniTabs.svelte";
 	import type { ComponentProps, Snippet } from "svelte";
-	import LineNameDirection from "$lib/components/LineNameDirection.svelte";
-	import { m } from "$lib/paraglide/messages";
+	import LineNameDirection from "#lib/components/LineNameDirection.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		block: LegBlock;
@@ -83,8 +83,8 @@
 			),
 	);
 
-	function showInfoModal(): void {
-		goto("", {
+	function showInfoModal(): Promise<void> {
+		return goto("", {
 			shallow: true,
 			state: { [`showTripInfoModal${blockKey}`]: true },
 		});

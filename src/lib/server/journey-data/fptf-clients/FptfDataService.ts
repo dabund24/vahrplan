@@ -2,18 +2,18 @@ import {
 	JourneyDataService,
 	type JourneyDataServiceConfig,
 	type JourneyNodesWithRefs,
-} from "$lib/server/journey-data/JourneyDataService";
+} from "#lib/server/journey-data/JourneyDataService.ts";
 import type { HafasClient, Line, Location, Station, Stop } from "hafas-client";
-import type { ParsedLocation, Product, SubJourney, Trip } from "$lib/types";
-import { type VahrplanResult, VahrplanSuccess } from "$lib/VahrplanResult";
-import { VahrplanError } from "$lib/VahrplanError";
+import type { ParsedLocation, Product, SubJourney, Trip } from "#lib/types.ts";
+import { type VahrplanResult, VahrplanSuccess } from "#lib/VahrplanResult.ts";
+import { VahrplanError } from "#lib/VahrplanError.ts";
 import type { OptionId } from "../../profiles/profile";
-import { FptfRequestFormatter } from "$lib/server/journey-data/fptf-clients/FptfRequestFormatter";
-import type { LineShapeParser } from "$lib/server/journey-data/line-shapes/LineShapeParser";
-import { FptfResponseParser } from "$lib/server/journey-data/fptf-clients/FptfResponseParser";
-import type { TicketUrlParser } from "$lib/server/journey-data/TicketUrlParser";
-import type { Locale } from "$lib/paraglide/runtime";
-import { m } from "$lib/paraglide/messages";
+import { FptfRequestFormatter } from "#lib/server/journey-data/fptf-clients/FptfRequestFormatter.ts";
+import type { LineShapeParser } from "#lib/server/journey-data/line-shapes/LineShapeParser.ts";
+import { FptfResponseParser } from "#lib/server/journey-data/fptf-clients/FptfResponseParser.ts";
+import type { TicketUrlParser } from "#lib/server/journey-data/TicketUrlParser.ts";
+import type { Locale } from "#lib/paraglide/runtime.js";
+import { m } from "#lib/paraglide/messages.js";
 
 export type FptfOptionId = Extract<
 	OptionId,

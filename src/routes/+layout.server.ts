@@ -1,14 +1,14 @@
 import type { LayoutServerLoad } from "./$types";
-import { news } from "$lib/server/news.server";
-import { allProfileConfigs, profileRegistry } from "$lib/server/profiles/profileRegistry";
+import { news } from "#lib/server/news.server.ts";
+import { allProfileConfigs, profileRegistry } from "#lib/server/profiles/profileRegistry.ts";
 import {
 	extractLocaleFromUrl,
 	extractLocaleFromRequestWithStrategies,
 	localizeUrl,
 	strategy,
-} from "$lib/paraglide/runtime";
+} from "#lib/paraglide/runtime.js";
 import { redirect } from "@sveltejs/kit";
-import { DEFAULT_LOCALE } from "$lib/constants";
+import { DEFAULT_LOCALE } from "#lib/constants.ts";
 
 export const load: LayoutServerLoad = ({ url, request }) => {
 	let lang = extractLocaleFromUrl(url);

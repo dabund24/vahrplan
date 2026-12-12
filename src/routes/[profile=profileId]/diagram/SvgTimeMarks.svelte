@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { TimeMark } from "./svgDiagramUtils";
-	import ProgressIndicator from "$lib/components/ProgressIndicator.svelte";
-	import { MINUTE_IN_MS } from "$lib/constants";
+	import ProgressIndicator from "#lib/components/ProgressIndicator.svelte";
+	import { MINUTE_IN_MS } from "#lib/constants.ts";
 
 	type Props = {
 		timeMarks: TimeMark[];

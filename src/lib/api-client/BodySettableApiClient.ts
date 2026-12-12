@@ -4,9 +4,9 @@ import {
 	type ApiClientRequestEvent,
 	type BodyfulHttpMethod,
 	type RequestData,
-} from "$lib/api-client/ApiClient";
-import type { VahrplanResult } from "$lib/VahrplanResult";
-import type { Ctx } from "$lib/types";
+} from "#lib/api-client/ApiClient.ts";
+import type { VahrplanResult } from "#lib/VahrplanResult.ts";
+import type { Ctx } from "#lib/types.ts";
 
 /**
  * @mixin BodySettable Lets {@linkcode ApiClient}s pass information through the request body

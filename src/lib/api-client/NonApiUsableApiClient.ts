@@ -4,8 +4,8 @@ import {
 	type ApiClientRequestEvent,
 	type MinimalRequestEvent,
 	type NonBodyfulHttpMethod,
-} from "$lib/api-client/ApiClient";
-import type { Ctx } from "$lib/types";
+} from "#lib/api-client/ApiClient.ts";
+import type { Ctx } from "#lib/types.ts";
 
 /**
  * @mixin NonApiUsable Provides methods in {@linkcode ApiClient}s for parsing and formatting urls in non-api context

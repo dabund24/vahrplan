@@ -1,7 +1,7 @@
 import type { PageLoad } from "./$types";
-import { apiClient } from "$lib/api-client/apiClientFactory";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { redirect } from "@sveltejs/kit";
-import type { ServerRequestData } from "$lib/api-client/ApiClient";
+import type { ServerRequestData } from "#lib/api-client/ApiClient.ts";
 
 export const load: PageLoad = async ({ params: { shortJourneyId }, fetch, parent }) => {
 	const { lang, profileConfig } = await parent();

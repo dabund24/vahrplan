@@ -1,4 +1,4 @@
-import type { LegBlock, ParsedLocation, SubJourney } from "$lib/types";
+import type { LegBlock, ParsedLocation, SubJourney } from "#lib/types.ts";
 import { expect, test } from "vitest";
 import { buildTransferLocationEquivalenceSystem } from "../../src/routes/[profile=profileId]/api/diagram/locationRepresentatives.server";
 import type { LocationEquivalenceSystem } from "../../src/routes/[profile=profileId]/api/diagram/locationRepresentativesUtils";

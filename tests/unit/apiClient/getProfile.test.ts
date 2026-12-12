@@ -1,5 +1,5 @@
 import { test, vi } from "vitest";
-import { apiClient } from "$lib/api-client/apiClientFactory";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { apiClientParseFormatTest, apiClientPlausibleTest } from "./testApiClientUtils";
 
 const route = "profile";

@@ -2,14 +2,14 @@ import { Profile } from "../../profile";
 import {
 	FptfDataService,
 	type FptfOptionId,
-} from "$lib/server/journey-data/fptf-clients/FptfDataService";
+} from "#lib/server/journey-data/fptf-clients/FptfDataService.ts";
 // @ts-expect-error no types for db-vendo-client yet
 import { createClient } from "db-vendo-client";
 // @ts-expect-error no types for db-vendo-client yet
 import { profile } from "db-vendo-client/p/db";
 import type { HafasClient } from "hafas-client";
-import { DbnavLineShapeParser } from "$lib/server/profiles/profile-implementations/dbnav/DbnavLineShapeParser";
-import { DbnavTicketUrlParser } from "$lib/server/profiles/profile-implementations/dbnav/DbnavTicketUrlParser";
+import { DbnavLineShapeParser } from "#lib/server/profiles/profile-implementations/dbnav/DbnavLineShapeParser.ts";
+import { DbnavTicketUrlParser } from "#lib/server/profiles/profile-implementations/dbnav/DbnavTicketUrlParser.ts";
 
 /**
  * uses https://github.com/public-transport/hafas-client/tree/main/p/db

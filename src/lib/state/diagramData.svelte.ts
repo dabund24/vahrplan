@@ -1,22 +1,22 @@
-import type { JourneyNodesWithRefs } from "$lib/server/journey-data/JourneyDataService";
-import type { RelativeTimeType, SubJourney, TreeNode } from "$lib/types";
+import type { JourneyNodesWithRefs } from "#lib/server/journey-data/JourneyDataService.ts";
+import type { RelativeTimeType, SubJourney, TreeNode } from "#lib/types.ts";
 import {
 	type DisplayedFormData,
 	getDisplayedFormData,
-} from "$lib/state/displayedFormData.svelte.js";
-import { apiClient } from "$lib/api-client/apiClientFactory";
+} from "#lib/state/displayedFormData.svelte.js";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import {
 	getSelectedData,
 	type SelectedData,
 	setSelectedData,
-} from "$lib/state/selectedData.svelte";
+} from "#lib/state/selectedData.svelte.ts";
 import { browser } from "$app/env";
-import { toast } from "$lib/state/toastStore";
+import { toast } from "#lib/state/toastStore.ts";
 import type { LocationEquivalenceSystem } from "../../routes/[profile=profileId]/api/diagram/locationRepresentativesUtils";
-import type { SvgData } from "$lib/server/svgData/svgData.server";
-import { MAX_DATE } from "$lib/constants";
+import type { SvgData } from "#lib/server/svgData/svgData.server.ts";
+import { MAX_DATE } from "#lib/constants.ts";
 import type { RecommendedVia } from "../../routes/[profile=profileId]/api/diagram/viaRecommendations.server";
-import { m } from "$lib/paraglide/messages.js";
+import { m } from "#lib/paraglide/messages.js";
 
 export type DiagramData = {
 	columns: JourneyNodesWithRefs[];

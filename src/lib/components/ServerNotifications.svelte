@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { ServerNews } from "../server/news.server";
-	import StaticToast from "$lib/components/StaticToast.svelte";
-	import ModalToggle from "$lib/components/ModalToggle.svelte";
-	import Modal from "$lib/components/Modal.svelte";
+	import StaticToast from "#lib/components/StaticToast.svelte";
+	import ModalToggle from "#lib/components/ModalToggle.svelte";
+	import Modal from "#lib/components/Modal.svelte";
 	import { page } from "$app/state";
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		news: ServerNews;

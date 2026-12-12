@@ -1,9 +1,9 @@
-import { error, type NumericRange } from "@sveltejs/kit";
-import type { HafasErrorCode } from "$lib/types";
-import type { Locale } from "$lib/paraglide/runtime";
+import { error } from "@sveltejs/kit";
+import type { HafasErrorCode } from "#lib/types.ts";
+import type { Locale } from "#lib/paraglide/runtime.js";
 import type { LocalizedString } from "@inlang/paraglide-js";
-import { m } from "$lib/paraglide/messages";
-import { DEFAULT_LOCALE } from "$lib/constants";
+import { m } from "#lib/paraglide/messages.js";
+import { DEFAULT_LOCALE } from "#lib/constants.ts";
 
 export type VahrplanErrorType =
 	| `HAFAS_${HafasErrorCode}`
@@ -14,7 +14,7 @@ export type VahrplanErrorType =
 export class VahrplanError extends Error {
 	isError = true as const;
 	message = m.error({}, { locale: DEFAULT_LOCALE });
-	code: NumericRange<400, 599> = 500;
+	code: 400 | 403 | 404 | 429 | 500 = 500;
 	type: VahrplanErrorType = "ERROR";
 
 	constructor(type: VahrplanErrorType, lang: Locale) {

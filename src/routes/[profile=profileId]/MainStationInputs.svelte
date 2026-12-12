@@ -1,14 +1,14 @@
 <script lang="ts">
-	import type { KeyedItem, ParsedLocation } from "$lib/types";
-	import { DIAGRAM_MAX_COLUMNS } from "$lib/constants";
-	import { toast } from "$lib/state/toastStore";
-	import IconSwap from "$lib/components/icons/IconSwap.svelte";
+	import type { KeyedItem, ParsedLocation } from "#lib/types.ts";
+	import { DIAGRAM_MAX_COLUMNS } from "#lib/constants.ts";
+	import { toast } from "#lib/state/toastStore.ts";
+	import IconSwap from "#lib/components/icons/IconSwap.svelte";
 	import StationInput from "./StationInput.svelte";
-	import IconClose from "$lib/components/icons/IconClose.svelte";
-	import IconPlus from "$lib/components/icons/IconPlus.svelte";
+	import IconClose from "#lib/components/icons/IconClose.svelte";
+	import IconPlus from "#lib/components/icons/IconPlus.svelte";
 	import { flip } from "svelte/animate";
 	import { scale } from "svelte/transition";
-	import { m } from "$lib/paraglide/messages.js";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		stops: KeyedItem<ParsedLocation | undefined, number>[];
