@@ -19,7 +19,6 @@ vi.mock("hafas-client", () => {
 	};
 });
 
-
 test("fptf data service refresh", async () => {
 	vi.setSystemTime(new Date(69));
 	const dataService = journeyDataService("bvg", "de");

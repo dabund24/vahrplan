@@ -11,11 +11,7 @@ export type KeyedItem<T, K extends number | string> = {
 
 // see https://github.com/public-transport/hafas-client/blob/336a9ba115d6a7e6b946349376270907f5c0742c/lib/errors.js
 export type HafasErrorCode =
-	| "ACCESS_DENIED"
-	| "INVALID_REQUEST"
-	| "NOT_FOUND"
-	| "SERVER_ERROR"
-	| "QUOTA_EXCEEDED";
+	"ACCESS_DENIED" | "INVALID_REQUEST" | "NOT_FOUND" | "SERVER_ERROR" | "QUOTA_EXCEEDED";
 
 export type TransitType = "arrival" | "departure";
 

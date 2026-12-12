@@ -6,10 +6,7 @@ import { m } from "#lib/paraglide/messages.js";
 import { DEFAULT_LOCALE } from "#lib/constants.ts";
 
 export type VahrplanErrorType =
-	| `HAFAS_${HafasErrorCode}`
-	| "NOT_FOUND"
-	| "ERROR"
-	| "QUOTA_EXCEEDED";
+	`HAFAS_${HafasErrorCode}` | "NOT_FOUND" | "ERROR" | "QUOTA_EXCEEDED";
 
 export class VahrplanError extends Error {
 	isError = true as const;

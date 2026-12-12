@@ -33,7 +33,9 @@ const defaultProducts: Record<Product, true> = {
 };
 
 const defaultOptions: {
-	[K in keyof typeof Profile.availableOptions]: (typeof Profile.availableOptions)[K]["defaultValue"];
+	[
+		K in keyof typeof Profile.availableOptions
+	]: (typeof Profile.availableOptions)[K]["defaultValue"];
 } = {
 	bike: false,
 	accessible: false,
