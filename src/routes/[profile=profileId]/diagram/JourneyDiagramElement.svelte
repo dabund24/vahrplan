@@ -4,6 +4,8 @@
 	import { getSelectedData, toggleJourneySelection } from "#lib/state/selectedData.svelte.js";
 	import JourneyDiagramDateIndicator from "./JourneyDiagramDateIndicator.svelte";
 	import { m } from "#lib/paraglide/messages.js";
+	import IconPedestrian from "#lib/components/icons/IconPedestrian.svelte";
+	import IconRightArrow from "#lib/components/icons/IconRightArrow.svelte";
 
 	type Props = {
 		subJourney: SubJourney;
@@ -59,6 +61,14 @@
 			<Time time={{ departure: subJourney.departureTime }} />
 		</span>
 		<span class="flex-row legs">
+			{#if subJourney.blocks.at(0)?.type === "location"}
+				{@const secondBlockType = subJourney.blocks.at(1)?.type}
+				{#if secondBlockType === "walk"}
+					<IconPedestrian />
+				{:else if secondBlockType === "onward-journey"}
+					<IconRightArrow />
+				{/if}
+			{/if}
 			{#each displayedBlocks as block (block.blockKey)}
 				<svelte:element
 					this={block.attribute === "cancelled" ? "s" : "span"}
@@ -70,6 +80,14 @@
 					<span class="leg__name--short">{block.productName}</span>
 				</svelte:element>
 			{/each}
+			{#if subJourney.blocks.at(-1)?.type === "location"}
+				{@const secondToLastBlockType = subJourney.blocks.at(-2)?.type}
+				{#if secondToLastBlockType === "walk"}
+					<IconPedestrian />
+				{:else if secondToLastBlockType === "onward-journey"}
+					<IconRightArrow />
+				{/if}
+			{/if}
 		</span>
 		<span class="time">
 			<Time time={{ arrival: subJourney.arrivalTime }} />
@@ -149,6 +167,7 @@
 		width: 100%;
 		gap: var(--line-width);
 		margin: 0;
+		align-items: center;
 	}
 
 	.leg {
