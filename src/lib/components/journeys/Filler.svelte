@@ -74,7 +74,7 @@
 		</a>
 	{:else if block.type === "onward-journey"}
 		<span>
-			Anreise zur nächsten Station{#if block.recommendedAction !== undefined},
+			{m.journey_to_next_station()}{#if block.recommendedAction !== undefined},
 				{block.recommendedAction}
 			{/if}
 			({(block.distance - (block.distance % 100)) / 1000}km, {m.journey_approx()}
