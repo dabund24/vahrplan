@@ -258,7 +258,7 @@
 		.actions {
 			position: sticky;
 			left: 0;
-			padding: 4px 0 0.5rem;
+			padding: 0 0 0.5rem;
 			width: min(100%, 100cqw - 1rem); /* scrollbar is not part of container :/ */
 			.actions__right-element {
 				margin-right: auto;
