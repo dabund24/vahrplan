@@ -104,9 +104,23 @@
 		border-color: transparent;
 		border-style: solid;
 		padding: 0 8px;
+		&:first-child {
+			grid-area: left;
+		}
+		&:last-child {
+			grid-area: right;
+		}
 	}
 
 	.diagram-element {
+		container-type: inline-size;
+		container-name: diagram-element;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-rows: auto auto;
+		grid-template-areas:
+			"left center right"
+			"bottom bottom bottom";
 		width: calc(var(--connection-width) + 2 * var(--line-width));
 		margin: 0 calc(-1 * var(--line-width));
 		position: relative;
@@ -167,17 +181,21 @@
 		width: 100%;
 		gap: var(--line-width);
 		margin: 0;
+		grid-area: center;
 		align-items: center;
+		box-sizing: border-box;
 	}
 
 	.leg {
-		container-type: inline-size;
-		container-name: leg;
 		width: 100%;
 		flex: var(--duration);
 		text-align: center;
+		align-self: stretch;
 		background-color: var(--product-color--alt);
-		white-space: nowrap;
+		display: -webkit-box;
+		-webkit-line-clamp: 1;
+		line-clamp: 1;
+		-webkit-box-orient: vertical;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		--border-color: var(--product-color);
@@ -201,18 +219,10 @@
 		display: none;
 	}
 
-	@container leg (max-width: 4.5em) {
-		.leg__name--long {
-			display: none;
-		}
-		.leg__name--short {
-			display: block;
-		}
-	}
-
-	@container leg (max-width: 2.5em) {
-		.leg__name--short {
-			display: none;
+	@container diagram-element (width < 20em) {
+		.legs {
+			grid-area: bottom;
+			padding: 0 calc(var(--line-width) / 2 + 8px);
 		}
 	}
 

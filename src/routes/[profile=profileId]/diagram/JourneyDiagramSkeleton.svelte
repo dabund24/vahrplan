@@ -41,9 +41,23 @@
 		border-color: transparent;
 		border-style: solid;
 		padding: 0 8px;
+		&:first-child {
+			grid-area: left;
+		}
+		&:last-child {
+			grid-area: right;
+		}
 	}
 
 	.diagram-element {
+		container-type: inline-size;
+		container-name: diagram-element-skeleton;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-rows: auto auto;
+		grid-template-areas:
+			"left center right"
+			"bottom bottom bottom";
 		width: calc(var(--connection-width) + 2 * var(--line-width));
 		margin: 0 calc(-1 * var(--line-width));
 		height: fit-content;
@@ -58,14 +72,18 @@
 	.legs {
 		width: 100%;
 		gap: var(--line-width);
+		grid-area: center;
 		margin: 0;
+		box-sizing: border-box;
 	}
 
 	.leg {
 		width: 100%;
+		height: 1lh;
 		flex: var(--duration);
 		--border-color: var(--foreground-color--transparent);
 		border: var(--border-color) solid 1px;
+		align-self: stretch;
 		&:not(:first-child) {
 			border-top-left-radius: 0;
 			border-bottom-left-radius: 0;
@@ -73,6 +91,13 @@
 		&:not(:last-child) {
 			border-top-right-radius: 0;
 			border-bottom-right-radius: 0;
+		}
+	}
+
+	@container diagram-element-skeleton (width < 20em) {
+		.legs {
+			grid-area: bottom;
+			padding: 0 calc(var(--line-width) / 2 + 8px);
 		}
 	}
 
