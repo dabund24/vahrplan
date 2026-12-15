@@ -597,7 +597,7 @@ h2 {
 	html,
 	body {
 		margin: 0;
-		overscroll-behavior: none;
+		overscroll-behavior: chain;
 	}
 	.mobile-only {
 		display: none;
