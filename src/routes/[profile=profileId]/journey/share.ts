@@ -1,41 +1,64 @@
 import type { Ctx, KeylessDatabaseEntry } from "#lib/types.ts";
 import { toast } from "#lib/state/toastStore.ts";
-import { get } from "svelte/store";
-import { settings } from "#lib/state/settingStore.ts";
 import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
 import type { SelectedData } from "#lib/state/selectedData.svelte.js";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { m } from "#lib/paraglide/messages.js";
-import { share } from "#lib/share.ts";
+import { shareFile, sharePlainText, shareUrl } from "#lib/share/shareUrl.ts";
+import { journeyToIcs } from "./icsExporter.ts";
+import { isDefined } from "#lib/util.ts";
+import { journeyToPlainText } from "./plainTextExporter.ts";
+import { page } from "$app/state";
 
 /**
  * shares a journey if no sub-journey is unselected and shows the share dialog if supported.
  * Generates a short url if enabled in the settings.
- * @param displayedJourney
- * @param selectedData
- * @param ctx
  */
 export async function shareJourney(
-	displayedJourney: DisplayedJourney,
-	selectedData: SelectedData,
-	ctx: Pick<Ctx, "profileConfig">,
+	{
+		displayedJourney,
+		selectedData,
+	}: { displayedJourney: DisplayedJourney; selectedData: SelectedData },
+	options: {
+		shareType: "url" | "plainText" | "calendarJourney" | "calendarLegs";
+		isGenerateShortUrl: boolean;
+	},
 ): Promise<void> {
 	const selectedSubJourneys = displayedJourney.selectedSubJourneys;
-	if (selectedSubJourneys.length === 0 || !selectedData.isFullJourneySelected) {
+	if (
+		selectedSubJourneys.length === 0 ||
+		!selectedSubJourneys.every(isDefined) ||
+		!selectedData.isFullJourneySelected
+	) {
 		return;
 	}
 
 	const tokens = selectedSubJourneys.map((subJourney) => subJourney?.refreshToken ?? "");
 	const journeyDeparture = displayedJourney?.departure ?? new Date(0).toISOString();
 
-	let urlHref: string | undefined;
-	if (get(settings).general.shortLinksJourneys) {
-		urlHref = (await generateJourneyShortUrl(tokens, journeyDeparture, ctx))?.href;
+	const profileConfig = page.data.profileConfig;
+	let url: string | undefined;
+	if (options.isGenerateShortUrl) {
+		url = (await generateJourneyShortUrl(tokens, journeyDeparture, { profileConfig }))?.href;
 	}
+	url ??= apiClient("GET", "journey").formatNonApiUrl(tokens, { profileConfig }).href;
 
-	urlHref ??= apiClient("GET", "journey").formatNonApiUrl(tokens, ctx).href;
-
-	void share(document.title, urlHref);
+	switch (options.shareType) {
+		case "url":
+			return shareUrl(document.title, url);
+		case "calendarJourney": {
+			const file = journeyToIcs({ ...displayedJourney, selectedSubJourneys, url }, "journey");
+			return shareFile(file);
+		}
+		case "calendarLegs": {
+			const file = journeyToIcs({ ...displayedJourney, selectedSubJourneys, url }, "legs");
+			return shareFile(file);
+		}
+		case "plainText": {
+			const text = journeyToPlainText(displayedJourney, url);
+			return sharePlainText(text);
+		}
+	}
 }
 
 /**

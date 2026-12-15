@@ -39,7 +39,7 @@
 	"cannot_remove_stop": "Stopp kann nicht entfernt werden",
 	"start_location_or_destination_not_specified": "Start oder Ziel ist nicht angegeben",
 	"stop_consecutively_specified": "Stopp {stop} wurde mehrfach in Folge angegeben",
-	"copied_link_to_clipboard": "Link wurde in die Zwischenablage kopiert",
+	"copied_link_to_clipboard": "In die Zwischenablage kopiert",
 	"short_url_generation_failed": "Kurzlink konnte nicht generiert werden",
 
 	"error": "Fehler",
@@ -122,6 +122,11 @@
 	"journey_trip_info": "Fahrthinweise",
 	"journey_show_trip_info": "Fahrthinweise anzeigen",
 	"journey_pl": "Gl.",
+	"journey_share_to": "Nach",
+	"journey_share_departing": "Ab",
+	"journey_share_arriving": "An",
+	"journey_share_platform": "Gleis",
+	"journey_share_view_journey": "Verbindung ansehen",
 
 	"trip": "Fahrtdetails",
 
