@@ -307,7 +307,7 @@
 
 	.main-application {
 		padding: 0 0.5rem 0.5rem;
-		overscroll-behavior-x: none;
+		overscroll-behavior-x: chain;
 		box-sizing: border-box;
 		--diagram--beginning-end-offset: calc(var(--line-width) / 2 + 0.5rem + 2.2ch);
 		--connection-width--min-threshold: 11em;
