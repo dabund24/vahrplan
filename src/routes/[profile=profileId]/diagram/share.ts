@@ -7,7 +7,7 @@ import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { page } from "$app/state";
 import { deLocalizeHref } from "#lib/paraglide/runtime.js";
 import { m } from "#lib/paraglide/messages.js";
-import { share } from "#lib/share.ts";
+import { shareUrl } from "#lib/share/shareUrl.ts";
 
 /**
  * shares a diagram and shows the share dialog if supported.
@@ -31,7 +31,7 @@ export async function shareDiagram(formData: DisplayedFormData | undefined): Pro
 
 	urlHref = deLocalizeHref(urlHref);
 
-	void share(document.title, urlHref);
+	void shareUrl(document.title, urlHref);
 }
 
 /**

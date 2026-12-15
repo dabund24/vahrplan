@@ -39,7 +39,7 @@
 	"cannot_remove_stop": "Cannot remove stop",
 	"start_location_or_destination_not_specified": "Start location or destination was not specified",
 	"stop_consecutively_specified": "Stop {stop} was specified consecutively",
-	"copied_link_to_clipboard": "Copied link to clipboard",
+	"copied_link_to_clipboard": "Copied to clipboard",
 	"short_url_generation_failed": "Short URL generation failed",
 
 	"error": "Error",
@@ -122,6 +122,11 @@
 	"journey_trip_info": "Trip information",
 	"journey_show_trip_info": "View trip information",
 	"journey_pl": "Pl.",
+	"journey_share_to": "To",
+	"journey_share_departing": "From",
+	"journey_share_arriving": "To",
+	"journey_share_platform": "Platform",
+	"journey_share_view_journey": "View journey",
 
 	"trip": "Trip details",
 

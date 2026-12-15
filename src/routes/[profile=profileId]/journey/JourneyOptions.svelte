@@ -9,7 +9,6 @@
 	import { getSelectedData } from "#lib/state/selectedData.svelte.js";
 	import { getDisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
 	import { refreshDiagramData } from "#lib/state/diagramData.svelte.js";
-	import { page } from "$app/state";
 	import { m } from "#lib/paraglide/messages.js";
 
 	const selectedData = $derived(getSelectedData());
@@ -24,12 +23,43 @@
 		},
 		{
 			type: "function",
-			name: m.share(),
+			name: "url",
 			icon: iconShare,
-			onClick: async () =>
-				shareJourney(displayedJourney, selectedData, {
-					profileConfig: page.data.profileConfig,
-				}),
+			onClick: () =>
+				shareJourney(
+					{ displayedJourney, selectedData },
+					{ shareType: "url", isGenerateShortUrl: false },
+				),
+		},
+		{
+			type: "function",
+			name: "plain text",
+			icon: iconShare,
+			onClick: () =>
+				shareJourney(
+					{ displayedJourney, selectedData },
+					{ shareType: "plainText", isGenerateShortUrl: false },
+				),
+		},
+		{
+			type: "function",
+			name: "calendar legs",
+			icon: iconShare,
+			onClick: () =>
+				shareJourney(
+					{ displayedJourney, selectedData },
+					{ shareType: "calendarLegs", isGenerateShortUrl: false },
+				),
+		},
+		{
+			type: "function",
+			name: "calendar journey",
+			icon: iconShare,
+			onClick: () =>
+				shareJourney(
+					{ displayedJourney, selectedData },
+					{ shareType: "calendarJourney", isGenerateShortUrl: false },
+				),
 		},
 		{
 			type: "bookmark",
