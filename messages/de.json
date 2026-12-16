@@ -223,6 +223,7 @@
 	"refresh": "Aktualisieren",
 	"share": "Teilen",
 	"share_failed": "Teilen ist fehlgeschlagen",
+	"save_to_calendar": "Als Kalendereintrag speichern",
 	"options": "Optionen",
 	"noscript": "Leider ist Vahrplan nicht ohne Javascript nutzbar :/",
 	"update_available": "Eine neue Version ist verfügbar!",

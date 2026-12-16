@@ -10,6 +10,7 @@
 	import { getDisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
 	import { refreshDiagramData } from "#lib/state/diagramData.svelte.js";
 	import { m } from "#lib/paraglide/messages.js";
+	import IconCalendar from "#lib/components/icons/IconCalendar.svelte";
 
 	const selectedData = $derived(getSelectedData());
 	const displayedJourney = $derived(getDisplayedJourney());
@@ -23,7 +24,7 @@
 		},
 		{
 			type: "function",
-			name: "url",
+			name: m.share(),
 			icon: iconShare,
 			onClick: () =>
 				shareJourney(
@@ -33,32 +34,12 @@
 		},
 		{
 			type: "function",
-			name: "plain text",
-			icon: iconShare,
-			onClick: () =>
-				shareJourney(
-					{ displayedJourney, selectedData },
-					{ shareType: "plainText", isGenerateShortUrl: false },
-				),
-		},
-		{
-			type: "function",
-			name: "calendar legs",
-			icon: iconShare,
+			name: m.save_to_calendar(),
+			icon: iconCalendar,
 			onClick: () =>
 				shareJourney(
 					{ displayedJourney, selectedData },
 					{ shareType: "calendarLegs", isGenerateShortUrl: false },
-				),
-		},
-		{
-			type: "function",
-			name: "calendar journey",
-			icon: iconShare,
-			onClick: () =>
-				shareJourney(
-					{ displayedJourney, selectedData },
-					{ shareType: "calendarJourney", isGenerateShortUrl: false },
 				),
 		},
 		{
@@ -82,6 +63,9 @@
 {/snippet}
 {#snippet iconShare()}
 	<IconShare />
+{/snippet}
+{#snippet iconCalendar()}
+	<IconCalendar />
 {/snippet}
 {#snippet iconTickets()}
 	<IconTickets />
