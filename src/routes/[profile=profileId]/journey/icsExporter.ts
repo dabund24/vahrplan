@@ -4,6 +4,7 @@ import { journeyToPlainText, legToPlainText } from "./plainTextExporter.ts";
 import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { page } from "$app/state";
+import { version } from "$app/env";
 
 type CalendarEvent = {
 	id: string;
@@ -25,7 +26,7 @@ type JourneyData = Omit<DisplayedJourney, "selectedSubJourneys"> & {
 
 const CRLF = "\r\n";
 const MAX_LINE_OCTETS = 75;
-const PRODUCT_ID = "-//vahrplan//vahrplan//EN";
+const PRODUCT_ID = `-//Vahrplan//Vahrplan ${version}//EN`;
 const UID_DOMAIN = "vahrplan";
 
 export function journeyToIcs(journeyData: JourneyData, exportOption: "journey" | "legs"): File {
@@ -144,6 +145,9 @@ function escapeText(text: string): string {
 }
 
 function buildCalendarEvent(calendarEvent: CalendarEvent): string[] {
+	const { name, position } = calendarEvent.location;
+	const location =
+		calendarEvent.platform === undefined ? name : `${name}, ${calendarEvent.platform}`;
 	return [
 		"BEGIN:VEVENT",
 		`UID:${escapeText(`${calendarEvent.id}`)}@${UID_DOMAIN}`,
@@ -151,11 +155,11 @@ function buildCalendarEvent(calendarEvent: CalendarEvent): string[] {
 		`DTSTART:${formatIcsDate(calendarEvent.start)}`,
 		`DTEND:${formatIcsDate(calendarEvent.end)}`,
 		`SUMMARY:${escapeText(calendarEvent.summary)}`,
-		`LOCATION:${escapeText(calendarEvent.location.name)}${calendarEvent.platform !== undefined ? `, ${calendarEvent.platform}` : ""}`,
-		`GEO:${calendarEvent.location.position.lat.toFixed(6)};${calendarEvent.location.position.lng.toFixed(6)}`,
+		`LOCATION:${escapeText(location)}`,
+		`GEO:${position.lat.toFixed(6)};${position.lng.toFixed(6)}`,
 		`DESCRIPTION:${escapeText(calendarEvent.description)}`,
 		`URL:${escapeText(calendarEvent.url)}`,
-		`STATUS:"CONFIRMED"`,
+		`STATUS:${calendarEvent.isCancelled ? "CANCELLED" : "CONFIRMED"}`,
 		"TRANSP:OPAQUE",
 		"END:VEVENT",
 	];
