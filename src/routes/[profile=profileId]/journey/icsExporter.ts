@@ -28,11 +28,8 @@ const MAX_LINE_OCTETS = 75;
 const PRODUCT_ID = "-//vahrplan//vahrplan//EN";
 const UID_DOMAIN = "vahrplan";
 
-export function journeyToIcs(
-	journeyData: JourneyData,
-	exportOption: "journey" | "legs",
-	now: string = formatIcsDate(new Date()),
-): File {
+export function journeyToIcs(journeyData: JourneyData, exportOption: "journey" | "legs"): File {
+	const now = formatIcsDate(new Date());
 	const legs = journeyData.selectedSubJourneys
 		.flatMap((subJourney) => subJourney.blocks)
 		.filter((block) => block.type === "leg");
