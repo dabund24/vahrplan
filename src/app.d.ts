@@ -33,6 +33,8 @@ declare global {
 			showFilterModal?: boolean;
 			showLegModal?: boolean;
 			showRecommendationModal?: boolean;
+			showShareJourneyModal?: boolean;
+			showSaveJourneyToCalendarModal?: boolean;
 			showTicketModal?: boolean;
 			showPrivacyLinkModal?: boolean;
 			showPrivacyStoreModal?: boolean;
