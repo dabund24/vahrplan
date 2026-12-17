@@ -11,8 +11,6 @@ export type Settings = {
 		color: "red" | "yellow" | "green" | "blue" | "purple";
 		isLineIcons: boolean;
 		journeyDetailsStandardView: "classic" | "map";
-		shortLinksDiagrams: boolean;
-		shortLinksJourneys: boolean;
 		mapGeolocation: boolean;
 		isMapAlwaysLight: boolean;
 	};
@@ -54,8 +52,6 @@ export const settings = writable<Settings>({
 		color: "green",
 		isLineIcons: true,
 		journeyDetailsStandardView: "classic",
-		shortLinksDiagrams: false,
-		shortLinksJourneys: false,
 		mapGeolocation: false,
 		isMapAlwaysLight: false,
 	},
