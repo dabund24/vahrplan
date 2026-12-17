@@ -2,8 +2,6 @@ import { m } from "#lib/paraglide/messages.js";
 import type { LegBlock, ParsedLocation, SubJourney, TransitData } from "#lib/types.ts";
 import { journeyToPlainText, legToPlainText } from "./plainTextExporter.ts";
 import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
-import { apiClient } from "#lib/api-client/apiClientFactory.ts";
-import { page } from "$app/state";
 import { version } from "$app/env";
 
 type CalendarEvent = {
@@ -36,7 +34,7 @@ export function journeyToIcs(journeyData: JourneyData, exportOption: "journey" |
 		.filter((block) => block.type === "leg");
 	const events =
 		exportOption === "legs"
-			? legs.flatMap((leg) => legToEvent(leg, now) ?? [])
+			? legs.flatMap((leg) => legToEvent(leg, journeyData.url, now) ?? [])
 			: [...(journeyToEvent(journeyData, now) ?? [])];
 
 	const lines = [
@@ -77,7 +75,7 @@ function journeyToEvent(journeyData: JourneyData, now: string): [CalendarEvent] 
 	];
 }
 
-function legToEvent(leg: LegBlock, now: string): CalendarEvent | undefined {
+function legToEvent(leg: LegBlock, url: string, now: string): CalendarEvent | undefined {
 	const departureTime = leg.departureData.time.departure?.time;
 	const arrivalTime = leg.arrivalData.time.arrival?.time;
 	if (departureTime === undefined || arrivalTime === undefined) {
@@ -106,16 +104,7 @@ function legToEvent(leg: LegBlock, now: string): CalendarEvent | undefined {
 		description,
 		isCancelled,
 		platform: departurePlatform,
-		url: apiClient("GET", "trip/[tripId]").formatNonApiUrl(
-			{
-				tripId: leg.tripId,
-				highlightData: {
-					fromStop: leg.departureData.location.id,
-					toStop: leg.arrivalData.location.id,
-				},
-			},
-			{ profileConfig: page.data.profileConfig },
-		).href,
+		url,
 	};
 }
 
