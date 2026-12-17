@@ -38,7 +38,7 @@
 			/>
 		</div>
 		<div class="padded-top-bottom">
-			<button class="hoverable hoverable--accent" type="submit">Teilen</button>
+			<button class="hoverable hoverable--accent" type="submit">{m.share()}</button>
 		</div>
 	</form>
 </Modal>
