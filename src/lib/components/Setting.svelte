@@ -1,10 +1,12 @@
 <script lang="ts" generics="T extends string | boolean | number">
 	import type { LocalizedString } from "@inlang/paraglide-js";
+	import HelpTooltip from "#lib/components/HelpTooltip.svelte";
 
 	type Props = {
 		settingName: LocalizedString;
 		setting: T;
 		settingInfo: SettingInfo;
+		tooltipText?: LocalizedString;
 	};
 	type SettingInfo = T extends string | number
 		? {
@@ -19,11 +21,20 @@
 					type: "never";
 				};
 
-	let { settingName, setting = $bindable(), settingInfo }: Props = $props();
+	let { settingName, setting = $bindable(), settingInfo, tooltipText }: Props = $props();
+	const propsId = $props.id();
+	const id = `setting-${propsId}`;
 </script>
 
-<label class="flex-row">
-	<span class="name">{settingName}</span>
+<div class="flex-row">
+	<span class="name flex-row">
+		<label for={id}>
+			{settingName}
+		</label>
+		{#if tooltipText !== undefined}
+			<HelpTooltip text={tooltipText} />
+		{/if}
+	</span>
 	{#if settingInfo.type === "boolean" && typeof setting === "boolean"}
 		<input
 			type="checkbox"
@@ -31,9 +42,10 @@
 			tabindex="0"
 			name={settingName}
 			bind:checked={setting}
+			{id}
 		/>
 	{:else if settingInfo.type === "options"}
-		<select class="hoverable hoverable--visible" name={settingName} bind:value={setting}>
+		<select class="hoverable hoverable--visible" name={settingName} bind:value={setting} {id}>
 			{#each settingInfo.options as option (option.name)}
 				<option value={option.value}>
 					{option.name}
@@ -41,13 +53,17 @@
 			{/each}
 		</select>
 	{/if}
-</label>
+</div>
 
 <style>
 	.flex-row {
 		align-items: center;
 		gap: 1rem;
 		justify-content: space-between;
+	}
+
+	.name {
+		gap: 0.25rem;
 	}
 
 	.flex-row:not(:last-child) {
