@@ -4,7 +4,7 @@ import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
 import type { SelectedData } from "#lib/state/selectedData.svelte.js";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { m } from "#lib/paraglide/messages.js";
-import { downloadFile, sharePlainText, shareUrl } from "#lib/share/shareUrl.ts";
+import { downloadFile, sharePlainText, shareUrl } from "#lib/share/share.ts";
 import { journeyToIcs } from "./icsExporter.ts";
 import { isDefined } from "#lib/util.ts";
 import { journeyToPlainText } from "./plainTextExporter.ts";

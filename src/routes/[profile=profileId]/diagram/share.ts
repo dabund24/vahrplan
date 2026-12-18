@@ -5,7 +5,7 @@ import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { page } from "$app/state";
 import { deLocalizeHref } from "#lib/paraglide/runtime.js";
 import { m } from "#lib/paraglide/messages.js";
-import { shareUrl } from "#lib/share/shareUrl.ts";
+import { shareUrl } from "#lib/share/share.ts";
 
 /**
  * shares a diagram and shows the share dialog if supported.
