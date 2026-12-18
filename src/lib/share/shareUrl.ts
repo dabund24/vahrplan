@@ -30,18 +30,7 @@ async function shareTextWithClipboardApi(text: string): Promise<void> {
 		.catch(() => toast(m.share_failed(), "red"));
 }
 
-export async function shareFile(file: File): Promise<void> {
-	if (navigator.canShare?.({ files: [file] }) === true) {
-		return shareFileWithShareApi(file).catch(() => shareFileWithDownload(file));
-	}
-	return shareFileWithDownload(file);
-}
-
-function shareFileWithShareApi(file: File): Promise<void> {
-	return navigator.share({ files: [file] });
-}
-
-function shareFileWithDownload(file: File): void {
+export function downloadFile(file: File): void {
 	const url = URL.createObjectURL(file);
 	const link = document.createElement("a");
 	link.href = url;
