@@ -2,7 +2,6 @@
 	import type { KeyedItem, ParsedLocation } from "#lib/types.js";
 	import Setting from "#lib/components/Setting.svelte";
 	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
-	import Modal from "#lib/components/Modal.svelte";
 	import {
 		getDisplayedFormData,
 		type DisplayedFormData,
@@ -11,6 +10,7 @@
 	import type { RecommendedVia } from "../api/diagram/viaRecommendations.server";
 	import { m } from "#lib/paraglide/messages.js";
 	import type { LocalizedString } from "@inlang/paraglide-js";
+	import FormModal from "#lib/components/FormModal.svelte";
 
 	type Props = {
 		recommendedVias: RecommendedVia[][];
@@ -73,60 +73,47 @@
 		return suggestions;
 	}
 
-	function handleFormSubmit(e: SubmitEvent): void {
-		e.preventDefault();
-
+	function handleFormSubmit(): void {
 		if (suggestedLocations.every((s) => s.isSelected === s.isDisplayed)) {
-			history.back();
 			return;
 		}
 
 		updateDisplayedLocations(() =>
-			suggestedLocations.filter((l) => l.isSelected).map((l) => l.location),
+			suggestedLocations
+				.filter(({ isSelected }) => isSelected)
+				.map(({ location }) => location),
 		);
 	}
 </script>
 
-<Modal title={m.diagram_select_vias()} showModalKey="showRecommendationModal">
-	<form onsubmit={handleFormSubmit}>
-		<div>
-			{#each suggestedLocations as suggestedLocation, i (i)}
-				<div class="station-row" class:displayed={suggestedLocation.isDisplayed}>
-					<div class="icon flex-column">
-						<IconStationLocation
-							color={suggestedLocation.isDisplayed ? "accent" : "foreground"}
-							iconType={suggestedLocation.location.value.type}
-						/>
-					</div>
-					{#if i === 0 || i === suggestedLocations.length - 1}
-						<strong class="station-name">{suggestedLocation.location.value.name}</strong
-						>
-					{:else}
-						<Setting
-							settingName={suggestedLocation.location.value.name as LocalizedString}
-							settingInfo={{ type: "boolean" }}
-							bind:setting={suggestedLocation.isSelected}
-						/>
-					{/if}
-				</div>
-			{/each}
+<FormModal
+	title={m.diagram_select_vias()}
+	showModalKey="showRecommendationModal"
+	onSubmit={handleFormSubmit}
+	submitText={m.apply()}
+>
+	{#each suggestedLocations as suggestedLocation, i (i)}
+		<div class="station-row" class:displayed={suggestedLocation.isDisplayed}>
+			<div class="icon flex-column">
+				<IconStationLocation
+					color={suggestedLocation.isDisplayed ? "accent" : "foreground"}
+					iconType={suggestedLocation.location.value.type}
+				/>
+			</div>
+			{#if i === 0 || i === suggestedLocations.length - 1}
+				<strong class="station-name">{suggestedLocation.location.value.name}</strong>
+			{:else}
+				<Setting
+					settingName={suggestedLocation.location.value.name as LocalizedString}
+					settingInfo={{ type: "boolean" }}
+					bind:setting={suggestedLocation.isSelected}
+				/>
+			{/if}
 		</div>
-		<div class="flex-row buttons">
-			<button
-				class="hoverable hoverable--visible"
-				type="button"
-				onclick={() => void history.back()}>{m.cancel()}</button
-			>
-			<button class="hoverable hoverable--accent" type="submit">{m.apply()}</button>
-		</div>
-	</form>
-</Modal>
+	{/each}
+</FormModal>
 
 <style>
-	form {
-		padding: 0.5rem 0;
-	}
-
 	.station-row {
 		display: grid;
 		grid-template-columns: auto 1fr;
@@ -142,14 +129,6 @@
 		padding: calc(0.5rem + var(--line-width)) 0;
 	}
 
-	.buttons {
-		gap: 0.5rem;
-		justify-content: end;
-		padding-top: 0.5rem;
-		& > * {
-			padding: 0.5rem 0.75rem;
-		}
-	}
 	.icon::before,
 	.icon::after {
 		content: "";

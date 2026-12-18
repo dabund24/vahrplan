@@ -60,14 +60,11 @@
 		align-items: center;
 		gap: 1rem;
 		justify-content: space-between;
+		margin: calc(var(--line-width) / 2) 0;
 	}
 
 	.name {
 		gap: 0.25rem;
-	}
-
-	.flex-row:not(:last-child) {
-		margin-bottom: var(--line-width);
 	}
 
 	.name {
