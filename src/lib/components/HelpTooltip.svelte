@@ -43,7 +43,7 @@
 		padding: 0.5rem 0.75rem;
 		border-radius: var(--border-radius--large);
 		border: var(--border);
-		background-color: var(--background-color);
+		background-color: var(--background-color--transparent);
 		color: var(--foreground-color);
 		font-weight: normal;
 		text-align: start;
