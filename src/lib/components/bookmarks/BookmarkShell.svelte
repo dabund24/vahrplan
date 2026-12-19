@@ -5,6 +5,7 @@
 	import IconRightArrow from "#lib/components/icons/IconRightArrow.svelte";
 	import IconClose from "#lib/components/icons/IconClose.svelte";
 	import { m } from "#lib/paraglide/messages.js";
+	import { localizeHref } from "#lib/paraglide/runtime.js";
 
 	type Props = {
 		bookmarkType: T;
@@ -16,7 +17,7 @@
 
 	const { bookmarkType, bookmark, children, bookmarkIndex, bookmarkIdPrefix }: Props = $props();
 
-	const url = $derived(bookmark.id);
+	const url = $derived(localizeHref(bookmark.id));
 
 	const isCurrentBookmark = $derived.by(() => {
 		const now = Date.now();
