@@ -73,7 +73,7 @@ sw.addEventListener("fetch", (event) => {
 			throw new Error("invalid response from fetch");
 		}
 
-		if (response.status === 200) {
+		if (response.status === 200 && !(await responseIsParaglideRedirect(response))) {
 			void cache.put(event.request, response.clone());
 		}
 
@@ -92,7 +92,7 @@ sw.addEventListener("fetch", (event) => {
  */
 function urlIsCachedByServiceWorker(url) {
 	return (
-		url.includes("__data.json") || // paraglide
+		url.includes("/__data.json") || // paraglide
 		!(
 			url.includes("/api/") || // api requests are always handled by the server
 			url.includes("/diagram?") || // loading diagrams with data includes api requests, so they are handled by the server
@@ -100,4 +100,20 @@ function urlIsCachedByServiceWorker(url) {
 			url.includes("/trip/") // loading a specific trip includes an api request, so it's handled by the server
 		)
 	);
+}
+
+/**
+ * Checks if the `response` comes from paraglide and encodes a redirect.
+ * In this case, we don't want to cache it, preventing incorrect navigations
+ * @param {Response} response
+ */
+async function responseIsParaglideRedirect(response) {
+	if (!response.url.includes("/__data.json")) {
+		return false;
+	}
+	const data = await response
+		.clone()
+		.json()
+		.catch(() => undefined);
+	return data?.type === "redirect";
 }
