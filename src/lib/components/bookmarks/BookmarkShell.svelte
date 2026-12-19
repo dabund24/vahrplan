@@ -17,7 +17,7 @@
 
 	const { bookmarkType, bookmark, children, bookmarkIndex, bookmarkIdPrefix }: Props = $props();
 
-	const url = $derived(bookmark.id);
+	const url = $derived(localizeHref(bookmark.id));
 
 	const isCurrentBookmark = $derived.by(() => {
 		const now = Date.now();
@@ -35,7 +35,7 @@
 					bookmarkType === "diagram"
 						? m.bookmarks_show_search_query()
 						: m.bookmarks_show_journey(),
-				url: localizeHref(url),
+				url,
 				icon: iconRightArrow,
 			},
 			{
@@ -56,7 +56,7 @@
 {/snippet}
 
 <a
-	href={localizeHref(url)}
+	href={url}
 	class="hoverable hoverable--visible flex-column"
 	class:hoverable--accent={isCurrentBookmark}
 >
