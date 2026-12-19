@@ -5,6 +5,7 @@
 	import IconRightArrow from "#lib/components/icons/IconRightArrow.svelte";
 	import IconClose from "#lib/components/icons/IconClose.svelte";
 	import { m } from "#lib/paraglide/messages.js";
+	import { localizeHref } from "#lib/paraglide/runtime.js";
 
 	type Props = {
 		bookmarkType: T;
@@ -34,7 +35,7 @@
 					bookmarkType === "diagram"
 						? m.bookmarks_show_search_query()
 						: m.bookmarks_show_journey(),
-				url,
+				url: localizeHref(url),
 				icon: iconRightArrow,
 			},
 			{
@@ -55,7 +56,7 @@
 {/snippet}
 
 <a
-	href={url}
+	href={localizeHref(url)}
 	class="hoverable hoverable--visible flex-column"
 	class:hoverable--accent={isCurrentBookmark}
 >
