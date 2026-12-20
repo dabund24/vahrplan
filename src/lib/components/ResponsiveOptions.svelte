@@ -10,7 +10,7 @@
 </script>
 
 <div class="mobile-only">
-	<Options {id} {options} {isExpandedToTop} />
+	<Options {id} {options} {isExpandedToTop} isVisible={true} />
 </div>
 <div class="flex-row desktop-only options">
 	{#each options as _, i (i)}
