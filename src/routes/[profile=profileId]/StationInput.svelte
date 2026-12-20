@@ -333,7 +333,8 @@
 		gap: 0.5rem;
 		margin: 0 calc(var(--line-width) * -1);
 		box-sizing: content-box;
-		padding: 0.5rem calc(2rem + 2 * var(--line-width)) 0.5rem 0.5rem;
+		padding: 0 calc(2rem + 2 * var(--line-width)) 0 0.5rem;
+		min-height: 2rem;
 		text-align: left;
 		width: 100%;
 		align-self: stretch;
