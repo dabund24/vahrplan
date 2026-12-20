@@ -52,88 +52,92 @@
 <ModalToggle showModalKey="showFilterModal">
 	<div class="button-content">{m.filter()}</div>
 </ModalToggle>
-<Modal showModalKey="showFilterModal" title={m.filter()} height="40rem">
-	<Tabs tabs={modalTabContent} isAtTopOnMobile={true} isBelowHeader={true} />
+<Modal showModalKey="showFilterModal" title={m.filter()} height="40rem" isScrollFromBottomOnMobile>
+	<Tabs tabs={modalTabContent} />
 </Modal>
 
 {#snippet generalFilter()}
-	<Setting
-		settingName={m.bike_carriage()}
-		bind:setting={$settings.options.bike}
-		settingInfo={{ type: "boolean" }}
-	/>
-	<Setting
-		settingName={m.accessible_connections()}
-		bind:setting={$settings.options.accessible}
-		settingInfo={{
-			type: "boolean",
-		}}
-	/>
-	<Setting
-		settingName={m.max_transfers()}
-		bind:setting={$settings.options.maxTransfers}
-		settingInfo={{
-			type: "options",
-			options: [
-				{ value: 0, name: "0" as LocalizedString },
-				{ value: 1, name: "1" as LocalizedString },
-				{ value: 2, name: "2" as LocalizedString },
-				{ value: 3, name: "3" as LocalizedString },
-				{ value: 4, name: "4" as LocalizedString },
-				{ value: 5, name: "5" as LocalizedString },
-				{ value: -1, name: "∞" as LocalizedString },
-			],
-		}}
-	/>
-	<Setting
-		settingName={m.min_transfer_time()}
-		bind:setting={$settings.options.minTransferTime}
-		settingInfo={{
-			type: "options",
-			options: [
-				{ value: 0, name: "0min" as LocalizedString },
-				{ value: 2, name: "2min" as LocalizedString },
-				{ value: 5, name: "5min" as LocalizedString },
-				{ value: 10, name: "10min" as LocalizedString },
-				{ value: 15, name: "15min" as LocalizedString },
-				{ value: 20, name: "20min" as LocalizedString },
-				{ value: 30, name: "30min" as LocalizedString },
-				{ value: 40, name: "40min" as LocalizedString },
-				{ value: 50, name: "50min" as LocalizedString },
-				{ value: 60, name: "1h" as LocalizedString },
-			],
-		}}
-	/>
+	<div class="tab-content padded-top-bottom">
+		<Setting
+			settingName={m.bike_carriage()}
+			bind:setting={$settings.options.bike}
+			settingInfo={{ type: "boolean" }}
+		/>
+		<Setting
+			settingName={m.accessible_connections()}
+			bind:setting={$settings.options.accessible}
+			settingInfo={{
+				type: "boolean",
+			}}
+		/>
+		<Setting
+			settingName={m.max_transfers()}
+			bind:setting={$settings.options.maxTransfers}
+			settingInfo={{
+				type: "options",
+				options: [
+					{ value: 0, name: "0" as LocalizedString },
+					{ value: 1, name: "1" as LocalizedString },
+					{ value: 2, name: "2" as LocalizedString },
+					{ value: 3, name: "3" as LocalizedString },
+					{ value: 4, name: "4" as LocalizedString },
+					{ value: 5, name: "5" as LocalizedString },
+					{ value: -1, name: "∞" as LocalizedString },
+				],
+			}}
+		/>
+		<Setting
+			settingName={m.min_transfer_time()}
+			bind:setting={$settings.options.minTransferTime}
+			settingInfo={{
+				type: "options",
+				options: [
+					{ value: 0, name: "0min" as LocalizedString },
+					{ value: 2, name: "2min" as LocalizedString },
+					{ value: 5, name: "5min" as LocalizedString },
+					{ value: 10, name: "10min" as LocalizedString },
+					{ value: 15, name: "15min" as LocalizedString },
+					{ value: 20, name: "20min" as LocalizedString },
+					{ value: 30, name: "30min" as LocalizedString },
+					{ value: 40, name: "40min" as LocalizedString },
+					{ value: 50, name: "50min" as LocalizedString },
+					{ value: 60, name: "1h" as LocalizedString },
+				],
+			}}
+		/>
+	</div>
 {/snippet}
 {#snippet meansFilter()}
-	<div class="quick-means-presets flex-row padded-top-bottom">
-		<button
-			onclick={() => void setQuickMeansPreset("all")}
-			type="button"
-			class="hoverable hoverable--visible"
-		>
-			{m.all_services()}
-		</button>
-		<button
-			onclick={() => void setQuickMeansPreset("regional")}
-			type="button"
-			class="hoverable hoverable--visible"
-		>
-			{m.regional_local_only()}
-		</button>
-		<button
-			onclick={() => void setQuickMeansPreset("longDistance")}
-			type="button"
-			class="hoverable hoverable--visible"
-		>
-			{m.long_distance_only()}
-		</button>
-	</div>
-	<hr />
-	<div class="flex-row products-wrapper padded-top-bottom">
-		{#each products as [productId, { name: productName }] (productId)}
-			<ProductToggle {productId} {productName} />
-		{/each}
+	<div class="flex-column tab-content">
+		<div class="quick-means-presets flex-row padded-top-bottom">
+			<button
+				onclick={() => void setQuickMeansPreset("all")}
+				type="button"
+				class="hoverable hoverable--visible"
+			>
+				{m.all_services()}
+			</button>
+			<button
+				onclick={() => void setQuickMeansPreset("regional")}
+				type="button"
+				class="hoverable hoverable--visible"
+			>
+				{m.regional_local_only()}
+			</button>
+			<button
+				onclick={() => void setQuickMeansPreset("longDistance")}
+				type="button"
+				class="hoverable hoverable--visible"
+			>
+				{m.long_distance_only()}
+			</button>
+		</div>
+		<hr />
+		<div class="flex-row products-wrapper padded-top-bottom">
+			{#each products as [productId, { name: productName }] (productId)}
+				<ProductToggle {productId} {productName} />
+			{/each}
+		</div>
 	</div>
 {/snippet}
 
@@ -154,5 +158,15 @@
 
 	.button-content {
 		padding: 0.5rem;
+	}
+
+	@media screen and (max-width: 999px) {
+		.flex-column {
+			flex-direction: column-reverse;
+		}
+
+		.tab-content {
+			margin-bottom: calc(var(--navbar-space--bottom) - env(safe-area-inset-bottom));
+		}
 	}
 </style>
