@@ -29,21 +29,17 @@
 		display: none;
 	}
 
-	:global(_::-webkit-full-page-media),
-	:global(_:future),
-	:global(:root) .safari-only {
-		display: block;
-	}
+	@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+		.safari-only {
+			display: block;
+		}
 
-	:global(_::-webkit-full-page-media),
-	:global(_:future),
-	:global(:root .inline-icons) .safari-only {
-		display: inline-block;
-	}
+		:global(.inline-icons) .safari-only {
+			display: inline-block;
+		}
 
-	:global(_::-webkit-full-page-media),
-	:global(_:future),
-	:global(:root) .other-os {
-		display: none;
+		.other-os {
+			display: none;
+		}
 	}
 </style>
