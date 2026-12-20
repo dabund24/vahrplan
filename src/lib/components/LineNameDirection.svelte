@@ -9,9 +9,17 @@
 		product?: Product;
 		direction?: string;
 		lineShape?: LineShape;
+		isAlert?: boolean;
 	};
 
-	const { lineName, productName, product, direction, lineShape }: Props = $props();
+	const {
+		lineName,
+		productName,
+		product,
+		direction,
+		lineShape,
+		isAlert = false,
+	}: Props = $props();
 
 	function lineColorToCssColor(lineColor: LineShape["background"]): string | undefined {
 		if (lineColor === undefined) {
@@ -50,9 +58,13 @@
 			>
 				{lineShape.lineName}
 			</span>
-		</b>
-	{:else}
-		<b>{lineName ?? productName}</b>
+		</b>{:else}<b>{lineName ?? productName}</b>{/if}{#if isAlert}<svg
+			width="0.4rem"
+			height="0.4rem"
+			viewBox="0 0 2 2"
+		>
+			<circle cx="1" cy="1" r="1" fill="var(--accent--red)" />
+		</svg>
 	{/if}
 	{#if direction !== undefined}
 		→ {direction}
@@ -85,5 +97,11 @@
 	}
 	.shape--trapezoid {
 		clip-path: polygon(100% 0, 50% 250%, 0 0);
+	}
+
+	svg {
+		display: inline;
+		vertical-align: top;
+		margin-left: 0.2rem;
 	}
 </style>

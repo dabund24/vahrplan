@@ -64,7 +64,9 @@ export const bvgJourneysParsedRes = {
 					},
 					tripNumber: "19318",
 					info: {
-						statuses: [],
+						statuses: [
+							"RE 4814 fällt aus. Es verkehrt ein Ersatzzug RE 70490 von MLIR (Lindau-Reutin) bis TU P (Ulm Hbf) für RE 4814.",
+						],
 						hints: [
 							"Fahrradmitnahme möglich (S+U Berlin Hauptbahnhof)",
 							"Fahrradmitnahme möglich (Flughafen BER)",

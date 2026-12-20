@@ -24,13 +24,16 @@ import type { UnpackedVahrplanResult } from "#lib/VahrplanResult.ts";
 import { dateDifference, getFirstAndLastTime } from "#lib/util.ts";
 import type {
 	FeatureCollection,
+	Hint,
 	Journey,
 	Leg,
 	Line,
 	Location,
 	Station,
+	Status,
 	Stop,
 	StopOver,
+	Warning,
 } from "hafas-client";
 import { transferToBlock } from "#lib/merge.ts";
 
@@ -479,26 +482,28 @@ export class FptfResponseParser<
 		return undefined;
 	};
 
-	protected override readonly parseLegInfo = (leg: Leg): LegBlock["info"] => {
-		const info: LegBlock["info"] = {
-			statuses: [],
-			hints: [],
-		};
-
-		const remarks = leg.remarks?.concat() ?? [];
-		remarks.push(...(leg.stopovers?.at(0)?.remarks ?? []));
-		remarks.push(...(leg.stopovers?.at(-1)?.remarks ?? []));
-
-		for (const remark of remarks ?? []) {
-			if (remark.type === "hint") {
-				info.hints.push(remark.text);
-			} else if (remark.text !== undefined) {
-				info.statuses.push(remark.text);
-			}
-		}
-
-		return info;
-	};
+	protected override readonly parseLegInfo = ({ remarks, stopovers }: Leg): LegBlock["info"] =>
+		[
+			...(remarks?.concat() ?? []),
+			...(stopovers?.at(0)?.remarks ?? []),
+			...(stopovers?.at(-1)?.remarks ?? []),
+		]
+			.filter(
+				(remark): remark is (Hint | Status | Warning) & { text: string } =>
+					remark.text !== undefined &&
+					remark.text !== "" &&
+					(remark.text.length < 36 || remark.text.includes(" ")), // filter out random UUIDs spotted in sbahnmuenchen profile
+			)
+			.reduce<LegBlock["info"]>(
+				({ statuses, hints }, remark) => {
+					if (remark.type === "hint") {
+						return { statuses, hints: [...hints, remark.text] };
+					} else {
+						return { hints, statuses: [...statuses, remark.text] };
+					}
+				},
+				{ statuses: [], hints: [] },
+			);
 
 	protected override readonly parseLoadFactor = (
 		loadFactor: string | undefined,

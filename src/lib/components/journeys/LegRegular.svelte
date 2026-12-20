@@ -99,11 +99,15 @@
 							product={block.product}
 							direction={block.direction}
 							lineShape={block.lineShape}
+							isAlert={block.info.statuses.length !== 0}
 						/>
 						<IconExpand />
 					</summary>
 					<div>
-						<TripLink leg={block} />
+						<div class="flex-row padded-top-bottom trip-buttons">
+							<JourneyInfo {block} />
+							<TripLink leg={block} />
+						</div>
 						<Stopovers
 							stopovers={block.stopovers}
 							{legIconAnchorPrefix}
@@ -113,7 +117,6 @@
 						/>
 					</div>
 				</details>
-				<JourneyInfo {block} />
 			{/if}
 		</div>
 		<div class="flex-row top-or-bottom">
@@ -150,21 +153,22 @@
 	}
 	.right-to-line {
 		width: 100%;
+		min-width: 0;
 	}
-	details:not(:last-child) {
+	details {
 		width: 100%;
 	}
 
 	summary {
-		margin: 0 var(--line-width) 0 calc(-0.5rem - var(--line-width));
+		margin-left: calc(-0.5rem - var(--line-width));
 		width: fit-content;
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.5rem;
 	}
 
-	details:not(:last-child) > *:not(summary) {
-		margin-right: calc(-16px - 1rem - 2 * var(--line-width));
+	.trip-buttons {
+		gap: 0.5rem;
 	}
 
 	details[open] summary > :global(svg) {

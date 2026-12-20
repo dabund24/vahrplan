@@ -36,7 +36,7 @@
 
 <style>
 	a {
-		margin: 0.5rem 0;
+		height: 1rem;
 		width: fit-content;
 		gap: 0.5rem;
 		text-decoration: none;

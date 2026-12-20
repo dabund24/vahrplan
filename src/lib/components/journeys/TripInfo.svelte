@@ -3,11 +3,9 @@
 	import Modal from "#lib/components/Modal.svelte";
 	import Warning from "#lib/components/Warning.svelte";
 	import IconInfo from "#lib/components/icons/IconInfo.svelte";
-	import { goto } from "$app/navigation";
-	import MiniTabs from "#lib/components/MiniTabs.svelte";
-	import type { ComponentProps, Snippet } from "svelte";
 	import LineNameDirection from "#lib/components/LineNameDirection.svelte";
 	import { m } from "#lib/paraglide/messages.js";
+	import ModalToggle from "#lib/components/ModalToggle.svelte";
 
 	type Props = {
 		block: LegBlock;
@@ -62,46 +60,22 @@
 		}
 		return info;
 	});
-
-	const tabs: ComponentProps<typeof MiniTabs>["tabs"] = $derived(
-		(Object.keys(info) as (keyof LegBlock["info"])[])
-			.filter((key) => info[key].length > 0)
-			.map(
-				(key) =>
-					({
-						statuses: {
-							title: m.journey_current_info(),
-							icon: infoIconRed,
-							content: statuses,
-						},
-						hints: {
-							title: m.journey_trip_info(),
-							icon: infoIconRegular,
-							content: hints,
-						},
-					})[key],
-			),
-	);
-
-	function showInfoModal(): Promise<void> {
-		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		return goto("", {
-			shallow: true,
-			state: { [`showTripInfoModal${blockKey}`]: true },
-		});
-	}
 </script>
 
-{#snippet infoIconRed()}
-	<IconInfo color="red" />
-{/snippet}
+{#if info.statuses.length > 0 || info.hints.length > 0}
+	<ModalToggle showModalKey="showTripInfoModal{blockKey}">
+		<span class="padded-top-bottom">
+			<IconInfo color={info.statuses.length > 0 ? "red" : undefined} />
+		</span>
+	</ModalToggle>
+{/if}
 
-{#snippet infoIconRegular()}
-	<IconInfo />
-{/snippet}
+<Modal showModalKey={`showTripInfoModal${blockKey}`}>
+	{#snippet title()}
+		<LineNameDirection lineName={name} {productName} {product} {lineShape} />
+	{/snippet}
 
-{#snippet statuses()}
-	<ul>
+	<ul class="padded-top-bottom">
 		{#each info.statuses as warningText, i (i)}
 			<li>
 				<Warning color="red">
@@ -109,11 +83,6 @@
 				</Warning>
 			</li>
 		{/each}
-	</ul>
-{/snippet}
-
-{#snippet hints()}
-	<ul class="padded-top-bottom">
 		{#each info.hints as warningText, i (i)}
 			<li>
 				<Warning>
@@ -122,28 +91,4 @@
 			</li>
 		{/each}
 	</ul>
-{/snippet}
-
-{#if info.statuses.length > 0 || info.hints.length > 0}
-	<button
-		title={m.journey_show_trip_info()}
-		class="hoverable hoverable--visible"
-		onclick={showInfoModal}
-	>
-		<IconInfo color={info.statuses.length > 0 ? "red" : undefined} />
-	</button>
-{/if}
-
-<MiniTabs {tabEnvironment} {tabs} />
-
-{#snippet tabEnvironment(miniTabs: Snippet, tabContent: Snippet)}
-	<Modal showModalKey={`showTripInfoModal${blockKey}`} height="20rem" children={tabContent}>
-		{#snippet headerItems()}
-			{@render miniTabs()}
-		{/snippet}
-
-		{#snippet title()}
-			<LineNameDirection lineName={name} {productName} {product} {lineShape} />
-		{/snippet}
-	</Modal>
-{/snippet}
+</Modal>
