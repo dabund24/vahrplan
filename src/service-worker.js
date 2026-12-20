@@ -86,7 +86,7 @@ sw.addEventListener("fetch", (event) => {
 /**
  * Decides whether the content of a url should be cached by the service worker or the browser.
  * Here, the service worker stores just stuff related to the app shell.
- * Caching of dynamic content is handled separately in `hooks.server.ts`
+ * Caching of dynamic content is handled separately in the corresponding {@linkcode ApiClient} implementation
  * @param {string} url
  * @returns {boolean} `true` if caching is preferred to be handled by the service worker, `false` if the node server decides on caching
  */
