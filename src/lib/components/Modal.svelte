@@ -12,9 +12,17 @@
 		children: Snippet;
 		headerItems?: Snippet;
 		showModalKey: keyof App.PageState;
+		isScrollFromBottomOnMobile?: boolean;
 	};
 
-	let { title, height = "fit-content", children, headerItems, showModalKey }: Props = $props();
+	let {
+		title,
+		height = "fit-content",
+		children,
+		headerItems,
+		showModalKey,
+		isScrollFromBottomOnMobile = false,
+	}: Props = $props();
 
 	let dialog: HTMLDialogElement | undefined = $state();
 
@@ -31,9 +39,10 @@
 		bind:this={dialog}
 		onclick={() => void dialog?.close()}
 		onclose={() => void history.back()}
+		class:reverse-scroll={isScrollFromBottomOnMobile}
 	>
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
-		<div onclick={(e) => void e.stopPropagation()} style:height>
+		<div onclick={(e) => void e.stopPropagation()} style:--dialog-height={height}>
 			<Header {title}>
 				{@render headerItems?.()}
 				<button
@@ -63,6 +72,9 @@
 		padding: 0;
 		scrollbar-width: thin;
 		max-height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 5rem);
+		> :first-child {
+			height: var(--dialog-height);
+		}
 	}
 	dialog::backdrop {
 		background: var(--background-color--transparent);
@@ -93,5 +105,36 @@
 
 	.content-wrapper {
 		padding-bottom: 0.5rem;
+		margin-top: auto;
+	}
+
+	@media screen and (max-width: 999px) {
+		dialog[open] {
+			border: none;
+			border-top: var(--border);
+			margin: auto 0 0;
+			padding-bottom: env(safe-area-inset-bottom);
+			width: 100%;
+			max-width: unset;
+			border-radius: 0;
+
+			> :first-child {
+				height: unset;
+			}
+		}
+
+		.reverse-scroll[open] {
+			display: flex;
+			flex-direction: column-reverse;
+		}
+
+		@keyframes zoom {
+			from {
+				transform: translateY(1rem);
+			}
+			to {
+				transform: translateY(0);
+			}
+		}
 	}
 </style>
