@@ -99,6 +99,7 @@
 							product={block.product}
 							direction={block.direction}
 							lineShape={block.lineShape}
+							isAlert={block.info.statuses.length !== 0}
 						/>
 						<IconExpand />
 					</summary>
