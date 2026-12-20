@@ -24,6 +24,6 @@
 		settingName={m.share_generate_short_link()}
 		settingInfo={{ type: "boolean" }}
 		bind:setting={isGenerateShortUrl}
-		tooltipText={m.share_generate_short_link_help()}
+		tooltipText={m.share_generate_short_link_help_diagram()}
 	/>
 </FormModal>
