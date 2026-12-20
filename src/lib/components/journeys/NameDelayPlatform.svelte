@@ -87,6 +87,7 @@
 <style>
 	.name-delay-platform {
 		width: 100%;
+		min-width: 0;
 	}
 	.station {
 		text-overflow: ellipsis;

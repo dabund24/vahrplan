@@ -153,13 +153,14 @@
 	}
 	.right-to-line {
 		width: 100%;
+		min-width: 0;
 	}
-	details:not(:last-child) {
+	details {
 		width: 100%;
 	}
 
 	summary {
-		margin: 0 var(--line-width) 0 calc(-0.5rem - var(--line-width));
+		margin-left: calc(-0.5rem - var(--line-width));
 		width: fit-content;
 		align-items: center;
 		gap: 0.5rem;
@@ -168,10 +169,6 @@
 
 	.trip-buttons {
 		gap: 0.5rem;
-	}
-
-	details:not(:last-child) > *:not(summary) {
-		margin-right: calc(-16px - 1rem - 2 * var(--line-width));
 	}
 
 	details[open] summary > :global(svg) {
