@@ -395,5 +395,10 @@
 		.clear-input:active {
 			padding-left: calc(2.375rem + 3 * var(--line-width));
 		}
+		@media screen and (pointer: coarse) {
+			.clear-input:where(:active, :hover) {
+				padding-left: calc(2.375rem + 3 * var(--line-width));
+			}
+		}
 	}
 </style>
