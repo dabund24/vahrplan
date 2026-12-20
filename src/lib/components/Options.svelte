@@ -127,7 +127,7 @@
 					/>
 				</svg>
 			</button>
-			<ul class="options">
+			<ul class="options flex-column">
 				{@render optionsContent()}
 			</ul>
 		</div>
@@ -180,6 +180,10 @@
 		text-decoration: none;
 		border-color: transparent;
 		background-color: transparent;
+	}
+
+	.options {
+		flex-direction: column-reverse;
 	}
 
 	/*
