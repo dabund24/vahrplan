@@ -55,7 +55,7 @@
 		title={m.options()}
 		style="anchor-name: --{id}-popover-button"
 		popovertarget="{id}-popover"
-		class="hoverable"
+		class="hoverable hoverable--visible"
 		class:hoverable--accent={isAccent}
 	>
 		<IconOptions />
