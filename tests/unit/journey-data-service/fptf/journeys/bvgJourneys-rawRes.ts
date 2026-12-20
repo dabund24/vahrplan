@@ -775,6 +775,10 @@ export const bvgJourneysRawRes = {
 									text: "",
 								},
 								{
+									type: "hint",
+									text: null,
+								},
+								{
 									type: "status",
 									text: "20261220-89497421-de79-33ae-8f17-87e8a3c565c5",
 								},

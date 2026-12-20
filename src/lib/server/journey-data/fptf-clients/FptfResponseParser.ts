@@ -491,7 +491,7 @@ export class FptfResponseParser<
 			.filter(
 				(remark): remark is (Hint | Status | Warning) & { text: string } =>
 					remark.text !== undefined &&
-					remark.text !== "" &&
+					(remark.text ?? "") !== "" &&
 					(remark.text.length < 36 || remark.text.includes(" ")), // filter out random UUIDs spotted in sbahnmuenchen profile
 			)
 			.reduce<LegBlock["info"]>(
