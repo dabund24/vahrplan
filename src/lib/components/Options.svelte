@@ -37,10 +37,17 @@
 		id: string;
 		options: OptionElement[];
 		isExpandedToTop?: boolean;
+		isVisible?: boolean;
 		isAccent?: boolean;
 	};
 
-	let { id, options, isExpandedToTop = false, isAccent = false }: Props = $props();
+	let {
+		id,
+		options,
+		isExpandedToTop = false,
+		isVisible = false,
+		isAccent = false,
+	}: Props = $props();
 
 	let popoverElement: HTMLElement;
 
@@ -55,7 +62,8 @@
 		title={m.options()}
 		style="anchor-name: --{id}-popover-button"
 		popovertarget="{id}-popover"
-		class="hoverable hoverable--visible"
+		class="hoverable"
+		class:hoverable--visible={isVisible}
 		class:hoverable--accent={isAccent}
 	>
 		<IconOptions />
