@@ -103,7 +103,10 @@
 						<IconExpand />
 					</summary>
 					<div>
-						<TripLink leg={block} />
+						<div class="flex-row padded-top-bottom trip-buttons">
+							<JourneyInfo {block} />
+							<TripLink leg={block} />
+						</div>
 						<Stopovers
 							stopovers={block.stopovers}
 							{legIconAnchorPrefix}
@@ -113,7 +116,6 @@
 						/>
 					</div>
 				</details>
-				<JourneyInfo {block} />
 			{/if}
 		</div>
 		<div class="flex-row top-or-bottom">
@@ -161,6 +163,10 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.5rem;
+	}
+
+	.trip-buttons {
+		gap: 0.5rem;
 	}
 
 	details:not(:last-child) > *:not(summary) {
