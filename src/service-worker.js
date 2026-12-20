@@ -93,6 +93,7 @@ sw.addEventListener("fetch", (event) => {
 function urlIsCachedByServiceWorker(url) {
 	return (
 		url.includes("/__data.json") || // paraglide
+		url.includes("/api/profile") || // profile api results are constant for a version
 		!(
 			url.includes("/api/") || // api requests are always handled by the server
 			url.includes("/diagram?") || // loading diagrams with data includes api requests, so they are handled by the server
