@@ -1,9 +1,6 @@
 <script lang="ts">
 	import Setting from "#lib/components/Setting.svelte";
 	import { settings } from "#lib/state/settingStore.ts";
-	import ButtonModal from "#lib/components/ModalToggle.svelte";
-	import Warning from "#lib/components/Warning.svelte";
-	import Modal from "#lib/components/Modal.svelte";
 	import { m } from "#lib/paraglide/messages.js";
 </script>
 
@@ -74,32 +71,6 @@
 		bind:setting={$settings.general.isMapAlwaysLight}
 		settingInfo={{ type: "boolean" }}
 	/>
-	<h2>{m.settings_short_links()}</h2>
-	<div class="button-modal-container">
-		<Modal title={m.settings_short_links_how_it_works()} showModalKey="showPrivacyLinkModal">
-			<div class="inline-icons">
-				<p>
-					{m.settings_short_links_text_a()}
-				</p>
-				<p>
-					{m.settings_short_links_text_b()}
-				</p>
-			</div>
-		</Modal>
-		<ButtonModal showModalKey="showPrivacyLinkModal">
-			<Warning>{m.settings_short_links_how_it_works()}</Warning>
-		</ButtonModal>
-	</div>
-	<Setting
-		settingName={m.settings_short_links_for_search_queries()}
-		bind:setting={$settings.general.shortLinksDiagrams}
-		settingInfo={{ type: "boolean" }}
-	/>
-	<Setting
-		settingName={m.settings_short_links_for_journeys()}
-		bind:setting={$settings.general.shortLinksJourneys}
-		settingInfo={{ type: "boolean" }}
-	/>
 	<h2>{m.settings_remember_choices()}</h2>
 	<Setting
 		settingName={m.settings_remember_choices_app_settings()}
@@ -119,10 +90,6 @@
 </div>
 
 <style>
-	.button-modal-container {
-		margin: 0.5rem 0;
-	}
-
 	@media screen and (min-width: 1000px) {
 		:global(main) {
 			overflow-y: auto;

@@ -1,26 +1,26 @@
 import type { KeylessDatabaseEntry } from "#lib/types.ts";
 import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
 import { toast } from "#lib/state/toastStore.ts";
-import { settings } from "#lib/state/settingStore.ts";
-import { get } from "svelte/store";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { page } from "$app/state";
 import { deLocalizeHref } from "#lib/paraglide/runtime.js";
 import { m } from "#lib/paraglide/messages.js";
-import { share } from "#lib/share.ts";
+import { shareUrl } from "#lib/share/share.ts";
 
 /**
  * shares a diagram and shows the share dialog if supported.
  * Generates a short url if enabled in the settings.
- * @param formData
  */
-export async function shareDiagram(formData: DisplayedFormData | undefined): Promise<void> {
+export async function shareDiagram(
+	formData: DisplayedFormData | undefined,
+	isGenerateShortUrl: boolean,
+): Promise<void> {
 	if (formData === undefined) {
 		return;
 	}
 
 	let urlHref: string | undefined;
-	if (get(settings).general.shortLinksDiagrams) {
+	if (isGenerateShortUrl) {
 		urlHref = (await generateDiagramShortUrl(formData))?.href;
 	}
 
@@ -31,7 +31,7 @@ export async function shareDiagram(formData: DisplayedFormData | undefined): Pro
 
 	urlHref = deLocalizeHref(urlHref);
 
-	void share(document.title, urlHref);
+	void shareUrl(document.title, urlHref);
 }
 
 /**

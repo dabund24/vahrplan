@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { type ComponentProps } from "svelte";
 	import Options from "#lib/components/Options.svelte";
-	import { shareJourney } from "./share";
 	import IconTickets from "#lib/components/icons/IconTickets.svelte";
 	import IconShare from "#lib/components/icons/IconShare.svelte";
 	import IconRefresh from "#lib/components/icons/IconRefresh.svelte";
@@ -9,8 +8,10 @@
 	import { getSelectedData } from "#lib/state/selectedData.svelte.js";
 	import { getDisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
 	import { refreshDiagramData } from "#lib/state/diagramData.svelte.js";
-	import { page } from "$app/state";
 	import { m } from "#lib/paraglide/messages.js";
+	import IconCalendar from "#lib/components/icons/IconCalendar.svelte";
+	import ShareJourneyModal from "./ShareJourneyModal.svelte";
+	import SaveJourneyToCalendarModal from "./SaveJourneyToCalendarModal.svelte";
 
 	const selectedData = $derived(getSelectedData());
 	const displayedJourney = $derived(getDisplayedJourney());
@@ -23,13 +24,16 @@
 			onClick: () => refreshDiagramData(selectedData),
 		},
 		{
-			type: "function",
+			type: "modal",
 			name: m.share(),
 			icon: iconShare,
-			onClick: async () =>
-				shareJourney(displayedJourney, selectedData, {
-					profileConfig: page.data.profileConfig,
-				}),
+			showModalKey: "showShareJourneyModal",
+		},
+		{
+			type: "modal",
+			name: m.calendar_save_to_calendar(),
+			icon: iconCalendar,
+			showModalKey: "showSaveJourneyToCalendarModal",
 		},
 		{
 			type: "bookmark",
@@ -53,9 +57,15 @@
 {#snippet iconShare()}
 	<IconShare />
 {/snippet}
+{#snippet iconCalendar()}
+	<IconCalendar />
+{/snippet}
 {#snippet iconTickets()}
 	<IconTickets />
 {/snippet}
+
+<ShareJourneyModal />
+<SaveJourneyToCalendarModal />
 
 {#if selectedData.isFullJourneySelected}
 	<ResponsiveOptions id="journey-options" {options} isExpandedToTop={true} />
