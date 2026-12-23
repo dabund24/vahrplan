@@ -3,7 +3,6 @@ import { QueryParamSettable } from "#lib/api-client/QueryParamSettableApiClient.
 import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
 import type { RequestEvent } from "./$types";
 import type { Ctx, Trip } from "#lib/types.ts";
-import { browser } from "$app/env";
 import { PathParamSettable } from "#lib/api-client/PathParamSettableApiClient.ts";
 
 type ReqType = {
@@ -62,18 +61,13 @@ export class GetTripApiClient extends NonApiUsable<ReqType, Trip, RequestEvent>(
 		{ apiPathBase }: Pick<Ctx, "apiPathBase">,
 	): `${Ctx["apiPathBase"]}${string}` => `${apiPathBase}trip/${encodeURIComponent(tripId)}`;
 
-	public override formatNonApiUrlSuffix = (
+	protected override formatNonApiPath = (
 		content: ReqType,
-		ctx: Pick<Ctx, "profileConfig" | "pathBase">,
-	): URL => {
-		const queryParams = this.formatQueryParams(content);
-		const path = `${ctx.pathBase}trip/${encodeURIComponent(content.tripId)}`;
-		const url = new URL(path, browser ? location.origin : "http://localhost");
-		for (const [queryParamKey, queryParamValue] of queryParams) {
-			url.searchParams.append(queryParamKey, queryParamValue);
-		}
-		return url;
-	};
+		{ pathBase }: Pick<Ctx, "profileConfig" | "pathBase">,
+	): { path: string; query: URLSearchParams } => ({
+		path: `${pathBase}trip/${encodeURIComponent(content.tripId)}`,
+		query: this.formatQueryParams(content),
+	});
 
 	protected override requestEventFromUrl = (
 		url: URL,

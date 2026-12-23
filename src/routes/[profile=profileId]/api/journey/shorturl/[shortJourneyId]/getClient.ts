@@ -3,7 +3,6 @@ import { PathParamSettable } from "#lib/api-client/PathParamSettableApiClient.ts
 import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
 import { YEAR_IN_SECONDS } from "#lib/constants.ts";
 import { NonApiUsable } from "#lib/api-client/NonApiUsableApiClient.ts";
-import { browser } from "$app/env";
 import type { Ctx } from "#lib/types.ts";
 
 export class GetJourneyShortUrlApiClient extends NonApiUsable<string, string[], RequestEvent>()(
@@ -25,14 +24,12 @@ export class GetJourneyShortUrlApiClient extends NonApiUsable<string, string[], 
 		reqEvent: MinimalRequestEvent<"GET", RequestEvent>,
 	): string => reqEvent.params.shortJourneyId;
 
-	protected override formatNonApiUrlSuffix = (
+	protected override formatNonApiPath = (
 		content: string,
-		ctx: Pick<Ctx, "profileConfig" | "pathBase">,
-	): URL => {
-		const { pathBase } = ctx;
-		const path = `${pathBase}journey/shorturl/${content}`;
-		return new URL(path, browser ? location.origin : "http://localhost");
-	};
+		{ pathBase }: Pick<Ctx, "profileConfig" | "pathBase">,
+	): { path: string } => ({
+		path: `${pathBase}journey/shorturl/${content}`,
+	});
 
 	protected override requestEventFromUrl = (
 		url: URL,

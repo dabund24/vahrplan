@@ -19,28 +19,42 @@ export function NonApiUsable<ReqT, ResT, RequestEventT extends ApiClientRequestE
 	>(base: BaseT) {
 		abstract class NonApiUsable extends base {
 			/**
-			 * format the suffix of a url for non-api purposes. The prefix is passed in `basePath`
+			 * format the path (prefixed with `ctx.pathBase`) and query of a url for non-api purposes
 			 * @param content
 			 * @param ctx
 			 */
-			protected abstract formatNonApiUrlSuffix: (
+			protected abstract formatNonApiPath: (
 				content: ReqT,
 				ctx: Pick<Ctx, "profileConfig" | "pathBase">,
-			) => URL;
+			) => { path: string; query?: URLSearchParams };
 
 			/**
-			 * format a url for non-api purposes
+			 * format a root-relative href (path and query, without origin) for non-api purposes
 			 *
-			 * must not be overridden by api client implementations. override `formatNonApiUrlSuffix` instead
+			 * must not be overridden by api client implementations. override `formatNonApiPath` instead
 			 * @param content
 			 * @param ctx
 			 * @sealed
 			 */
-			public formatNonApiUrl = (content: ReqT, ctx: Pick<Ctx, "profileConfig">): URL => {
+			public formatNonApiHref = (content: ReqT, ctx: Pick<Ctx, "profileConfig">): string => {
 				const { lang, id } = ctx.profileConfig;
 				const pathBase: Ctx["pathBase"] = `/${lang}/${id}/`;
-				return this.formatNonApiUrlSuffix(content, { ...ctx, pathBase });
+				const { path, query } = this.formatNonApiPath(content, { ...ctx, pathBase });
+				return query !== undefined && query.size > 0 ? `${path}?${query.toString()}` : path;
 			};
+
+			/**
+			 * format an absolute url for non-api purposes
+			 *
+			 * must not be overridden by api client implementations. override `formatNonApiPath` instead
+			 * @param content
+			 * @param ctx `origin` is the origin of the resulting url, e.g. `location.origin` or `event.url.origin`
+			 * @sealed
+			 */
+			public formatNonApiUrl = (
+				content: ReqT,
+				ctx: Pick<Ctx, "profileConfig"> & { origin: string },
+			): URL => new URL(this.formatNonApiHref(content, ctx), ctx.origin);
 
 			/**
 			 * mock a request event from a url. The request event should be passable to the `parseRequest()` method
