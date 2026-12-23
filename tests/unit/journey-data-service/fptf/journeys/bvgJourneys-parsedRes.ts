@@ -20,7 +20,7 @@ export const bvgJourneysParsedRes = {
 						},
 						time: {
 							departure: {
-								time: new Date("2025-12-08T02:13:00.000Z"),
+								time: "2025-12-08T03:13:00+01:00",
 								delay: 0,
 								status: "on-time",
 							},
@@ -42,7 +42,7 @@ export const bvgJourneysParsedRes = {
 						},
 						time: {
 							arrival: {
-								time: new Date("2025-12-08T03:06:00.000Z"),
+								time: "2025-12-08T04:06:00+01:00",
 								delay: 0,
 								status: "on-time",
 							},
@@ -85,12 +85,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:15:00.000Z"),
+									time: "2025-12-08T03:15:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:16:00.000Z"),
+									time: "2025-12-08T03:16:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -112,12 +112,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:17:00.000Z"),
+									time: "2025-12-08T03:17:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:18:00.000Z"),
+									time: "2025-12-08T03:18:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -139,12 +139,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:19:00.000Z"),
+									time: "2025-12-08T03:19:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:20:00.000Z"),
+									time: "2025-12-08T03:20:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -166,12 +166,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:21:00.000Z"),
+									time: "2025-12-08T03:21:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:22:00.000Z"),
+									time: "2025-12-08T03:22:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -193,12 +193,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:24:00.000Z"),
+									time: "2025-12-08T03:24:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:24:00.000Z"),
+									time: "2025-12-08T03:24:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -220,12 +220,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:26:00.000Z"),
+									time: "2025-12-08T03:26:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:26:00.000Z"),
+									time: "2025-12-08T03:26:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -247,12 +247,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:29:00.000Z"),
+									time: "2025-12-08T03:29:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:35:00.000Z"),
+									time: "2025-12-08T03:35:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -274,12 +274,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:38:00.000Z"),
+									time: "2025-12-08T03:38:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:38:00.000Z"),
+									time: "2025-12-08T03:38:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -301,12 +301,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:40:00.000Z"),
+									time: "2025-12-08T03:40:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:40:00.000Z"),
+									time: "2025-12-08T03:40:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -328,12 +328,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:43:00.000Z"),
+									time: "2025-12-08T03:43:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:44:00.000Z"),
+									time: "2025-12-08T03:44:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -355,12 +355,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:46:00.000Z"),
+									time: "2025-12-08T03:46:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:46:00.000Z"),
+									time: "2025-12-08T03:46:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -382,12 +382,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:48:00.000Z"),
+									time: "2025-12-08T03:48:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:49:00.000Z"),
+									time: "2025-12-08T03:49:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -409,12 +409,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:53:00.000Z"),
+									time: "2025-12-08T03:53:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:53:00.000Z"),
+									time: "2025-12-08T03:53:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -436,12 +436,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:55:00.000Z"),
+									time: "2025-12-08T03:55:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:55:00.000Z"),
+									time: "2025-12-08T03:55:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -463,12 +463,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:58:00.000Z"),
+									time: "2025-12-08T03:58:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:58:00.000Z"),
+									time: "2025-12-08T03:58:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -490,12 +490,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:02:00.000Z"),
+									time: "2025-12-08T04:02:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:03:00.000Z"),
+									time: "2025-12-08T04:03:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -529,12 +529,12 @@ export const bvgJourneysParsedRes = {
 				},
 			],
 			arrivalTime: {
-				time: new Date("2025-12-08T03:06:00.000Z"),
+				time: "2025-12-08T04:06:00+01:00",
 				delay: 0,
 				status: "on-time",
 			},
 			departureTime: {
-				time: new Date("2025-12-08T02:13:00.000Z"),
+				time: "2025-12-08T03:13:00+01:00",
 				delay: 0,
 				status: "on-time",
 			},
@@ -562,7 +562,7 @@ export const bvgJourneysParsedRes = {
 						},
 						time: {
 							departure: {
-								time: new Date("2025-12-08T02:26:00.000Z"),
+								time: "2025-12-08T03:26:00+01:00",
 								delay: 0,
 								status: "on-time",
 							},
@@ -584,7 +584,7 @@ export const bvgJourneysParsedRes = {
 						},
 						time: {
 							arrival: {
-								time: new Date("2025-12-08T03:16:00.000Z"),
+								time: "2025-12-08T04:16:00+01:00",
 								delay: 0,
 								status: "on-time",
 							},
@@ -625,12 +625,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:28:00.000Z"),
+									time: "2025-12-08T03:28:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:28:00.000Z"),
+									time: "2025-12-08T03:28:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -652,12 +652,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:30:00.000Z"),
+									time: "2025-12-08T03:30:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:30:00.000Z"),
+									time: "2025-12-08T03:30:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -679,12 +679,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:32:00.000Z"),
+									time: "2025-12-08T03:32:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:32:00.000Z"),
+									time: "2025-12-08T03:32:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -706,12 +706,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:34:00.000Z"),
+									time: "2025-12-08T03:34:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:34:00.000Z"),
+									time: "2025-12-08T03:34:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -733,12 +733,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:36:00.000Z"),
+									time: "2025-12-08T03:36:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:37:00.000Z"),
+									time: "2025-12-08T03:37:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -760,12 +760,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:39:00.000Z"),
+									time: "2025-12-08T03:39:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:39:00.000Z"),
+									time: "2025-12-08T03:39:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -787,12 +787,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:42:00.000Z"),
+									time: "2025-12-08T03:42:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:43:00.000Z"),
+									time: "2025-12-08T03:43:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -814,12 +814,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:45:00.000Z"),
+									time: "2025-12-08T03:45:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:45:00.000Z"),
+									time: "2025-12-08T03:45:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -841,12 +841,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:47:00.000Z"),
+									time: "2025-12-08T03:47:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:50:00.000Z"),
+									time: "2025-12-08T03:50:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -868,12 +868,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:53:00.000Z"),
+									time: "2025-12-08T03:53:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:53:00.000Z"),
+									time: "2025-12-08T03:53:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -895,12 +895,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:55:00.000Z"),
+									time: "2025-12-08T03:55:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:56:00.000Z"),
+									time: "2025-12-08T03:56:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -922,12 +922,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:58:00.000Z"),
+									time: "2025-12-08T03:58:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:58:00.000Z"),
+									time: "2025-12-08T03:58:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -949,12 +949,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:02:00.000Z"),
+									time: "2025-12-08T04:02:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:03:00.000Z"),
+									time: "2025-12-08T04:03:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -976,12 +976,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:05:00.000Z"),
+									time: "2025-12-08T04:05:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:05:00.000Z"),
+									time: "2025-12-08T04:05:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1003,12 +1003,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:08:00.000Z"),
+									time: "2025-12-08T04:08:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:08:00.000Z"),
+									time: "2025-12-08T04:08:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1030,12 +1030,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:12:00.000Z"),
+									time: "2025-12-08T04:12:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:12:00.000Z"),
+									time: "2025-12-08T04:12:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1069,12 +1069,12 @@ export const bvgJourneysParsedRes = {
 				},
 			],
 			arrivalTime: {
-				time: new Date("2025-12-08T03:16:00.000Z"),
+				time: "2025-12-08T04:16:00+01:00",
 				delay: 0,
 				status: "on-time",
 			},
 			departureTime: {
-				time: new Date("2025-12-08T02:26:00.000Z"),
+				time: "2025-12-08T03:26:00+01:00",
 				delay: 0,
 				status: "on-time",
 			},
@@ -1102,7 +1102,7 @@ export const bvgJourneysParsedRes = {
 						},
 						time: {
 							departure: {
-								time: new Date("2025-12-08T02:46:00.000Z"),
+								time: "2025-12-08T03:46:00+01:00",
 								delay: 0,
 								status: "on-time",
 							},
@@ -1124,7 +1124,7 @@ export const bvgJourneysParsedRes = {
 						},
 						time: {
 							arrival: {
-								time: new Date("2025-12-08T03:36:00.000Z"),
+								time: "2025-12-08T04:36:00+01:00",
 								delay: 0,
 								status: "on-time",
 							},
@@ -1165,12 +1165,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:48:00.000Z"),
+									time: "2025-12-08T03:48:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:48:00.000Z"),
+									time: "2025-12-08T03:48:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1192,12 +1192,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:50:00.000Z"),
+									time: "2025-12-08T03:50:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:50:00.000Z"),
+									time: "2025-12-08T03:50:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1219,12 +1219,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:52:00.000Z"),
+									time: "2025-12-08T03:52:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:52:00.000Z"),
+									time: "2025-12-08T03:52:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1246,12 +1246,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:54:00.000Z"),
+									time: "2025-12-08T03:54:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:54:00.000Z"),
+									time: "2025-12-08T03:54:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1273,12 +1273,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:56:00.000Z"),
+									time: "2025-12-08T03:56:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:57:00.000Z"),
+									time: "2025-12-08T03:57:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1300,12 +1300,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T02:59:00.000Z"),
+									time: "2025-12-08T03:59:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T02:59:00.000Z"),
+									time: "2025-12-08T03:59:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1327,12 +1327,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:02:00.000Z"),
+									time: "2025-12-08T04:02:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:03:00.000Z"),
+									time: "2025-12-08T04:03:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1354,12 +1354,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:05:00.000Z"),
+									time: "2025-12-08T04:05:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:05:00.000Z"),
+									time: "2025-12-08T04:05:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1381,12 +1381,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:07:00.000Z"),
+									time: "2025-12-08T04:07:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:10:00.000Z"),
+									time: "2025-12-08T04:10:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1408,12 +1408,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:13:00.000Z"),
+									time: "2025-12-08T04:13:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:13:00.000Z"),
+									time: "2025-12-08T04:13:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1435,12 +1435,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:15:00.000Z"),
+									time: "2025-12-08T04:15:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:16:00.000Z"),
+									time: "2025-12-08T04:16:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1462,12 +1462,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:18:00.000Z"),
+									time: "2025-12-08T04:18:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:18:00.000Z"),
+									time: "2025-12-08T04:18:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1489,12 +1489,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:22:00.000Z"),
+									time: "2025-12-08T04:22:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:23:00.000Z"),
+									time: "2025-12-08T04:23:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1516,12 +1516,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:25:00.000Z"),
+									time: "2025-12-08T04:25:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:25:00.000Z"),
+									time: "2025-12-08T04:25:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1543,12 +1543,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:28:00.000Z"),
+									time: "2025-12-08T04:28:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:28:00.000Z"),
+									time: "2025-12-08T04:28:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1570,12 +1570,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:32:00.000Z"),
+									time: "2025-12-08T04:32:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:32:00.000Z"),
+									time: "2025-12-08T04:32:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1609,12 +1609,12 @@ export const bvgJourneysParsedRes = {
 				},
 			],
 			arrivalTime: {
-				time: new Date("2025-12-08T03:36:00.000Z"),
+				time: "2025-12-08T04:36:00+01:00",
 				delay: 0,
 				status: "on-time",
 			},
 			departureTime: {
-				time: new Date("2025-12-08T02:46:00.000Z"),
+				time: "2025-12-08T03:46:00+01:00",
 				delay: 0,
 				status: "on-time",
 			},
@@ -1642,7 +1642,7 @@ export const bvgJourneysParsedRes = {
 						},
 						time: {
 							departure: {
-								time: new Date("2025-12-08T03:06:00.000Z"),
+								time: "2025-12-08T04:06:00+01:00",
 								delay: 0,
 								status: "on-time",
 							},
@@ -1664,7 +1664,7 @@ export const bvgJourneysParsedRes = {
 						},
 						time: {
 							arrival: {
-								time: new Date("2025-12-08T03:56:00.000Z"),
+								time: "2025-12-08T04:56:00+01:00",
 								delay: 0,
 								status: "on-time",
 							},
@@ -1705,12 +1705,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:08:00.000Z"),
+									time: "2025-12-08T04:08:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:08:00.000Z"),
+									time: "2025-12-08T04:08:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1732,12 +1732,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:10:00.000Z"),
+									time: "2025-12-08T04:10:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:10:00.000Z"),
+									time: "2025-12-08T04:10:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1759,12 +1759,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:12:00.000Z"),
+									time: "2025-12-08T04:12:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:12:00.000Z"),
+									time: "2025-12-08T04:12:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1786,12 +1786,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:14:00.000Z"),
+									time: "2025-12-08T04:14:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:14:00.000Z"),
+									time: "2025-12-08T04:14:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1813,12 +1813,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:16:00.000Z"),
+									time: "2025-12-08T04:16:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:17:00.000Z"),
+									time: "2025-12-08T04:17:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1840,12 +1840,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:19:00.000Z"),
+									time: "2025-12-08T04:19:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:19:00.000Z"),
+									time: "2025-12-08T04:19:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1867,12 +1867,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:22:00.000Z"),
+									time: "2025-12-08T04:22:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:23:00.000Z"),
+									time: "2025-12-08T04:23:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1894,12 +1894,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:25:00.000Z"),
+									time: "2025-12-08T04:25:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:25:00.000Z"),
+									time: "2025-12-08T04:25:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1921,12 +1921,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:27:00.000Z"),
+									time: "2025-12-08T04:27:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:30:00.000Z"),
+									time: "2025-12-08T04:30:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1948,12 +1948,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:33:00.000Z"),
+									time: "2025-12-08T04:33:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:33:00.000Z"),
+									time: "2025-12-08T04:33:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -1975,12 +1975,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:35:00.000Z"),
+									time: "2025-12-08T04:35:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:36:00.000Z"),
+									time: "2025-12-08T04:36:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2002,12 +2002,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:38:00.000Z"),
+									time: "2025-12-08T04:38:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:38:00.000Z"),
+									time: "2025-12-08T04:38:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2029,12 +2029,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:42:00.000Z"),
+									time: "2025-12-08T04:42:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:43:00.000Z"),
+									time: "2025-12-08T04:43:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2056,12 +2056,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:45:00.000Z"),
+									time: "2025-12-08T04:45:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:45:00.000Z"),
+									time: "2025-12-08T04:45:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2083,12 +2083,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:48:00.000Z"),
+									time: "2025-12-08T04:48:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:48:00.000Z"),
+									time: "2025-12-08T04:48:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2110,12 +2110,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:52:00.000Z"),
+									time: "2025-12-08T04:52:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:52:00.000Z"),
+									time: "2025-12-08T04:52:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2149,12 +2149,12 @@ export const bvgJourneysParsedRes = {
 				},
 			],
 			arrivalTime: {
-				time: new Date("2025-12-08T03:56:00.000Z"),
+				time: "2025-12-08T04:56:00+01:00",
 				delay: 0,
 				status: "on-time",
 			},
 			departureTime: {
-				time: new Date("2025-12-08T03:06:00.000Z"),
+				time: "2025-12-08T04:06:00+01:00",
 				delay: 0,
 				status: "on-time",
 			},
@@ -2182,7 +2182,7 @@ export const bvgJourneysParsedRes = {
 						},
 						time: {
 							departure: {
-								time: new Date("2025-12-08T03:26:00.000Z"),
+								time: "2025-12-08T04:26:00+01:00",
 								delay: 0,
 								status: "on-time",
 							},
@@ -2204,7 +2204,7 @@ export const bvgJourneysParsedRes = {
 						},
 						time: {
 							arrival: {
-								time: new Date("2025-12-08T04:16:00.000Z"),
+								time: "2025-12-08T05:16:00+01:00",
 								delay: 0,
 								status: "on-time",
 							},
@@ -2245,12 +2245,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:28:00.000Z"),
+									time: "2025-12-08T04:28:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:28:00.000Z"),
+									time: "2025-12-08T04:28:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2272,12 +2272,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:30:00.000Z"),
+									time: "2025-12-08T04:30:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:30:00.000Z"),
+									time: "2025-12-08T04:30:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2299,12 +2299,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:32:00.000Z"),
+									time: "2025-12-08T04:32:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:32:00.000Z"),
+									time: "2025-12-08T04:32:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2326,12 +2326,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:34:00.000Z"),
+									time: "2025-12-08T04:34:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:34:00.000Z"),
+									time: "2025-12-08T04:34:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2353,12 +2353,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:36:00.000Z"),
+									time: "2025-12-08T04:36:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:37:00.000Z"),
+									time: "2025-12-08T04:37:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2380,12 +2380,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:39:00.000Z"),
+									time: "2025-12-08T04:39:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:39:00.000Z"),
+									time: "2025-12-08T04:39:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2407,12 +2407,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:42:00.000Z"),
+									time: "2025-12-08T04:42:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:43:00.000Z"),
+									time: "2025-12-08T04:43:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2434,12 +2434,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:45:00.000Z"),
+									time: "2025-12-08T04:45:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:45:00.000Z"),
+									time: "2025-12-08T04:45:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2461,12 +2461,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:47:00.000Z"),
+									time: "2025-12-08T04:47:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:50:00.000Z"),
+									time: "2025-12-08T04:50:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2488,12 +2488,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:53:00.000Z"),
+									time: "2025-12-08T04:53:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:53:00.000Z"),
+									time: "2025-12-08T04:53:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2515,12 +2515,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:55:00.000Z"),
+									time: "2025-12-08T04:55:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:56:00.000Z"),
+									time: "2025-12-08T04:56:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2542,12 +2542,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:58:00.000Z"),
+									time: "2025-12-08T04:58:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:58:00.000Z"),
+									time: "2025-12-08T04:58:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2569,12 +2569,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:02:00.000Z"),
+									time: "2025-12-08T05:02:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:03:00.000Z"),
+									time: "2025-12-08T05:03:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2596,12 +2596,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:05:00.000Z"),
+									time: "2025-12-08T05:05:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:05:00.000Z"),
+									time: "2025-12-08T05:05:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2623,12 +2623,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:08:00.000Z"),
+									time: "2025-12-08T05:08:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:08:00.000Z"),
+									time: "2025-12-08T05:08:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2650,12 +2650,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:12:00.000Z"),
+									time: "2025-12-08T05:12:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:12:00.000Z"),
+									time: "2025-12-08T05:12:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2689,12 +2689,12 @@ export const bvgJourneysParsedRes = {
 				},
 			],
 			arrivalTime: {
-				time: new Date("2025-12-08T04:16:00.000Z"),
+				time: "2025-12-08T05:16:00+01:00",
 				delay: 0,
 				status: "on-time",
 			},
 			departureTime: {
-				time: new Date("2025-12-08T03:26:00.000Z"),
+				time: "2025-12-08T04:26:00+01:00",
 				delay: 0,
 				status: "on-time",
 			},
@@ -2722,7 +2722,7 @@ export const bvgJourneysParsedRes = {
 						},
 						time: {
 							departure: {
-								time: new Date("2025-12-08T03:46:00.000Z"),
+								time: "2025-12-08T04:46:00+01:00",
 								delay: 0,
 								status: "on-time",
 							},
@@ -2744,7 +2744,7 @@ export const bvgJourneysParsedRes = {
 						},
 						time: {
 							arrival: {
-								time: new Date("2025-12-08T04:36:00.000Z"),
+								time: "2025-12-08T05:36:00+01:00",
 								delay: 0,
 								status: "on-time",
 							},
@@ -2785,12 +2785,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:48:00.000Z"),
+									time: "2025-12-08T04:48:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:48:00.000Z"),
+									time: "2025-12-08T04:48:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2812,12 +2812,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:50:00.000Z"),
+									time: "2025-12-08T04:50:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:50:00.000Z"),
+									time: "2025-12-08T04:50:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2839,12 +2839,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:52:00.000Z"),
+									time: "2025-12-08T04:52:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:52:00.000Z"),
+									time: "2025-12-08T04:52:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2866,12 +2866,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:54:00.000Z"),
+									time: "2025-12-08T04:54:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:54:00.000Z"),
+									time: "2025-12-08T04:54:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2893,12 +2893,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:56:00.000Z"),
+									time: "2025-12-08T04:56:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:57:00.000Z"),
+									time: "2025-12-08T04:57:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2920,12 +2920,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T03:59:00.000Z"),
+									time: "2025-12-08T04:59:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T03:59:00.000Z"),
+									time: "2025-12-08T04:59:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2947,12 +2947,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:02:00.000Z"),
+									time: "2025-12-08T05:02:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:03:00.000Z"),
+									time: "2025-12-08T05:03:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -2974,12 +2974,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:05:00.000Z"),
+									time: "2025-12-08T05:05:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:05:00.000Z"),
+									time: "2025-12-08T05:05:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -3001,12 +3001,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:07:00.000Z"),
+									time: "2025-12-08T05:07:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:10:00.000Z"),
+									time: "2025-12-08T05:10:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -3028,12 +3028,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:13:00.000Z"),
+									time: "2025-12-08T05:13:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:13:00.000Z"),
+									time: "2025-12-08T05:13:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -3055,12 +3055,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:15:00.000Z"),
+									time: "2025-12-08T05:15:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:16:00.000Z"),
+									time: "2025-12-08T05:16:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -3082,12 +3082,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:18:00.000Z"),
+									time: "2025-12-08T05:18:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:18:00.000Z"),
+									time: "2025-12-08T05:18:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -3109,12 +3109,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:22:00.000Z"),
+									time: "2025-12-08T05:22:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:23:00.000Z"),
+									time: "2025-12-08T05:23:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -3136,12 +3136,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:25:00.000Z"),
+									time: "2025-12-08T05:25:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:25:00.000Z"),
+									time: "2025-12-08T05:25:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -3163,12 +3163,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:28:00.000Z"),
+									time: "2025-12-08T05:28:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:28:00.000Z"),
+									time: "2025-12-08T05:28:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -3190,12 +3190,12 @@ export const bvgJourneysParsedRes = {
 							},
 							time: {
 								arrival: {
-									time: new Date("2025-12-08T04:32:00.000Z"),
+									time: "2025-12-08T05:32:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
 								departure: {
-									time: new Date("2025-12-08T04:32:00.000Z"),
+									time: "2025-12-08T05:32:00+01:00",
 									delay: 0,
 									status: "on-time",
 								},
@@ -3229,12 +3229,12 @@ export const bvgJourneysParsedRes = {
 				},
 			],
 			arrivalTime: {
-				time: new Date("2025-12-08T04:36:00.000Z"),
+				time: "2025-12-08T05:36:00+01:00",
 				delay: 0,
 				status: "on-time",
 			},
 			departureTime: {
-				time: new Date("2025-12-08T03:46:00.000Z"),
+				time: "2025-12-08T04:46:00+01:00",
 				delay: 0,
 				status: "on-time",
 			},

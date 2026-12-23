@@ -440,9 +440,11 @@ export class FptfResponseParser<
 			status = delay <= 300 ? "on-time" : "delayed";
 		}
 
+		const rawTime = (hasRealtime ? time : timePlanned) ?? "";
 		return {
 			[type]: {
-				time: new Date((hasRealtime ? time : timePlanned) ?? ""),
+				// keep valid times as they are: their utc offset is the local time zone of the stop
+				time: Number.isNaN(Date.parse(rawTime)) ? new Date(rawTime) : rawTime,
 				delay: hasRealtime ? delay / 60 : undefined,
 				status,
 			},

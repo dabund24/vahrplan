@@ -11,8 +11,7 @@
 	import MiniTabs from "#lib/components/MiniTabs.svelte";
 	import IconMap from "#lib/components/icons/IconMap.svelte";
 	import IconJourneyInfo from "#lib/components/icons/IconJourneyInfo.svelte";
-	import { dateToString } from "#lib/util.ts";
-	import { timeToString } from "#lib/util.js";
+	import { dateToString, isSameLocalDay, timeToString } from "#lib/util.ts";
 	import { settings } from "#lib/state/settingStore.ts";
 	import JourneyOptions from "../journey/JourneyOptions.svelte";
 	import TicketModal from "#lib/components/TicketModal.svelte";
@@ -92,7 +91,7 @@
 		if (
 			firstDepartureDate !== undefined &&
 			formDataDate !== undefined &&
-			new Date(firstDepartureDate).getDate() !== new Date(formDataDate).getDate()
+			!isSameLocalDay(firstDepartureDate, formDataDate)
 		) {
 			return firstDepartureDate;
 		}

@@ -15,7 +15,7 @@ export const bvgTripParsedRes = {
 			},
 			time: {
 				departure: {
-					time: new Date("2026-04-11T11:34:00.000Z"),
+					time: "2026-04-11T13:34:00+02:00",
 					delay: 0,
 					status: "on-time",
 				},
@@ -37,7 +37,7 @@ export const bvgTripParsedRes = {
 			},
 			time: {
 				arrival: {
-					time: new Date("2026-04-11T12:17:00.000Z"),
+					time: "2026-04-11T14:17:00+02:00",
 					delay: 1,
 					status: "on-time",
 				},
@@ -85,12 +85,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:35:00.000Z"),
+						time: "2026-04-11T13:35:00+02:00",
 						delay: 0,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:35:00.000Z"),
+						time: "2026-04-11T13:35:00+02:00",
 						delay: 0,
 						status: "on-time",
 					},
@@ -112,12 +112,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:38:00.000Z"),
+						time: "2026-04-11T13:38:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:38:00.000Z"),
+						time: "2026-04-11T13:38:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -139,12 +139,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:39:00.000Z"),
+						time: "2026-04-11T13:39:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:39:00.000Z"),
+						time: "2026-04-11T13:39:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -166,12 +166,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:40:00.000Z"),
+						time: "2026-04-11T13:40:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:40:00.000Z"),
+						time: "2026-04-11T13:40:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -193,12 +193,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:42:00.000Z"),
+						time: "2026-04-11T13:42:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:42:00.000Z"),
+						time: "2026-04-11T13:42:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -220,12 +220,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:44:00.000Z"),
+						time: "2026-04-11T13:44:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:44:00.000Z"),
+						time: "2026-04-11T13:44:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -247,12 +247,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:46:00.000Z"),
+						time: "2026-04-11T13:46:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:46:00.000Z"),
+						time: "2026-04-11T13:46:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -274,12 +274,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:48:00.000Z"),
+						time: "2026-04-11T13:48:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:48:00.000Z"),
+						time: "2026-04-11T13:48:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -301,12 +301,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:49:00.000Z"),
+						time: "2026-04-11T13:49:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:49:00.000Z"),
+						time: "2026-04-11T13:49:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -328,12 +328,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:51:00.000Z"),
+						time: "2026-04-11T13:51:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:51:00.000Z"),
+						time: "2026-04-11T13:51:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -355,12 +355,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:53:00.000Z"),
+						time: "2026-04-11T13:53:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:53:00.000Z"),
+						time: "2026-04-11T13:53:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -382,12 +382,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:54:00.000Z"),
+						time: "2026-04-11T13:54:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:54:00.000Z"),
+						time: "2026-04-11T13:54:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -409,12 +409,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:56:00.000Z"),
+						time: "2026-04-11T13:56:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:56:00.000Z"),
+						time: "2026-04-11T13:56:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -436,12 +436,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:57:00.000Z"),
+						time: "2026-04-11T13:57:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:57:00.000Z"),
+						time: "2026-04-11T13:57:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -463,12 +463,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T11:58:00.000Z"),
+						time: "2026-04-11T13:58:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T11:58:00.000Z"),
+						time: "2026-04-11T13:58:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -490,12 +490,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T12:00:00.000Z"),
+						time: "2026-04-11T14:00:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T12:00:00.000Z"),
+						time: "2026-04-11T14:00:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -517,12 +517,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T12:01:00.000Z"),
+						time: "2026-04-11T14:01:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T12:01:00.000Z"),
+						time: "2026-04-11T14:01:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -544,12 +544,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T12:02:00.000Z"),
+						time: "2026-04-11T14:02:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T12:02:00.000Z"),
+						time: "2026-04-11T14:02:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -571,12 +571,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T12:04:00.000Z"),
+						time: "2026-04-11T14:04:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T12:04:00.000Z"),
+						time: "2026-04-11T14:04:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -598,12 +598,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T12:07:00.000Z"),
+						time: "2026-04-11T14:07:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T12:07:00.000Z"),
+						time: "2026-04-11T14:07:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -625,12 +625,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T12:11:00.000Z"),
+						time: "2026-04-11T14:11:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T12:11:00.000Z"),
+						time: "2026-04-11T14:11:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -652,12 +652,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T12:13:00.000Z"),
+						time: "2026-04-11T14:13:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T12:13:00.000Z"),
+						time: "2026-04-11T14:13:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
@@ -679,12 +679,12 @@ export const bvgTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-04-11T12:15:00.000Z"),
+						time: "2026-04-11T14:15:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2026-04-11T12:15:00.000Z"),
+						time: "2026-04-11T14:15:00+02:00",
 						delay: 1,
 						status: "on-time",
 					},

@@ -15,7 +15,7 @@ export const transitousTripParsedRes = {
 			},
 			time: {
 				departure: {
-					time: new Date("2026-06-08T12:46:00.000Z"),
+					time: "2026-06-08T14:46:00+02:00",
 				},
 			},
 			platformData: null,
@@ -32,7 +32,7 @@ export const transitousTripParsedRes = {
 			},
 			time: {
 				arrival: {
-					time: new Date("2026-06-08T13:17:00.000Z"),
+					time: "2026-06-08T15:17:00+02:00",
 				},
 			},
 			platformData: {
@@ -64,10 +64,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T12:48:00.000Z"),
+						time: "2026-06-08T14:48:00+02:00",
 					},
 					departure: {
-						time: new Date("2026-06-08T12:48:00.000Z"),
+						time: "2026-06-08T14:48:00+02:00",
 					},
 				},
 				platformData: null,
@@ -84,10 +84,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T12:50:00.000Z"),
+						time: "2026-06-08T14:50:00+02:00",
 					},
 					departure: {
-						time: new Date("2026-06-08T12:50:00.000Z"),
+						time: "2026-06-08T14:50:00+02:00",
 					},
 				},
 				platformData: null,
@@ -104,10 +104,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T12:54:00.000Z"),
+						time: "2026-06-08T14:54:00+02:00",
 					},
 					departure: {
-						time: new Date("2026-06-08T12:54:00.000Z"),
+						time: "2026-06-08T14:54:00+02:00",
 					},
 				},
 				platformData: {
@@ -127,10 +127,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T12:58:00.000Z"),
+						time: "2026-06-08T14:58:00+02:00",
 					},
 					departure: {
-						time: new Date("2026-06-08T12:58:00.000Z"),
+						time: "2026-06-08T14:58:00+02:00",
 					},
 				},
 				platformData: {
@@ -150,10 +150,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T13:04:00.000Z"),
+						time: "2026-06-08T15:04:00+02:00",
 					},
 					departure: {
-						time: new Date("2026-06-08T13:04:00.000Z"),
+						time: "2026-06-08T15:04:00+02:00",
 					},
 				},
 				platformData: null,
@@ -170,10 +170,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T13:08:00.000Z"),
+						time: "2026-06-08T15:08:00+02:00",
 					},
 					departure: {
-						time: new Date("2026-06-08T13:08:00.000Z"),
+						time: "2026-06-08T15:08:00+02:00",
 					},
 				},
 				platformData: {
@@ -193,10 +193,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T13:12:00.000Z"),
+						time: "2026-06-08T15:12:00+02:00",
 					},
 					departure: {
-						time: new Date("2026-06-08T13:12:00.000Z"),
+						time: "2026-06-08T15:12:00+02:00",
 					},
 				},
 				platformData: null,
@@ -213,10 +213,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T13:13:00.000Z"),
+						time: "2026-06-08T15:13:00+02:00",
 					},
 					departure: {
-						time: new Date("2026-06-08T13:13:00.000Z"),
+						time: "2026-06-08T15:13:00+02:00",
 					},
 				},
 				platformData: null,

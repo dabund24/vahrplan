@@ -105,14 +105,38 @@ export function getRawLocationBlock(location: ParsedLocation): LocationBlock {
 	};
 }
 
+const UTC_OFFSET_REGEX = /([+-])(\d{2}):?(\d{2})$/;
+
+/**
+ * Prepares a time for formatting in the local time of the place it belongs to.
+ *
+ * Times from journey data carry the utc offset of their stop (e.g. `2026-12-23T18:00:00+01:00`).
+ * For those, the result formats to that local time, no matter which time zone the code runs in.
+ * This keeps server and browser rendering identical. Times without an explicit offset (`Z` or
+ * timestamps, e.g. user input) are formatted in the time zone of the runtime.
+ * @param time
+ * @returns the date to format and the `timeZone` option to format it with
+ */
+function toLocalTime(time: string | number): { date: Date; timeZone?: "UTC" } {
+	const date = new Date(time);
+	const offsetMatch = typeof time === "string" ? UTC_OFFSET_REGEX.exec(time) : null;
+	if (offsetMatch === null) {
+		return { date };
+	}
+	const [, sign, hours, minutes] = offsetMatch;
+	const offsetMinutes = (sign === "-" ? -1 : 1) * (Number(hours) * 60 + Number(minutes));
+	return { date: new Date(date.getTime() + offsetMinutes * MINUTE_IN_MS), timeZone: "UTC" };
+}
+
 export function timeToString(time: string | number | undefined): string {
 	if (time === undefined || time === null) {
 		return "−−:−−";
 	}
-	const date = new Date(time);
+	const { date, timeZone } = toLocalTime(time);
 	return date.toLocaleTimeString("de-DE", {
 		hour: "2-digit",
 		minute: "2-digit",
+		timeZone,
 	});
 }
 
@@ -120,11 +144,13 @@ export function dateToString(date: string | undefined, lang: Locale): string {
 	if (date === undefined) {
 		return "";
 	}
-	return new Date(date).toLocaleDateString(lang, {
+	const { date: localDate, timeZone } = toLocalTime(date);
+	return localDate.toLocaleDateString(lang, {
 		weekday: "short",
 		day: "numeric",
 		month: "short",
 		year: "numeric",
+		timeZone,
 	});
 }
 
@@ -132,10 +158,23 @@ export function dateToShortString(date: string | number | undefined): string {
 	if (date === undefined) {
 		return "";
 	}
-	return new Date(date).toLocaleDateString("de-DE", {
+	const { date: localDate, timeZone } = toLocalTime(date);
+	return localDate.toLocaleDateString("de-DE", {
 		day: "2-digit",
 		month: "2-digit",
+		timeZone,
 	});
+}
+
+/**
+ * @returns whether the passed times are on the same day, each in the local time of the place it belongs to
+ */
+export function isSameLocalDay(a: string | number, b: string | number): boolean {
+	const toDayString = (time: string | number): string => {
+		const { date, timeZone } = toLocalTime(time);
+		return date.toLocaleDateString("en-CA", { timeZone }); // yyyy-mm-dd
+	};
+	return toDayString(a) === toDayString(b);
 }
 
 export function dateToInputDate(date: string): string {

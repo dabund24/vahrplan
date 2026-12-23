@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { SubJourney } from "#lib/types.ts";
 	import Time from "#lib/components/Time.svelte";
+	import { isSameLocalDay } from "#lib/util.ts";
 	import { getSelectedData, toggleJourneySelection } from "#lib/state/diagramSession.svelte.ts";
 	import JourneyDiagramDateIndicator from "./JourneyDiagramDateIndicator.svelte";
 	import { m } from "#lib/paraglide/messages.js";
@@ -37,7 +38,7 @@
 		if (
 			departure === undefined ||
 			nextJourneyDeparture === undefined ||
-			new Date(departure).getDate() === new Date(nextJourneyDeparture).getDate()
+			isSameLocalDay(departure, nextJourneyDeparture)
 		) {
 			return undefined;
 		}
