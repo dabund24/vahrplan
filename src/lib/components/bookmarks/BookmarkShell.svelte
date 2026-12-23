@@ -17,7 +17,13 @@
 
 	const { bookmarkType, bookmark, children, bookmarkIndex, bookmarkIdPrefix }: Props = $props();
 
-	const url = $derived(localizeHref(bookmark.id));
+	const url = $derived.by(() => {
+		try {
+			return localizeHref(bookmark.id);
+		} catch {
+			return bookmark.id;
+		}
+	});
 
 	const isCurrentBookmark = $derived.by(() => {
 		const now = Date.now();
