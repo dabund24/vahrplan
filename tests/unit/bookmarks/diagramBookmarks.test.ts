@@ -1,5 +1,6 @@
 /**
  * @vitest-environment jsdom
+ * @vitest-environment-options {"url": "http://localhost/"}
  */
 
 import { expect, test, vi } from "vitest";

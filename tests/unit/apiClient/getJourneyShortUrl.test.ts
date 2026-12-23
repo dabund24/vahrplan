@@ -19,8 +19,15 @@ test(`GET ${route} api client parsing and formatting`, async () => {
 
 test(`GET ${route} api client non-api url formatting`, () => {
 	input = "knjgnaekgnaw";
-	const url = client.formatNonApiUrl(input, { profileConfig: exampleProfileConfig });
+	const url = client.formatNonApiUrl(input, {
+		profileConfig: exampleProfileConfig,
+		origin: "https://example.org",
+	});
 	expect(url.pathname).toEqual("/de/transitous/journey/shorturl/knjgnaekgnaw");
+	expect(url.origin).toEqual("https://example.org");
+	expect(client.formatNonApiHref(input, { profileConfig: exampleProfileConfig })).toEqual(
+		"/de/transitous/journey/shorturl/knjgnaekgnaw",
+	);
 });
 
 test(`GET ${route} api client non-api url parsing`, () => {
