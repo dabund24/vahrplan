@@ -14,9 +14,11 @@
 		setupCurrentPositionData,
 	} from "#lib/geolocation.svelte.js";
 	import IconTrainLocation from "#lib/components/IconTrainLocation.svelte";
-	import { type DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
-	import { type DisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
-	import { type SelectedData } from "#lib/state/selectedData.svelte.ts";
+	import type {
+		DisplayedFormData,
+		DisplayedJourney,
+		SelectedData,
+	} from "#lib/state/diagramSession.svelte.ts";
 	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {

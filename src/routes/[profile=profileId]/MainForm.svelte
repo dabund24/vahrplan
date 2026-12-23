@@ -7,7 +7,7 @@
 	import { toast } from "#lib/state/toastStore.ts";
 	import { getCurrentGeolocation } from "#lib/geolocation.svelte.js";
 	import FilterModal from "./FilterModal.svelte";
-	import { searchDiagram, type DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+	import { searchDiagram, type DisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
 	import MainStationInputs from "./MainStationInputs.svelte";
 	import { SvelteDate } from "svelte/reactivity";
 	import { page } from "$app/state";

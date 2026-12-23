@@ -3,7 +3,7 @@ import type { Ctx, JourneysFilters, RelativeTimeType, TreeNode } from "#lib/type
 import type { RequestEvent } from "./$types";
 import { BodySettable } from "#lib/api-client/BodySettableApiClient.ts";
 import { PathParamSettable } from "#lib/api-client/PathParamSettableApiClient.ts";
-import type { DiagramData } from "#lib/state/diagramData.svelte.js";
+import type { DiagramData } from "#lib/state/diagramSession.svelte.ts";
 import type { LocationEquivalenceSystem } from "../../locationRepresentativesUtils";
 import type { RecommendedVia } from "../../viaRecommendations.server";
 import {

@@ -3,7 +3,7 @@
 	import JourneyDiagram from "./JourneyDiagram.svelte";
 	import JourneyDiagramElement from "./JourneyDiagramElement.svelte";
 	import type { JourneyNodesWithRefs } from "#lib/server/journey-data/JourneyDataService.ts";
-	import type { DiagramData } from "#lib/state/diagramData.svelte.js";
+	import type { DiagramData } from "#lib/state/diagramSession.svelte.ts";
 
 	type Props = {
 		columns: JourneyNodesWithRefs[];

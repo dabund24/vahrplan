@@ -1,10 +1,12 @@
 <script lang="ts">
 	import { page } from "$app/state";
 	import { browser } from "$app/env";
-	import { getDisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
-	import { getSelectedData } from "#lib/state/selectedData.svelte.js";
+	import {
+		getDisplayedFormData,
+		getSelectedData,
+		getDisplayedJourney,
+	} from "#lib/state/diagramSession.svelte.ts";
 	import { apiClient } from "#lib/api-client/apiClientFactory.ts";
-	import { getDisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
 	import type { Route } from "#lib/components/navbar/util.ts";
 	import MobileNavbar from "#lib/components/navbar/MobileNavbar.svelte";
 

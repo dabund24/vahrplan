@@ -4,10 +4,13 @@ import { getBlockEnd, getBlockStart } from "#lib/util.ts";
 import { error } from "@sveltejs/kit";
 import { browser } from "$app/env";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
-import { type DisplayedJourney, getDisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
-import type { DiagramData } from "#lib/state/diagramData.svelte.js";
+import {
+	type DisplayedJourney,
+	getDisplayedJourney,
+	type DiagramData,
+	type DisplayedFormData,
+} from "#lib/state/diagramSession.svelte.ts";
 import { defaultJourneysFilters } from "#lib/state/settingStore.ts";
-import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
 import type { ServerRequestData } from "#lib/api-client/ApiClient.ts";
 import { VahrplanError } from "#lib/VahrplanError.ts";
 import type { Locale } from "#lib/paraglide/runtime.js";
@@ -66,7 +69,7 @@ async function diagramDataFromTokens(
 		content: { subJourneys, svgData, transferLocations },
 	} = (await journeysApiClient.request(tokens, serverRequestData)).throwIfError();
 
-	return Promise.resolve({
+	return {
 		columns: subJourneys.map((j) => ({
 			journeys: [j],
 			earlierRef: "",
@@ -77,7 +80,7 @@ async function diagramDataFromTokens(
 		transferLocations,
 		recommendedVias: [],
 		isNew: Array.from({ length: subJourneys.length }, () => [false]),
-	});
+	};
 }
 
 /**

@@ -2,7 +2,7 @@
 	import type { PageProps } from "./$types";
 	import LineNameDirection from "#lib/components/LineNameDirection.svelte";
 	import JourneyDetailsWithMap from "#lib/components/JourneyDetailsWithMap.svelte";
-	import type { SelectedData } from "#lib/state/selectedData.svelte.js";
+	import type { SelectedData } from "#lib/state/diagramSession.svelte.ts";
 	import TripInfo from "#lib/components/journeys/TripInfo.svelte";
 	import IconLeftArrow from "#lib/components/icons/IconLeftArrow.svelte";
 	import IconRefresh from "#lib/components/icons/IconRefresh.svelte";

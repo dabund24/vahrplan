@@ -3,9 +3,8 @@ import type { RequestEvent } from "./$types";
 import { error } from "@sveltejs/kit";
 import { QueryParamSettable } from "#lib/api-client/QueryParamSettableApiClient.ts";
 import type { CamelToKebab } from "#lib/utilityTypes.ts";
-import type { DiagramData } from "#lib/state/diagramData.svelte.js";
+import type { DiagramData, DisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
 import { NonApiUsable } from "#lib/api-client/NonApiUsableApiClient.ts";
-import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
 import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
 import {
 	DEFAULT_LOCALE,

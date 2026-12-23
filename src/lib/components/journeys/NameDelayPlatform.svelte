@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { TransitData } from "#lib/types.ts";
 	import { getGeolocationString } from "#lib/geolocation.svelte.ts";
-	import { getDisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+	import { getDisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
 	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {

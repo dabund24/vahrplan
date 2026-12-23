@@ -7,7 +7,7 @@
 	import Journeys from "#lib/components/journeys/Journeys.svelte";
 	import { page } from "$app/state";
 	import { browser } from "$app/env";
-	import { type ComponentProps, type Snippet } from "svelte";
+	import { type ComponentProps, type Snippet, untrack } from "svelte";
 	import MiniTabs from "#lib/components/MiniTabs.svelte";
 	import IconMap from "#lib/components/icons/IconMap.svelte";
 	import IconJourneyInfo from "#lib/components/icons/IconJourneyInfo.svelte";
@@ -17,24 +17,23 @@
 	import JourneyOptions from "../journey/JourneyOptions.svelte";
 	import TicketModal from "#lib/components/TicketModal.svelte";
 	import {
+		getDiagramData,
 		getDisplayedFormData,
+		getDisplayedJourney,
+		getSelectedData,
 		searchDiagram,
-		type DisplayedFormData,
-	} from "#lib/state/displayedFormData.svelte.js";
-	import { getDiagramData } from "#lib/state/diagramData.svelte.js";
-	import { getDisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
+	} from "#lib/state/diagramSession.svelte.ts";
 	import ScrollButton from "./ScrollButton.svelte";
 	import SvgDiagram from "./SvgDiagram.svelte";
 	import IconTimeAxes from "#lib/components/icons/IconTimeAxes.svelte";
 	import IconHome from "#lib/components/icons/IconHome.svelte";
 	import SvgDiagramSkeleton from "./SvgDiagramSkeleton.svelte";
 	import ProfileChips from "#lib/components/profiles/ProfileChips.svelte";
-	import { getSelectedData } from "#lib/state/selectedData.svelte.js";
 	import type { JourneyNodesWithRefs } from "#lib/server/journey-data/JourneyDataService.ts";
 	import JourneyDiagramDateIndicator from "./JourneyDiagramDateIndicator.svelte";
 	import { m } from "#lib/paraglide/messages.js";
 
-	let displayedFormData = $derived(page.data.formData ?? getDisplayedFormData());
+	let displayedFormData = $derived(getDisplayedFormData() ?? page.data.formData);
 	const displayedJourney = $derived(getDisplayedJourney());
 	const selectedData = $derived(getSelectedData());
 	const diagramData = $derived(getDiagramData());
@@ -77,16 +76,13 @@
 
 	let isShowSplitPane = $derived(windowWidth >= 1000);
 
-	$effect.pre(() => resetDiagram(page.data.formData));
-
-	function resetDiagram(initialFormData: DisplayedFormData | undefined): void {
-		if (browser && initialFormData !== undefined) {
-			const pageData = page.data;
-			pageData.formData = undefined;
-			// initialize the diagram
-			void searchDiagram(initialFormData);
+	$effect.pre(() => {
+		const loadedFormData = page.data.formData;
+		if (browser && loadedFormData !== undefined) {
+			// the url points to a diagram that is not displayed yet => display it
+			untrack(() => void searchDiagram(loadedFormData, { replaceUrl: true }));
 		}
-	}
+	});
 
 	function computeFirstDepartureDifferentDate(
 		columns: JourneyNodesWithRefs[],
@@ -123,11 +119,12 @@
 {/snippet}
 
 {#snippet schematicTabContent()}
-	{#await diagramData}
+	{#if diagramData === undefined}
 		<ScrollButton isClickable={false} scrollDirection="earlier" />
 		<JourneyDiagramSkeleton depth={(displayedFormData?.locations.length ?? 1) - 1} />
 		<ScrollButton isClickable={false} scrollDirection="later" />
-	{:then { tree, columns, isNew }}
+	{:else}
+		{@const { tree, columns, isNew } = diagramData}
 		<ScrollButton
 			isClickable={(columns[0]?.earlierRef ?? "") !== ""}
 			scrollDirection="earlier"
@@ -140,9 +137,7 @@
 		<JourneyDiagram nodes={tree} {columns} {isNew} />
 
 		<ScrollButton isClickable={(columns[0]?.laterRef ?? "") !== ""} scrollDirection="later" />
-	{:catch err}
-		{err}
-	{/await}
+	{/if}
 {/snippet}
 
 {#snippet timeSpaceIcon()}
@@ -150,11 +145,12 @@
 {/snippet}
 
 {#snippet timeSpaceTabContent()}
-	{#await diagramData}
+	{#if diagramData === undefined}
 		<ScrollButton isClickable={false} isTextHidden={true} scrollDirection="earlier" />
 		<SvgDiagramSkeleton columnCount={(displayedFormData?.locations.length ?? 2) - 1} />
 		<ScrollButton isClickable={false} isTextHidden={true} scrollDirection="later" />
-	{:then { columns, svgData, isNew }}
+	{:else}
+		{@const { columns, svgData, isNew } = diagramData}
 		<ScrollButton
 			isClickable={(columns[0]?.earlierRef ?? "") !== ""}
 			isTextHidden={true}
@@ -168,7 +164,7 @@
 			isTextHidden={true}
 			scrollDirection="later"
 		/>
-	{/await}
+	{/if}
 {/snippet}
 
 <svelte:head>

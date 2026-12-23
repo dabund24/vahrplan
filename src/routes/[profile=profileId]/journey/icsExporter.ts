@@ -1,7 +1,7 @@
 import { m } from "#lib/paraglide/messages.js";
 import type { LegBlock, ParsedLocation, SubJourney, TransitData } from "#lib/types.ts";
 import { journeyToPlainText, legToPlainText } from "./plainTextExporter.ts";
-import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
+import type { DisplayedJourney } from "#lib/state/diagramSession.svelte.ts";
 import { version } from "$app/env";
 
 type CalendarEvent = {

@@ -1,7 +1,7 @@
 import { m } from "#lib/paraglide/messages.js";
 import type { LegBlock } from "#lib/types.ts";
 import { timeToString } from "#lib/util.ts";
-import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
+import type { DisplayedJourney } from "#lib/state/diagramSession.svelte.ts";
 import { page } from "$app/state";
 
 export function journeyToPlainText(journey: DisplayedJourney, url: string): string {

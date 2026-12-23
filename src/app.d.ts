@@ -1,8 +1,7 @@
 // See https://kit.svelte.dev/docs/types#app
 // for information about these interfaces
 
-import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
-import type { DiagramData } from "#lib/state/diagramData.svelte.ts";
+import type { DisplayedFormData, DiagramData } from "#lib/state/diagramSession.svelte.ts";
 import { type VahrplanError } from "#lib/VahrplanError.ts";
 import type { ProfileConfig } from "#lib/server/profiles/profile.ts";
 import type { Locale } from "#lib/paraglide/runtime.js";

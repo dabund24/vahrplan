@@ -4,7 +4,7 @@ import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { fetchJourneys } from "./fetchJourneys.server";
 import { VahrplanSuccess } from "#lib/VahrplanResult.ts";
 import recommendVias from "./viaRecommendations.server";
-import type { DiagramData } from "#lib/state/diagramData.svelte.js";
+import type { DiagramData } from "#lib/state/diagramSession.svelte.ts";
 import { buildTransferLocationEquivalenceSystemFromSubJourneys } from "./locationRepresentatives.server";
 import { generateSvgData } from "#lib/server/svgData/svgData.server.ts";
 import { journeyDataService } from "#lib/server/profiles/profileRegistry.ts";

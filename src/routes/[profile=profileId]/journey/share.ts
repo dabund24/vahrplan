@@ -1,7 +1,6 @@
 import type { Ctx, KeylessDatabaseEntry } from "#lib/types.ts";
 import { toast } from "#lib/state/toastStore.ts";
-import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
-import type { SelectedData } from "#lib/state/selectedData.svelte.js";
+import type { DisplayedJourney, SelectedData } from "#lib/state/diagramSession.svelte.ts";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { m } from "#lib/paraglide/messages.js";
 import { downloadFile, sharePlainText, shareUrl } from "#lib/share/share.ts";

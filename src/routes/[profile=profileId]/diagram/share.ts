@@ -1,5 +1,5 @@
 import type { KeylessDatabaseEntry } from "#lib/types.ts";
-import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+import type { DisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
 import { toast } from "#lib/state/toastStore.ts";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { page } from "$app/state";

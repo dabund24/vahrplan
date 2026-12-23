@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { SubJourney } from "#lib/types.ts";
 	import Time from "#lib/components/Time.svelte";
-	import { getSelectedData, toggleJourneySelection } from "#lib/state/selectedData.svelte.js";
+	import { getSelectedData, toggleJourneySelection } from "#lib/state/diagramSession.svelte.ts";
 	import JourneyDiagramDateIndicator from "./JourneyDiagramDateIndicator.svelte";
 	import { m } from "#lib/paraglide/messages.js";
 	import IconPedestrian from "#lib/components/icons/IconPedestrian.svelte";
