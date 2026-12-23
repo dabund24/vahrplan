@@ -1,4 +1,5 @@
 import { browser } from "$app/env";
+import { getContext, setContext } from "svelte";
 import { goto } from "$app/navigation";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { DIAGRAM_MAX_COLUMNS, DIAGRAM_MIN_COLUMNS } from "#lib/constants.ts";
@@ -49,25 +50,67 @@ const displayedJourney: DisplayedJourney = $derived(
 	computeDisplayedJourney(session.formData, session.diagramData, session.selection),
 );
 
-// --- getters (module state is shared across requests on the server, so never expose it there)
+// --- getters
+
+const SSR_SESSION_KEY = Symbol("diagramSession");
+
+/**
+ * Makes the getters below return the passed journey while rendering on the server.
+ *
+ * Module state is shared across requests on the server, so it is never used there. Instead, the
+ * session for the current request is put into the context of the calling component.
+ *
+ * Must be called during component initialisation. In the browser, use {@linkcode showJourney} instead.
+ */
+export function provideJourney(formData: DisplayedFormData, diagramData: DiagramData): void {
+	if (browser) {
+		return;
+	}
+	setContext<DiagramSession>(SSR_SESSION_KEY, {
+		formData,
+		diagramData,
+		selection: diagramData.columns.map(() => 0),
+		generation: 0,
+	});
+}
+
+/**
+ * On the server, this reads the context, so the getters must only be called during component
+ * initialisation there (which is the case: loaders and event handlers only call them in the browser).
+ * @returns the session of the current request, or `undefined` if there is none
+ */
+function getServerSession(): DiagramSession | undefined {
+	return getContext<DiagramSession | undefined>(SSR_SESSION_KEY);
+}
 
 export function getDisplayedFormData(): DisplayedFormData | undefined {
-	return browser ? session.formData : undefined;
+	return browser ? session.formData : getServerSession()?.formData;
 }
 
 /**
  * @returns the displayed diagram or `undefined` while it is loading
  */
 export function getDiagramData(): DiagramData | undefined {
-	return browser ? session.diagramData : undefined;
+	return browser ? session.diagramData : getServerSession()?.diagramData;
 }
 
 export function getSelectedData(): SelectedData {
-	return browser ? selectedData : computeSelectedData([]);
+	return browser ? selectedData : computeSelectedData(getServerSession()?.selection ?? []);
 }
 
 export function getDisplayedJourney(): DisplayedJourney {
-	return browser ? displayedJourney : getEmptyDisplayedJourney();
+	if (browser) {
+		return displayedJourney;
+	}
+	const serverSession = getServerSession();
+	if (serverSession === undefined) {
+		return getEmptyDisplayedJourney();
+	}
+	return computeDisplayedJourney(
+		serverSession.formData,
+		serverSession.diagramData,
+		serverSession.selection,
+	);
 }
 
 // --- transitions
@@ -105,12 +148,12 @@ export async function searchDiagram(
 	const requestData = diagramApiClient.formDataToRequestData(formData);
 	const diagramRequest = diagramApiClient.request(requestData);
 
-	const diagramUrl = diagramApiClient.formatNonApiUrl(requestData, {
+	const diagramHref = diagramApiClient.formatNonApiHref(requestData, {
 		profileConfig: formData.profileConfig,
 	});
-	if (location.href !== diagramUrl.href) {
+	if (`${location.pathname}${location.search}` !== diagramHref) {
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		await goto(diagramUrl, { replace: replaceUrl, reset: false });
+		await goto(diagramHref, { replace: replaceUrl, reset: false });
 	}
 
 	const result = await diagramRequest;

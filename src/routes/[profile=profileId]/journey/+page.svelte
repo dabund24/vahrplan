@@ -6,6 +6,7 @@
 		getDisplayedFormData,
 		getDisplayedJourney,
 		getSelectedData,
+		provideJourney,
 		showJourney,
 	} from "#lib/state/diagramSession.svelte.ts";
 	import { untrack } from "svelte";
@@ -17,6 +18,11 @@
 	import { m } from "#lib/paraglide/messages.js";
 
 	const diagramApiClient = apiClient("GET", "diagram");
+
+	if (page.data.formData !== undefined && page.data.diagramData !== undefined) {
+		// lets the server render the loaded journey (no-op in the browser)
+		provideJourney(page.data.formData, page.data.diagramData);
+	}
 
 	const displayedFormData = $derived(getDisplayedFormData());
 	const displayedJourney = $derived(getDisplayedJourney());
@@ -31,11 +37,7 @@
 	});
 
 	const titleFormData = $derived(
-		browser
-			? selectedData.isFullJourneySelected
-				? displayedFormData
-				: undefined
-			: page.data.formData,
+		selectedData.isFullJourneySelected ? displayedFormData : undefined,
 	);
 
 	let { pageTitle, pageDescription } = $derived.by(() => {
