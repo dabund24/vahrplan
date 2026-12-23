@@ -1,5 +1,5 @@
 import type { Trip } from "#lib/types.ts";
-import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
+import type { DisplayedJourney } from "#lib/state/diagramSession.svelte.ts";
 import type { GetTripApiClient } from "../../api/trip/[tripId]/getClient";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { toast } from "#lib/state/toastStore.ts";

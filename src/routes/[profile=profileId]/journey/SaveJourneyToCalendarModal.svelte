@@ -2,8 +2,7 @@
 	import { m } from "#lib/paraglide/messages.js";
 	import Setting from "#lib/components/Setting.svelte";
 	import { shareJourney } from "./share.ts";
-	import { getDisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
-	import { getSelectedData } from "#lib/state/selectedData.svelte.ts";
+	import { getDisplayedJourney, getSelectedData } from "#lib/state/diagramSession.svelte.ts";
 	import FormModal from "#lib/components/FormModal.svelte";
 
 	const selectedData = $derived(getSelectedData());

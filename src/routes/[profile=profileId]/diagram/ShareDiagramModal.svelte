@@ -2,7 +2,7 @@
 	import { m } from "#lib/paraglide/messages.js";
 	import Setting from "#lib/components/Setting.svelte";
 	import { shareDiagram } from "./share.ts";
-	import { getDisplayedFormData } from "#lib/state/displayedFormData.svelte.ts";
+	import { getDisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
 	import FormModal from "#lib/components/FormModal.svelte";
 
 	const displayedFormData = $derived(getDisplayedFormData());

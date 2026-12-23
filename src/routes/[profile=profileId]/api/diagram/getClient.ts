@@ -3,9 +3,8 @@ import type { RequestEvent } from "./$types";
 import { error } from "@sveltejs/kit";
 import { QueryParamSettable } from "#lib/api-client/QueryParamSettableApiClient.ts";
 import type { CamelToKebab } from "#lib/utilityTypes.ts";
-import type { DiagramData } from "#lib/state/diagramData.svelte.js";
+import type { DiagramData, DisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
 import { NonApiUsable } from "#lib/api-client/NonApiUsableApiClient.ts";
-import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
 import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
 import {
 	DEFAULT_LOCALE,
@@ -14,7 +13,6 @@ import {
 	DIAGRAM_MIN_COLUMNS,
 } from "#lib/constants.ts";
 import { VahrplanError } from "#lib/VahrplanError.ts";
-import { browser } from "$app/env";
 import {
 	type PlausibleProp,
 	PlausiblePropSettable,
@@ -196,19 +194,13 @@ export class GetDiagramApiClient extends NonApiUsable<ReqType, DiagramData, Requ
 		content: ReqType,
 	): Record<PlausibleProp, string | number> => ({ viaCount: content.stops.length - 2 });
 
-	protected override formatNonApiUrlSuffix = (
+	protected override formatNonApiPath = (
 		content: ReqType,
 		ctx: Pick<Ctx, "profileConfig" | "pathBase">,
-	): URL => {
-		const queryParams = this.formatQueryParams(content, ctx);
-		const { pathBase } = ctx;
-		const path = `${pathBase}diagram`;
-		const url = new URL(path, browser ? location.origin : "http://localhost");
-		for (const [queryParamKey, queryParamValue] of queryParams) {
-			url.searchParams.append(queryParamKey, queryParamValue);
-		}
-		return url;
-	};
+	): { path: string; query: URLSearchParams } => ({
+		path: `${ctx.pathBase}diagram`,
+		query: this.formatQueryParams(content, ctx),
+	});
 
 	protected override requestEventFromUrl = (
 		url: URL,

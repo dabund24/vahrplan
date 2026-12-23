@@ -1,11 +1,12 @@
 /**
  * @vitest-environment jsdom
+ * @vitest-environment-options {"url": "http://localhost/"}
  */
 
 import { expect, test, vi } from "vitest";
 import { type BookmarkData, type Bookmarks, toggleBookmark } from "#lib/bookmarks.svelte.ts";
 import type { SubJourney } from "#lib/types.ts";
-import type { DiagramData } from "#lib/state/diagramData.svelte.ts";
+import type { DiagramData } from "#lib/state/diagramSession.svelte.ts";
 import { exampleProfileConfig } from "../../testUtils";
 
 const bookmarkData: BookmarkData<"diagram"> = {

@@ -3,10 +3,7 @@ import type { Ctx, KeyedItem, ParsedLocation } from "#lib/types.ts";
 import { browser } from "$app/env";
 import { error, redirect } from "@sveltejs/kit";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
-import {
-	getDisplayedFormData,
-	type DisplayedFormData,
-} from "#lib/state/displayedFormData.svelte.js";
+import { getDisplayedFormData, type DisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
 import type { GetDiagramApiClient } from "../api/diagram/getClient";
 import { VahrplanError } from "#lib/VahrplanError.ts";
 import type { ServerRequestData } from "#lib/api-client/ApiClient.ts";
@@ -57,7 +54,10 @@ function formDataMatchesUrl(
 		filters: formData.filters,
 	};
 
-	return diagramApiClient.formatNonApiUrl(currentDiagramData, ctx).href === url.href;
+	return (
+		diagramApiClient.formatNonApiHref(currentDiagramData, ctx) ===
+		`${url.pathname}${url.search}`
+	);
 }
 
 async function diagramRequestDataToFormData(

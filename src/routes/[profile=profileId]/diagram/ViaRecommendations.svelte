@@ -6,7 +6,7 @@
 		getDisplayedFormData,
 		type DisplayedFormData,
 		updateDisplayedLocations,
-	} from "#lib/state/displayedFormData.svelte.js";
+	} from "#lib/state/diagramSession.svelte.ts";
 	import type { RecommendedVia } from "../api/diagram/viaRecommendations.server";
 	import { m } from "#lib/paraglide/messages.js";
 	import type { LocalizedString } from "@inlang/paraglide-js";

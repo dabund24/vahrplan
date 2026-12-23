@@ -15,12 +15,12 @@
 	import IconRightArrow from "#lib/components/icons/IconRightArrow.svelte";
 	import { getGeolocationString } from "#lib/geolocation.svelte.js";
 	import TrainProgressIndicator from "#lib/components/TrainProgressIndicator.svelte";
-	import { getSelectedData } from "#lib/state/selectedData.svelte.js";
 	import {
-		type DisplayedJourney,
+		getDiagramData,
 		getDisplayedJourney,
-	} from "#lib/state/displayedJourney.svelte.js";
-	import { getDiagramData } from "#lib/state/diagramData.svelte.js";
+		getSelectedData,
+		type DisplayedJourney,
+	} from "#lib/state/diagramSession.svelte.ts";
 	import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 	import LineNameDirection from "#lib/components/LineNameDirection.svelte";
 	import SvgTransferStations from "./SvgTransferStations.svelte";
@@ -37,6 +37,7 @@
 
 	const selectedData = $derived(getSelectedData());
 	const displayedJourney = $derived(getDisplayedJourney());
+	const locations = $derived(displayedJourney.locations);
 	const diagramData = $derived(getDiagramData());
 
 	type SubJourneyInfo = {
@@ -99,10 +100,10 @@
 	>
 		{#if selectedData.isFullJourneySelected}
 			<a
-				href={apiClient("GET", "journey").formatNonApiUrl(
+				href={apiClient("GET", "journey").formatNonApiHref(
 					displayedJourney.selectedSubJourneys.map((j) => j?.refreshToken ?? ""),
 					{ profileConfig: page.data.profileConfig },
-				).href}
+				)}
 				class="hoverable hoverable--accent"
 				title={m.diagram_view_journey()}
 				transition:scale
@@ -117,7 +118,7 @@
 		<DiagramOptions />
 	</div>
 	<div class="flex-row">
-		{#each displayedJourney?.locations ?? [] as location, i (location.key)}
+		{#each locations as location, i (location.key)}
 			<div
 				class="summary-element flex-column"
 				class:station--selected={journeyInfo[i].legs.length > 0}
@@ -216,9 +217,12 @@
 		{/each}
 	</div>
 	{#if activeSummaryTab === 1}
-		{#await diagramData then { svgData: { columns }, transferLocations }}
-			<SvgTransferStations {columns} {transferLocations} />
-		{/await}
+		{#if diagramData !== undefined}
+			<SvgTransferStations
+				columns={diagramData.svgData.columns}
+				transferLocations={diagramData.transferLocations}
+			/>
+		{/if}
 	{/if}
 </div>
 {#if modalLeg}

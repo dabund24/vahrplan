@@ -17,6 +17,5 @@ export const load: PageLoad = async ({ params: { shortJourneyId }, fetch, parent
 		await shortUrlClient.request(shortJourneyId, serverRequestData)
 	).throwIfError();
 
-	const journeyUrl = journeyClient.formatNonApiUrl(refreshTokens, { profileConfig });
-	redirect(308, `${journeyUrl.pathname}?${journeyUrl.searchParams.toString()}`);
+	redirect(308, journeyClient.formatNonApiHref(refreshTokens, { profileConfig }));
 };

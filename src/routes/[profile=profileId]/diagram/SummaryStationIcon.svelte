@@ -6,9 +6,9 @@
 	import IconPlus from "#lib/components/icons/IconPlus.svelte";
 	import {
 		addDisplayedLocation,
+		getDiagramData,
 		removeDisplayedLocation,
-	} from "#lib/state/displayedFormData.svelte.js";
-	import { getDiagramData } from "#lib/state/diagramData.svelte.js";
+	} from "#lib/state/diagramSession.svelte.ts";
 	import { getLocationRepresentative } from "../api/diagram/locationRepresentativesUtils";
 	import { m } from "#lib/paraglide/messages.js";
 
@@ -28,9 +28,12 @@
 		pressedStationId = $bindable(),
 	}: Props = $props();
 
-	const locationNamePromise = $derived.by(async () => {
-		const { transferLocations } = await getDiagramData();
-		return getLocationRepresentative(transferLocations, location).name;
+	const locationName = $derived.by(() => {
+		const diagramData = getDiagramData();
+		if (diagramData === undefined) {
+			return undefined;
+		}
+		return getLocationRepresentative(diagramData.transferLocations, location).name;
 	});
 
 	let thisPressedId = $state(-1);
@@ -46,9 +49,7 @@
 
 {#if isPressed && !isDisplayedLocation}
 	<div class="icon-neighbor location-name" transition:fade={{ duration: 200 }}>
-		{#await locationNamePromise then locationName}
-			{locationName}
-		{/await}
+		{locationName}
 	</div>
 {/if}
 <button

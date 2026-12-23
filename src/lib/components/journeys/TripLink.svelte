@@ -15,8 +15,8 @@
 
 	const tripApiClient = apiClient("GET", "trip/[tripId]");
 
-	const { href } = $derived(
-		tripApiClient.formatNonApiUrl(
+	const href = $derived(
+		tripApiClient.formatNonApiHref(
 			{
 				tripId,
 				highlightData: {

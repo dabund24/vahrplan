@@ -3,7 +3,7 @@
 	import Time from "#lib/components/Time.svelte";
 	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
 	import { getGeolocationString } from "#lib/geolocation.svelte.ts";
-	import { getDisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+	import { getDisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
 	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {

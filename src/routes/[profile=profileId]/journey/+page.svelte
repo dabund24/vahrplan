@@ -3,66 +3,70 @@
 	import Warning from "#lib/components/Warning.svelte";
 	import { dateToString, timeToString } from "#lib/util.js";
 	import {
-		type DisplayedFormData,
 		getDisplayedFormData,
-		setDisplayedFormData,
-	} from "#lib/state/displayedFormData.svelte.js";
-	import { getSelectedData, setSelectedData } from "#lib/state/selectedData.svelte.js";
-	import { setDiagramData } from "#lib/state/diagramData.svelte.js";
+		getDisplayedJourney,
+		getSelectedData,
+		provideJourney,
+		showJourney,
+	} from "#lib/state/diagramSession.svelte.ts";
+	import { untrack } from "svelte";
 	import { browser } from "$app/env";
 	import IconLeftArrow from "#lib/components/icons/IconLeftArrow.svelte";
 	import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 	import JourneyDetailsWithMap from "#lib/components/JourneyDetailsWithMap.svelte";
-	import { getDisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
 	import JourneyOptions from "./JourneyOptions.svelte";
 	import { m } from "#lib/paraglide/messages.js";
 
 	const diagramApiClient = apiClient("GET", "diagram");
 
+	if (page.data.formData !== undefined && page.data.diagramData !== undefined) {
+		// lets the server render the loaded journey (no-op in the browser)
+		provideJourney(page.data.formData, page.data.diagramData);
+	}
+
 	const displayedFormData = $derived(getDisplayedFormData());
 	const displayedJourney = $derived(getDisplayedJourney());
 	const selectedData = $derived(getSelectedData());
 
-	const { formData, diagramData } = page.data;
+	$effect.pre(() => {
+		const { formData, diagramData } = page.data;
+		if (browser && formData !== undefined && diagramData !== undefined) {
+			// the url points to a journey that is not displayed yet => display it
+			untrack(() => showJourney(formData, diagramData));
+		}
+	});
+
+	const titleFormData = $derived(
+		selectedData.isFullJourneySelected ? displayedFormData : undefined,
+	);
 
 	let { pageTitle, pageDescription } = $derived.by(() => {
-		let formData1: DisplayedFormData;
-		if (formData !== undefined) {
-			formData1 = formData;
-		} else if (displayedFormData !== undefined && selectedData.isFullJourneySelected) {
-			formData1 = displayedFormData;
-		} else {
+		if (titleFormData === undefined) {
 			return {
 				pageTitle: "",
 				pageDescription: m.journey_subtitle(),
 			};
 		}
 		return {
-			pageTitle: `${formData1.locations[0].value.name} — ${formData1.locations.at(-1)?.value.name}`,
+			pageTitle: `${titleFormData.locations[0].value.name} — ${titleFormData.locations.at(-1)?.value.name}`,
 			pageDescription: m.journey_subtitle_long({
-				startLocation: formData1.locations[0]?.value.name ?? "",
-				destination: formData1.locations.at(-1)?.value.name ?? "",
-				date: dateToString(formData1.timeData.time, page.data.lang),
-				departure: timeToString(formData1.timeData.time),
+				startLocation: titleFormData.locations[0]?.value.name ?? "",
+				destination: titleFormData.locations.at(-1)?.value.name ?? "",
+				date: dateToString(titleFormData.timeData.time, page.data.lang),
+				departure: timeToString(titleFormData.timeData.time),
 			}),
 		};
 	});
-
-	if (browser && formData !== undefined && diagramData !== undefined) {
-		setDisplayedFormData(formData);
-		setSelectedData(Array.from({ length: diagramData.columns.length }, () => 0));
-		setDiagramData(Promise.resolve(diagramData));
-	}
 
 	const diagramUrl = $derived.by(() => {
 		if (displayedFormData === undefined) {
 			return "/";
 		}
 
-		return diagramApiClient.formatNonApiUrl(
+		return diagramApiClient.formatNonApiHref(
 			diagramApiClient.formDataToRequestData(displayedFormData),
 			{ profileConfig: page.data.profileConfig },
-		).href;
+		);
 	});
 </script>
 
@@ -81,7 +85,7 @@
 <JourneyDetailsWithMap {displayedFormData} {displayedJourney} {selectedData}>
 	{#snippet header()}
 		<h1>{m.journey()}</h1>
-		{#if formData === undefined && displayedFormData === undefined}
+		{#if page.data.formData === undefined && displayedFormData === undefined}
 			<Warning>
 				{m.journey_none_selected_journey_view()}
 			</Warning>

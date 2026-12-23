@@ -3,7 +3,6 @@ import type { RequestEvent } from "./$types";
 import { QueryParamSettable } from "#lib/api-client/QueryParamSettableApiClient.ts";
 import { NonApiUsable } from "#lib/api-client/NonApiUsableApiClient.ts";
 import { ApiClient, type MinimalRequestEvent } from "#lib/api-client/ApiClient.ts";
-import { browser } from "$app/env";
 import type { LocationEquivalenceSystem } from "../diagram/locationRepresentativesUtils";
 import type { SvgData } from "#lib/server/svgData/svgData.server.ts";
 import {
@@ -45,19 +44,13 @@ export class GetJourneyApiClient extends NonApiUsable<string[], ResType, Request
 	protected override estimateUpstreamCalls = (reqContent: string[]): number =>
 		reqContent.length - 1;
 
-	public override formatNonApiUrlSuffix = (
+	protected override formatNonApiPath = (
 		content: string[],
-		ctx: Pick<Ctx, "profileConfig" | "pathBase">,
-	): URL => {
-		const { pathBase } = ctx;
-		const path = `${pathBase}journey`;
-		const url = new URL(path, browser ? location.origin : "http://localhost");
-		const queryParams = this.formatQueryParams(content);
-		for (const [queryParamKey, queryParamValue] of queryParams) {
-			url.searchParams.append(queryParamKey, queryParamValue);
-		}
-		return url;
-	};
+		{ pathBase }: Pick<Ctx, "profileConfig" | "pathBase">,
+	): { path: string; query: URLSearchParams } => ({
+		path: `${pathBase}journey`,
+		query: this.formatQueryParams(content),
+	});
 
 	protected override requestEventFromUrl = (
 		url: URL,

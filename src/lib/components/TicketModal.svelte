@@ -2,8 +2,7 @@
 	import Modal from "#lib/components/Modal.svelte";
 	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
 	import { type ParsedLocation } from "#lib/types.ts";
-	import { getDisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
-	import { getDisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
+	import { getDisplayedFormData, getDisplayedJourney } from "#lib/state/diagramSession.svelte.ts";
 	import { page } from "$app/state";
 	import { m } from "#lib/paraglide/messages.js";
 

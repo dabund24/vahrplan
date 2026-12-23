@@ -1,0 +1,310 @@
+import { browser } from "$app/env";
+import { getContext, setContext } from "svelte";
+import { goto } from "$app/navigation";
+import { apiClient } from "#lib/api-client/apiClientFactory.ts";
+import { DIAGRAM_MAX_COLUMNS, DIAGRAM_MIN_COLUMNS } from "#lib/constants.ts";
+import { m } from "#lib/paraglide/messages.js";
+import { toast } from "#lib/state/toastStore.ts";
+import type { ParsedLocation, RelativeTimeType } from "#lib/types.ts";
+import {
+	applyRefresh,
+	applyScroll,
+	computeDisplayedJourney,
+	computeSelectedData,
+	getEmptyDiagramData,
+	getEmptyDisplayedJourney,
+	shiftSelectionAfterScroll,
+	toggleSelection,
+	type DiagramData,
+	type DisplayedFormData,
+	type DisplayedJourney,
+	type SelectedData,
+} from "#lib/state/diagramSessionUtils.ts";
+
+export type { DiagramData, DisplayedFormData, DisplayedJourney, SelectedData };
+
+/**
+ * Everything describing the diagram currently shown to the user.
+ *
+ * The object is never mutated, only replaced as a whole by the transitions below.
+ */
+type DiagramSession = {
+	formData: DisplayedFormData | undefined;
+	/** `undefined` while the diagram for `formData` is loading */
+	diagramData: DiagramData | undefined;
+	/** for each column the index of the selected row or `-1` */
+	selection: number[];
+	/** incremented whenever a new diagram replaces the old one; used to discard stale responses */
+	generation: number;
+};
+
+let session: DiagramSession = $state.raw({
+	formData: undefined,
+	diagramData: getEmptyDiagramData(0),
+	selection: [],
+	generation: 0,
+});
+
+const selectedData: SelectedData = $derived(computeSelectedData(session.selection));
+const displayedJourney: DisplayedJourney = $derived(
+	computeDisplayedJourney(session.formData, session.diagramData, session.selection),
+);
+
+// --- getters
+
+const SSR_SESSION_KEY = Symbol("diagramSession");
+
+/**
+ * Makes the getters below return the passed journey while rendering on the server.
+ *
+ * Module state is shared across requests on the server, so it is never used there. Instead, the
+ * session for the current request is put into the context of the calling component.
+ *
+ * Must be called during component initialisation. In the browser, use {@linkcode showJourney} instead.
+ */
+export function provideJourney(formData: DisplayedFormData, diagramData: DiagramData): void {
+	if (browser) {
+		return;
+	}
+	setContext<DiagramSession>(SSR_SESSION_KEY, {
+		formData,
+		diagramData,
+		selection: diagramData.columns.map(() => 0),
+		generation: 0,
+	});
+}
+
+/**
+ * On the server, this reads the context, so the getters must only be called during component
+ * initialisation there (which is the case: loaders and event handlers only call them in the browser).
+ * @returns the session of the current request, or `undefined` if there is none
+ */
+function getServerSession(): DiagramSession | undefined {
+	return getContext<DiagramSession | undefined>(SSR_SESSION_KEY);
+}
+
+export function getDisplayedFormData(): DisplayedFormData | undefined {
+	return browser ? session.formData : getServerSession()?.formData;
+}
+
+/**
+ * @returns the displayed diagram or `undefined` while it is loading
+ */
+export function getDiagramData(): DiagramData | undefined {
+	return browser ? session.diagramData : getServerSession()?.diagramData;
+}
+
+export function getSelectedData(): SelectedData {
+	return browser ? selectedData : computeSelectedData(getServerSession()?.selection ?? []);
+}
+
+export function getDisplayedJourney(): DisplayedJourney {
+	if (browser) {
+		return displayedJourney;
+	}
+	const serverSession = getServerSession();
+	if (serverSession === undefined) {
+		return getEmptyDisplayedJourney();
+	}
+	return computeDisplayedJourney(
+		serverSession.formData,
+		serverSession.diagramData,
+		serverSession.selection,
+	);
+}
+
+// --- transitions
+
+function startNewSession(
+	formData: DisplayedFormData,
+	diagramData: DiagramData | undefined,
+	selection: number[],
+): number {
+	const generation = session.generation + 1;
+	session = { formData, diagramData, selection, generation };
+	return generation;
+}
+
+/**
+ * - shows the passed form data, with nothing selected and the diagram loading
+ * - fetches the diagram for it
+ * - navigates to the url corresponding to the form data if the current url is different
+ * @param formData
+ * @param options `replaceUrl`: replace the current history entry instead of pushing a new one
+ * @returns a promise that resolves once the diagram has loaded
+ */
+export async function searchDiagram(
+	formData: DisplayedFormData,
+	{ replaceUrl = false }: { replaceUrl?: boolean } = {},
+): Promise<void> {
+	const diagramApiClient = apiClient("GET", "diagram");
+	const columnCount = formData.locations.length - 1;
+	const generation = startNewSession(
+		formData,
+		undefined,
+		Array.from({ length: columnCount }, () => -1),
+	);
+
+	const requestData = diagramApiClient.formDataToRequestData(formData);
+	const diagramRequest = diagramApiClient.request(requestData);
+
+	const diagramHref = diagramApiClient.formatNonApiHref(requestData, {
+		profileConfig: formData.profileConfig,
+	});
+	if (`${location.pathname}${location.search}` !== diagramHref) {
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
+		await goto(diagramHref, { replace: replaceUrl, reset: false });
+	}
+
+	const result = await diagramRequest;
+	if (session.generation !== generation) {
+		return;
+	}
+	session = {
+		...session,
+		diagramData: result.isError ? getEmptyDiagramData(columnCount) : result.content,
+	};
+}
+
+/**
+ * shows an already loaded journey, with every column selected
+ * @param formData
+ * @param diagramData a diagram having exactly one journey per column
+ */
+export function showJourney(formData: DisplayedFormData, diagramData: DiagramData): void {
+	startNewSession(
+		formData,
+		diagramData,
+		diagramData.columns.map(() => 0),
+	);
+}
+
+/**
+ * - if the row with the passed `rowIndex` in the column with the passed `columnIndex` is selected, unselect it
+ * - otherwise, select it
+ * @returns whether the row is selected after this function returns
+ */
+export function toggleJourneySelection(columnIndex: number, rowIndex: number): boolean {
+	const selection = toggleSelection(session.selection, columnIndex, rowIndex);
+	session = { ...session, selection };
+	return selection[columnIndex] === rowIndex;
+}
+
+/**
+ * find earlier or later journeys and add them to the diagram
+ * @param scrollDirection
+ */
+export async function scrollDiagram(scrollDirection: RelativeTimeType): Promise<void> {
+	const scrollApiClient = apiClient("POST", "diagram/scroll/[scrollDirection]");
+	const { formData, diagramData } = session;
+
+	const tokens = diagramData?.columns.map((c) => c[`${scrollDirection}Ref`]) ?? [];
+	if (
+		formData === undefined ||
+		diagramData === undefined ||
+		tokens.length === 0 ||
+		tokens.some((token) => token === "")
+	) {
+		toast(m.cannot_scroll(), "red");
+		return;
+	}
+
+	const res = await scrollApiClient.request({
+		scrollDirection,
+		tokens,
+		stops: formData.locations.map((l) => l.value.id),
+		tree: diagramData.tree,
+		transferLocations: diagramData.transferLocations,
+		recommendedVias: diagramData.recommendedVias,
+		filters: formData.filters,
+	});
+
+	// discard the result if the diagram changed in the meantime (new search, other scroll, refresh)
+	if (res.isError || session.diagramData !== diagramData) {
+		return;
+	}
+
+	session = {
+		...session,
+		diagramData: applyScroll(diagramData, res.content, scrollDirection),
+		selection: shiftSelectionAfterScroll(session.selection, res.content, scrollDirection),
+	};
+}
+
+/**
+ * fetch up-to-date data for the selected journey and replace it in the diagram
+ */
+export async function refreshSelectedJourney(): Promise<void> {
+	const journeyApiClient = apiClient("GET", "journey");
+	const { diagramData, selection } = session;
+	if (diagramData === undefined || !computeSelectedData(selection).isFullJourneySelected) {
+		return;
+	}
+
+	const tokens = selection.map(
+		(rowIndex, columnIndex) => diagramData.columns[columnIndex].journeys[rowIndex].refreshToken,
+	);
+	const res = await journeyApiClient.request(tokens);
+
+	// discard the result if the diagram changed in the meantime (new search, scroll, other refresh)
+	if (res.isError || session.diagramData !== diagramData) {
+		return;
+	}
+
+	session = {
+		...session,
+		diagramData: applyRefresh(
+			diagramData,
+			selection,
+			res.content.subJourneys,
+			res.content.svgData,
+		),
+	};
+	toast(m.refreshed_journey_data(), "green");
+}
+
+/**
+ * invokes {@linkcode searchDiagram} with the displayed locations updated according to the passed callback
+ * @param updateLocationsFn
+ */
+export function updateDisplayedLocations(
+	updateLocationsFn: (formData: DisplayedFormData) => DisplayedFormData["locations"],
+): void {
+	const { formData } = session;
+	if (formData === undefined) {
+		return;
+	}
+
+	const locations = updateLocationsFn(formData);
+	if (locations.length - 1 < DIAGRAM_MIN_COLUMNS) {
+		toast(m.cannot_remove_stop(), "red");
+		return;
+	}
+	if (locations.length - 1 > DIAGRAM_MAX_COLUMNS) {
+		toast(m.max_via_warning(), "red");
+		return;
+	}
+
+	void searchDiagram({ ...formData, locations });
+}
+
+/**
+ * calls {@linkcode searchDiagram} with the passed location added to the displayed locations at the passed index
+ */
+export function addDisplayedLocation(location: ParsedLocation, index: number): void {
+	updateDisplayedLocations(({ locations }) => [
+		...locations.slice(0, index),
+		{ value: location, key: Math.random() },
+		...locations.slice(index),
+	]);
+}
+
+/**
+ * calls {@linkcode searchDiagram} with the location at the passed index removed from the displayed locations
+ */
+export function removeDisplayedLocation(index: number): void {
+	updateDisplayedLocations(({ locations }) => [
+		...locations.slice(0, index),
+		...locations.slice(index + 1),
+	]);
+}

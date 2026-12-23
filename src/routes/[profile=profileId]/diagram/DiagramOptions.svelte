@@ -1,9 +1,8 @@
 <script lang="ts">
-	import { getDisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+	import { getDiagramData, getDisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
 	import { type ComponentProps } from "svelte";
 	import ViaRecommendations from "./ViaRecommendations.svelte";
 	import IconShare from "#lib/components/icons/IconShare.svelte";
-	import { getDiagramData } from "#lib/state/diagramData.svelte.js";
 	import Options from "#lib/components/Options.svelte";
 	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
 	import ResponsiveOptions from "#lib/components/ResponsiveOptions.svelte";
@@ -16,7 +15,7 @@
 	let hasViaRecommendations = $state(false);
 
 	const options = $derived.by((): ComponentProps<typeof Options>["options"] => {
-		if (displayedFormData === undefined) {
+		if (displayedFormData === undefined || diagramData === undefined) {
 			return [];
 		}
 		const opt: ComponentProps<typeof Options>["options"] = [
@@ -31,9 +30,9 @@
 				name: m.bookmarks_do_bookmark_search(),
 				icon: iconShare, // will be replace with bookmark icon
 				bookmarkType: "diagram",
-				bookmarkValue: async () => ({
+				bookmarkValue: () => ({
 					formData: displayedFormData,
-					diagramData: await diagramData,
+					diagramData,
 				}),
 			},
 		];
@@ -51,11 +50,10 @@
 	});
 </script>
 
-{#await diagramData}
-	<ViaRecommendations recommendedVias={[]} bind:isDisplayed={hasViaRecommendations} />
-{:then { recommendedVias }}
-	<ViaRecommendations {recommendedVias} bind:isDisplayed={hasViaRecommendations} />
-{/await}
+<ViaRecommendations
+	recommendedVias={diagramData?.recommendedVias ?? []}
+	bind:isDisplayed={hasViaRecommendations}
+/>
 
 <ResponsiveOptions id="diagram-options" {options} isExpandedToTop={true} />
 

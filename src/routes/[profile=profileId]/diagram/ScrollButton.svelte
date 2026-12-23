@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { scrollDiagramData } from "#lib/state/diagramData.svelte.js";
+	import { scrollDiagram } from "#lib/state/diagramSession.svelte.ts";
 	import type { RelativeTimeType } from "#lib/types.ts";
 	import IconUpArrow from "#lib/components/icons/IconUpArrow.svelte";
 	import IconDownArrow from "#lib/components/icons/IconDownArrow.svelte";
@@ -23,7 +23,7 @@
 			toast(m.cannot_scroll(), "red");
 			return;
 		}
-		void scrollDiagramData(scrollDirection);
+		void scrollDiagram(scrollDirection);
 	}
 </script>
 

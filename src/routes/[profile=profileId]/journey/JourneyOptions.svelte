@@ -5,9 +5,11 @@
 	import IconShare from "#lib/components/icons/IconShare.svelte";
 	import IconRefresh from "#lib/components/icons/IconRefresh.svelte";
 	import ResponsiveOptions from "#lib/components/ResponsiveOptions.svelte";
-	import { getSelectedData } from "#lib/state/selectedData.svelte.js";
-	import { getDisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
-	import { refreshDiagramData } from "#lib/state/diagramData.svelte.js";
+	import {
+		getDisplayedJourney,
+		getSelectedData,
+		refreshSelectedJourney,
+	} from "#lib/state/diagramSession.svelte.ts";
 	import { m } from "#lib/paraglide/messages.js";
 	import IconCalendar from "#lib/components/icons/IconCalendar.svelte";
 	import ShareJourneyModal from "./ShareJourneyModal.svelte";
@@ -21,7 +23,7 @@
 			type: "function",
 			name: m.refresh(),
 			icon: iconRefresh,
-			onClick: () => refreshDiagramData(selectedData),
+			onClick: () => void refreshSelectedJourney(),
 		},
 		{
 			type: "modal",

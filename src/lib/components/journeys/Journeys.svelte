@@ -7,8 +7,7 @@
 	import DateDuration from "#lib/components/DateDuration.svelte";
 	import { dateDifference } from "#lib/util.ts";
 	import Warning from "#lib/components/Warning.svelte";
-	import { type DisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
-	import { type SelectedData } from "#lib/state/selectedData.svelte.ts";
+	import type { DisplayedJourney, SelectedData } from "#lib/state/diagramSession.svelte.ts";
 	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {

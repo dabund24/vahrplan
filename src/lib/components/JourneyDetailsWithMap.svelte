@@ -6,9 +6,11 @@
 	import TicketModal from "#lib/components/TicketModal.svelte";
 	import IconMap from "#lib/components/icons/IconMap.svelte";
 	import { settings } from "#lib/state/settingStore.ts";
-	import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
-	import type { SelectedData } from "#lib/state/selectedData.svelte.ts";
-	import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.ts";
+	import type {
+		DisplayedJourney,
+		SelectedData,
+		DisplayedFormData,
+	} from "#lib/state/diagramSession.svelte.ts";
 	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {

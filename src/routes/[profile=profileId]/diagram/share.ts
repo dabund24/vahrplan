@@ -1,5 +1,5 @@
 import type { KeylessDatabaseEntry } from "#lib/types.ts";
-import type { DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+import type { DisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
 import { toast } from "#lib/state/toastStore.ts";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { page } from "$app/state";
@@ -27,6 +27,7 @@ export async function shareDiagram(
 	const diagramApiClient = apiClient("GET", "diagram");
 	urlHref ??= diagramApiClient.formatNonApiUrl(diagramApiClient.formDataToRequestData(formData), {
 		profileConfig: page.data.profileConfig,
+		origin: location.origin,
 	}).href;
 
 	urlHref = deLocalizeHref(urlHref);
@@ -56,5 +57,6 @@ async function generateDiagramShortUrl(formData: DisplayedFormData): Promise<URL
 
 	return apiClient("GET", "diagram/shorturl/[shortDiagramId]").formatNonApiUrl(response.content, {
 		profileConfig,
+		origin: location.origin,
 	});
 }

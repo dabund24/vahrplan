@@ -1,7 +1,6 @@
 import type { Ctx, KeylessDatabaseEntry } from "#lib/types.ts";
 import { toast } from "#lib/state/toastStore.ts";
-import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.js";
-import type { SelectedData } from "#lib/state/selectedData.svelte.js";
+import type { DisplayedJourney, SelectedData } from "#lib/state/diagramSession.svelte.ts";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { m } from "#lib/paraglide/messages.js";
 import { downloadFile, sharePlainText, shareUrl } from "#lib/share/share.ts";
@@ -41,7 +40,10 @@ export async function shareJourney(
 	if (options.isGenerateShortUrl) {
 		url = (await generateJourneyShortUrl(tokens, journeyDeparture, { profileConfig }))?.href;
 	}
-	url ??= apiClient("GET", "journey").formatNonApiUrl(tokens, { profileConfig }).href;
+	url ??= apiClient("GET", "journey").formatNonApiUrl(tokens, {
+		profileConfig,
+		origin: location.origin,
+	}).href;
 
 	switch (options.shareType) {
 		case "url":
@@ -83,8 +85,8 @@ async function generateJourneyShortUrl(
 		toast(m.short_url_generation_failed(), "red");
 		return;
 	}
-	return apiClient("GET", "journey/shorturl/[shortJourneyId]").formatNonApiUrl(
-		response.content,
-		ctx,
-	);
+	return apiClient("GET", "journey/shorturl/[shortJourneyId]").formatNonApiUrl(response.content, {
+		...ctx,
+		origin: location.origin,
+	});
 }

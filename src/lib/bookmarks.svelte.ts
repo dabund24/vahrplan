@@ -1,10 +1,12 @@
 import type { Ctx, ParsedLocation, RelativeTimeType } from "#lib/types.ts";
-import { type DisplayedFormData } from "#lib/state/displayedFormData.svelte.js";
+import type {
+	DisplayedFormData,
+	DisplayedJourney,
+	DiagramData,
+} from "#lib/state/diagramSession.svelte.ts";
 import { toast } from "#lib/state/toastStore.ts";
-import type { DisplayedJourney } from "#lib/state/displayedJourney.svelte.ts";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { browser } from "$app/env";
-import type { DiagramData } from "#lib/state/diagramData.svelte.ts";
 import type { ProfileId } from "../params.ts";
 import type { ProfileConfig } from "#lib/server/profiles/profile.ts";
 import { m } from "./paraglide/messages.js";
@@ -96,13 +98,16 @@ const formatBookmarkId: {
 		const diagramApiClient = apiClient("GET", "diagram");
 		const url = diagramApiClient.formatNonApiUrl(
 			diagramApiClient.formDataToRequestData(formData),
-			ctx,
+			{ ...ctx, origin: location.origin },
 		);
 		return deLocalizeUrl(url).href;
 	},
 	journey: (bookmarkData, ctx) => {
 		const tokens = bookmarkData.selectedSubJourneys.map((j) => j?.refreshToken ?? "");
-		const url = apiClient("GET", "journey").formatNonApiUrl(tokens, ctx);
+		const url = apiClient("GET", "journey").formatNonApiUrl(tokens, {
+			...ctx,
+			origin: location.origin,
+		});
 		return deLocalizeUrl(url).href;
 	},
 	location: (bookmarkData) => bookmarkData.id,
@@ -214,6 +219,9 @@ export function getIsBookmarked<T extends BookmarkType>(
 	bookmarkData: BookmarkData<T>,
 	ctx: Pick<Ctx, "profileConfig">,
 ): boolean {
+	if (bookmarks[type].length === 0) {
+		return false;
+	}
 	const bookmarkId = formatBookmarkId[type](bookmarkData, ctx);
 	return bookmarks[type].some(
 		(bookmark) =>
