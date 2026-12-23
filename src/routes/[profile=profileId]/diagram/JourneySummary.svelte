@@ -100,10 +100,10 @@
 	>
 		{#if selectedData.isFullJourneySelected}
 			<a
-				href={apiClient("GET", "journey").formatNonApiUrl(
+				href={apiClient("GET", "journey").formatNonApiHref(
 					displayedJourney.selectedSubJourneys.map((j) => j?.refreshToken ?? ""),
 					{ profileConfig: page.data.profileConfig },
-				).href}
+				)}
 				class="hoverable hoverable--accent"
 				title={m.diagram_view_journey()}
 				transition:scale

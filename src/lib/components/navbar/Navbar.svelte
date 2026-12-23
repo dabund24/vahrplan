@@ -22,9 +22,9 @@
 			return undefined;
 		}
 		const reqData = diagramApiClient.formDataToRequestData(displayedFormData);
-		return diagramApiClient.formatNonApiUrl(reqData, {
+		return diagramApiClient.formatNonApiHref(reqData, {
 			profileConfig: displayedFormData.profileConfig,
-		}).href;
+		});
 	});
 
 	let journeyUrl = $derived.by(() => {
@@ -32,9 +32,9 @@
 			return undefined;
 		}
 		const tokens = displayedJourney.selectedSubJourneys.map((j) => j?.refreshToken ?? "");
-		return journeyApiClient.formatNonApiUrl(tokens, {
+		return journeyApiClient.formatNonApiHref(tokens, {
 			profileConfig: displayedFormData.profileConfig,
-		}).href;
+		});
 	});
 </script>
 

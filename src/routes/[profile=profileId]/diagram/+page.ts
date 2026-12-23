@@ -54,7 +54,10 @@ function formDataMatchesUrl(
 		filters: formData.filters,
 	};
 
-	return diagramApiClient.formatNonApiUrl(currentDiagramData, ctx).href === url.href;
+	return (
+		diagramApiClient.formatNonApiHref(currentDiagramData, ctx) ===
+		`${url.pathname}${url.search}`
+	);
 }
 
 async function diagramRequestDataToFormData(

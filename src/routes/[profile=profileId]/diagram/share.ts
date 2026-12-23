@@ -27,6 +27,7 @@ export async function shareDiagram(
 	const diagramApiClient = apiClient("GET", "diagram");
 	urlHref ??= diagramApiClient.formatNonApiUrl(diagramApiClient.formDataToRequestData(formData), {
 		profileConfig: page.data.profileConfig,
+		origin: location.origin,
 	}).href;
 
 	urlHref = deLocalizeHref(urlHref);
@@ -56,5 +57,6 @@ async function generateDiagramShortUrl(formData: DisplayedFormData): Promise<URL
 
 	return apiClient("GET", "diagram/shorturl/[shortDiagramId]").formatNonApiUrl(response.content, {
 		profileConfig,
+		origin: location.origin,
 	});
 }

@@ -40,7 +40,10 @@ export async function shareJourney(
 	if (options.isGenerateShortUrl) {
 		url = (await generateJourneyShortUrl(tokens, journeyDeparture, { profileConfig }))?.href;
 	}
-	url ??= apiClient("GET", "journey").formatNonApiUrl(tokens, { profileConfig }).href;
+	url ??= apiClient("GET", "journey").formatNonApiUrl(tokens, {
+		profileConfig,
+		origin: location.origin,
+	}).href;
 
 	switch (options.shareType) {
 		case "url":
@@ -82,8 +85,8 @@ async function generateJourneyShortUrl(
 		toast(m.short_url_generation_failed(), "red");
 		return;
 	}
-	return apiClient("GET", "journey/shorturl/[shortJourneyId]").formatNonApiUrl(
-		response.content,
-		ctx,
-	);
+	return apiClient("GET", "journey/shorturl/[shortJourneyId]").formatNonApiUrl(response.content, {
+		...ctx,
+		origin: location.origin,
+	});
 }

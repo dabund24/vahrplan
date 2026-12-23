@@ -98,13 +98,16 @@ const formatBookmarkId: {
 		const diagramApiClient = apiClient("GET", "diagram");
 		const url = diagramApiClient.formatNonApiUrl(
 			diagramApiClient.formDataToRequestData(formData),
-			ctx,
+			{ ...ctx, origin: location.origin },
 		);
 		return deLocalizeUrl(url).href;
 	},
 	journey: (bookmarkData, ctx) => {
 		const tokens = bookmarkData.selectedSubJourneys.map((j) => j?.refreshToken ?? "");
-		const url = apiClient("GET", "journey").formatNonApiUrl(tokens, ctx);
+		const url = apiClient("GET", "journey").formatNonApiUrl(tokens, {
+			...ctx,
+			origin: location.origin,
+		});
 		return deLocalizeUrl(url).href;
 	},
 	location: (bookmarkData) => bookmarkData.id,
@@ -216,6 +219,9 @@ export function getIsBookmarked<T extends BookmarkType>(
 	bookmarkData: BookmarkData<T>,
 	ctx: Pick<Ctx, "profileConfig">,
 ): boolean {
+	if (bookmarks[type].length === 0) {
+		return false;
+	}
 	const bookmarkId = formatBookmarkId[type](bookmarkData, ctx);
 	return bookmarks[type].some(
 		(bookmark) =>

@@ -61,10 +61,10 @@
 			return "/";
 		}
 
-		return diagramApiClient.formatNonApiUrl(
+		return diagramApiClient.formatNonApiHref(
 			diagramApiClient.formDataToRequestData(displayedFormData),
 			{ profileConfig: page.data.profileConfig },
-		).href;
+		);
 	});
 </script>
 

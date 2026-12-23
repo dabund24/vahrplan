@@ -14,6 +14,5 @@ export const load: PageLoad = async ({ params: { shortDiagramId }, fetch, parent
 		await shortUrlClient.request(shortDiagramId, serverRequestData)
 	).throwIfError();
 
-	const diagramUrl = diagramClient.formatNonApiUrl(diagramRequestData, { profileConfig });
-	redirect(308, `${diagramUrl.pathname}?${diagramUrl.searchParams.toString()}`);
+	redirect(308, diagramClient.formatNonApiHref(diagramRequestData, { profileConfig }));
 };

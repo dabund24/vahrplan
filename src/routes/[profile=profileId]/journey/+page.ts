@@ -57,7 +57,7 @@ function displayedJourneyMatchesUrl(
 	const currentTokens: string[] = displayedJourney.selectedSubJourneys.map(
 		(j) => j?.refreshToken ?? "",
 	);
-	return journeyApiClient.formatNonApiUrl(currentTokens, ctx).href === url.href;
+	return journeyApiClient.formatNonApiHref(currentTokens, ctx) === `${url.pathname}${url.search}`;
 }
 
 async function diagramDataFromTokens(
