@@ -7,6 +7,7 @@ import { createClient } from "hafas-client";
 import { profile } from "hafas-client/p/sbahn-muenchen";
 import { SbahnmuenchenLineShapeParser } from "#lib/server/profiles/profile-implementations/sbahnmuenchen/SbahnmuenchenLineShapeParser.ts";
 import { DbnavTicketUrlParser } from "#lib/server/profiles/profile-implementations/dbnav/DbnavTicketUrlParser.ts";
+import type { LocalizedString } from "@inlang/paraglide-js";
 
 export class SbahnmuenchenProfile extends Profile<
 	"sbahnmuenchen",
@@ -22,19 +23,34 @@ export class SbahnmuenchenProfile extends Profile<
 	FptfOptionId
 > {
 	protected override readonly id = "sbahnmuenchen";
-	protected override readonly name = { de: "München", en: "Munich" };
+	protected override readonly name = {
+		de: "München" as LocalizedString,
+		en: "Munich" as LocalizedString,
+	};
 	protected override readonly supportedLanguages = ["de", "en"] as const satisfies string[];
 	protected override readonly fallbackLanguage = "en";
 	protected override readonly products = {
-		longDistanceExpress: { name: Profile.translingual("InterCityExpress") },
-		longDistance: { name: Profile.translingual("InterCity/EuroCity") },
-		regionalExpress: { name: { de: "sonst. Fernzüge", en: "other Long-Distance Trains" } },
-		regional: { name: { de: "Regionalzüge", en: "Regional Trains" } },
-		suburban: { name: Profile.translingual("S-Bahn") },
-		subway: { name: Profile.translingual("U-Bahn") },
-		tram: { name: { de: "Tram", en: "Tram" } },
-		bus: { name: { de: "Bus", en: "Bus" } },
-		taxi: { name: { de: "Ruftaxi", en: "On-Demand Service" } },
+		longDistanceExpress: { name: Profile.translingual("InterCityExpress" as LocalizedString) },
+		longDistance: { name: Profile.translingual("InterCity/EuroCity" as LocalizedString) },
+		regionalExpress: {
+			name: {
+				de: "sonst. Fernzüge" as LocalizedString,
+				en: "other Long-Distance Trains" as LocalizedString,
+			},
+		},
+		regional: {
+			name: {
+				de: "Regionalzüge" as LocalizedString,
+				en: "Regional Trains" as LocalizedString,
+			},
+		},
+		suburban: { name: Profile.translingual("S-Bahn" as LocalizedString) },
+		subway: { name: Profile.translingual("U-Bahn" as LocalizedString) },
+		tram: { name: { de: "Tram" as LocalizedString, en: "Tram" as LocalizedString } },
+		bus: { name: { de: "Bus" as LocalizedString, en: "Bus" as LocalizedString } },
+		taxi: {
+			name: { de: "Ruftaxi" as LocalizedString, en: "On-Demand Service" as LocalizedString },
+		},
 	};
 	protected override readonly options = {
 		bike: {},
