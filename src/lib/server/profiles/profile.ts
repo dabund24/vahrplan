@@ -176,8 +176,6 @@ export abstract class Profile<
 		if (this.infoLink !== undefined) {
 			res.infoLink = this.assignLangNames(lang, { _: this.infoLink })._;
 		}
-
-		console.log(res);
 		return res;
 	}
 

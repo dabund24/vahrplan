@@ -84,7 +84,6 @@ export class GetDiagramApiClient extends NonApiUsable<ReqType, DiagramData, Requ
 		}
 
 		let optionKey: OptionId;
-		console.log(profileConfig.options);
 		for (optionKey in profileConfig.options) {
 			// only set options from profile config
 			const value = content.filters.options[optionKey];
