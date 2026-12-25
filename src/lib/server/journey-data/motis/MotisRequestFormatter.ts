@@ -56,6 +56,9 @@ export class MotisRequestFormatter<ProductT extends Product> extends JourneyData
 		accessible: (
 			value: PossibleOptionValues<"accessible">,
 		): PlanData["query"]["pedestrianProfile"] => (value ? "WHEELCHAIR" : "FOOT"),
+		noReservation: (
+			value: PossibleOptionValues<"noReservation">,
+		): PlanData["query"]["noCompulsoryReservation"] => value,
 		minTransferTime: (
 			value: PossibleOptionValues<"minTransferTime">,
 		): PlanData["query"]["minTransferTime"] => (value === 0 ? undefined : value),
@@ -105,6 +108,9 @@ export class MotisRequestFormatter<ProductT extends Product> extends JourneyData
 				transitModes: this.formatTransitModes(filters.products),
 				requireBikeTransport: this.formatOptionValues.bike(filters.options.bike),
 				pedestrianProfile: this.formatOptionValues.accessible(filters.options.accessible),
+				noCompulsoryReservation: this.formatOptionValues.noReservation(
+					filters.options.noReservation,
+				),
 				maxTransfers: this.formatOptionValues.maxTransfers(filters.options.maxTransfers),
 				minTransferTime: this.formatOptionValues.minTransferTime(
 					filters.options.minTransferTime,

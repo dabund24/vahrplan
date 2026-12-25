@@ -37,6 +37,7 @@ const defaultOptions: {
 } = {
 	bike: false,
 	accessible: false,
+	noReservation: false,
 	maxTransfers: -1,
 	minTransferTime: 0,
 };

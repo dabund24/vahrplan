@@ -54,6 +54,7 @@ export class GetDiagramApiClient extends NonApiUsable<ReqType, DiagramData, Requ
 		ferry: "ferry",
 		bike: "bike",
 		accessible: "accessible",
+		noReservation: "no-reservation",
 		maxTransfers: "max-transfers",
 		minTransferTime: "min-transfer-time",
 	} as const satisfies Record<string, string> & {
@@ -83,6 +84,7 @@ export class GetDiagramApiClient extends NonApiUsable<ReqType, DiagramData, Requ
 		}
 
 		let optionKey: OptionId;
+		console.log(profileConfig.options);
 		for (optionKey in profileConfig.options) {
 			// only set options from profile config
 			const value = content.filters.options[optionKey];
@@ -170,6 +172,7 @@ export class GetDiagramApiClient extends NonApiUsable<ReqType, DiagramData, Requ
 		const options: { [K in OptionId]: PossibleOptionValues<K> } = {
 			bike: url.searchParams.has(this.queryParamNames.bike),
 			accessible: url.searchParams.has(this.queryParamNames.accessible),
+			noReservation: url.searchParams.has(this.queryParamNames.noReservation),
 			maxTransfers: this.readNonBooleanOptionValue("maxTransfers", -1, url.searchParams),
 			minTransferTime: this.readNonBooleanOptionValue("minTransferTime", 0, url.searchParams),
 		};

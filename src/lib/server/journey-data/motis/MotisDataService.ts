@@ -27,7 +27,7 @@ import { m } from "#lib/paraglide/messages.js";
 
 export type MotisOptionId = Extract<
 	OptionId,
-	"bike" | "accessible" | "maxTransfers" | "minTransferTime"
+	"bike" | "accessible" | "noReservation" | "maxTransfers" | "minTransferTime"
 >;
 
 /**
@@ -85,6 +85,7 @@ export class MotisDataService<ProductT extends Product> extends JourneyDataServi
 		const optionMapping = {
 			bike: "requireBikeTransport",
 			accessible: "pedestrianProfile",
+			noReservation: "noCompulsoryReservation",
 			maxTransfers: "maxTransfers",
 			minTransferTime: "minTransferTime",
 		} as const;

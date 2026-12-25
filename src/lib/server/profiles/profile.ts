@@ -10,6 +10,7 @@ type LocaleString = Record<Locale, string>;
 type OptionValues = {
 	bike: boolean;
 	accessible: boolean;
+	noReservation: boolean;
 	maxTransfers: [0, 1, 2, 3, 4, 5, -1];
 	minTransferTime: [0, 2, 5, 10, 15, 20, 30, 40, 50, 60];
 };
@@ -71,6 +72,9 @@ export abstract class Profile<
 			defaultValue: false,
 		},
 		accessible: {
+			defaultValue: false,
+		},
+		noReservation: {
 			defaultValue: false,
 		},
 		maxTransfers: {
@@ -173,6 +177,7 @@ export abstract class Profile<
 			res.infoLink = this.assignLangNames(lang, { _: this.infoLink })._;
 		}
 
+		console.log(res);
 		return res;
 	}
 
