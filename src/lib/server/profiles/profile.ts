@@ -17,7 +17,6 @@ type OptionValues = {
 export type OptionId = keyof OptionValues;
 
 type OptionConfig<T extends string[] | number[] | boolean> = {
-	name: LocaleString;
 	defaultValue: T extends number[] | string[] ? T[number] : boolean;
 } & (T extends boolean
 	? Record<never, never>
@@ -49,7 +48,7 @@ export type ProfileConfig = {
 	lang: Locale;
 	supportedLanguages: Locale[];
 	products: Partial<Record<Product, NameWithKnownLocale<ProductConfig>>>;
-	options: { [K in OptionId]?: NameWithKnownLocale<(typeof Profile.availableOptions)[K]> };
+	options: Partial<Record<OptionId, EmptyRecord>>;
 	// TODO option names are still hard coded!
 	disabledNotice?: NameWithKnownLocale<DisabledNotice>;
 	infoLink?: NameWithKnownLocale<InfoLink>;
@@ -69,15 +68,12 @@ export abstract class Profile<
 	 */
 	static readonly availableOptions = {
 		bike: {
-			name: { de: "Fahrradmitnahme", en: "Bike carriage" },
 			defaultValue: false,
 		},
 		accessible: {
-			name: { de: "Barrierefreies Reisen", en: "Accessible Connections" },
 			defaultValue: false,
 		},
 		maxTransfers: {
-			name: { de: "Maximalanzahl an Umstiegen", en: "Max. Transfers" },
 			possibleValues: [0, 1, 2, 3, 4, 5, -1],
 			defaultValue: -1,
 			optionNames: {
@@ -91,7 +87,6 @@ export abstract class Profile<
 			},
 		},
 		minTransferTime: {
-			name: { de: "Mindest-Umsteigezeit", en: "Min. Transfer Time" },
 			possibleValues: [0, 2, 5, 10, 15, 20, 30, 40, 50, 60],
 			defaultValue: 0,
 			optionNames: {
@@ -162,18 +157,13 @@ export abstract class Profile<
 	 * @sealed
 	 */
 	public configOfLanguage(lang: Locale): ProfileConfig {
-		const opt = {} as Pick<typeof Profile.availableOptions, OptionT>;
-		for (const optionKey in this.options) {
-			opt[optionKey] = Profile.availableOptions[optionKey];
-		}
-
 		const res: ProfileConfig = {
 			name: this.name[lang],
 			id: this.id,
 			lang,
 			supportedLanguages: this.supportedLanguages,
 			products: this.assignLangNames(lang, this.products),
-			options: this.assignLangNames(lang, opt),
+			options: this.options,
 		};
 
 		if (this.disabledNotice !== undefined) {
