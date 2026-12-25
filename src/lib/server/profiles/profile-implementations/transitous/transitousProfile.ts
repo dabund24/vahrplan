@@ -9,6 +9,7 @@ export class TransitousProfile extends Profile<
 	"transitous",
 	| "longDistanceExpress"
 	| "longDistance"
+	| "regionalExpress"
 	| "regional"
 	| "suburban"
 	| "subway"
@@ -36,8 +37,8 @@ export class TransitousProfile extends Profile<
 	protected override readonly fallbackLanguage = "en";
 	protected override readonly products = {
 		longDistanceExpress: { name: { de: "Hochgeschwindigkeits-Zug", en: "High-Speed Train" } },
-		longDistance: { name: { de: "Fernzug/Nachtzug", en: "Long-Distance Train/Night Train" } },
-		regionalExpress: { name: { de: "sonstige Schnellzüge", en: "other Fast Trains" } },
+		longDistance: { name: { de: "Fernzug", en: "Long-Distance Train" } },
+		regionalExpress: { name: { de: "Nachtzug", en: "Night Train" } },
 		regional: { name: { de: "Regionalzug", en: "Regional Train" } },
 		suburban: { name: { de: "S-Bahn", en: "Commuter Train" } },
 		subway: { name: { de: "U-Bahn", en: "Underground Railway" } },
@@ -61,7 +62,8 @@ export class TransitousProfile extends Profile<
 		userAgent: this.userAgent,
 		productMapping: {
 			longDistanceExpress: ["HIGHSPEED_RAIL"],
-			longDistance: ["LONG_DISTANCE", "NIGHT_RAIL"],
+			longDistance: ["LONG_DISTANCE"],
+			regionalExpress: ["NIGHT_RAIL"],
 			regional: ["REGIONAL_FAST_RAIL", "REGIONAL_RAIL", "OTHER"],
 			suburban: ["SUBURBAN"],
 			subway: ["SUBWAY"],
