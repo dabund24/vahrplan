@@ -71,6 +71,11 @@
 			}}
 		/>
 		<Setting
+			settingName={m.no_reservation_required()}
+			bind:setting={$settings.options.noReservation}
+			settingInfo={{ type: "boolean" }}
+		/>
+		<Setting
 			settingName={m.max_transfers()}
 			bind:setting={$settings.options.maxTransfers}
 			settingInfo={{

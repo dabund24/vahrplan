@@ -48,10 +48,10 @@ export class TransitousProfile extends Profile<
 		ferry: { name: { de: "Schiff", en: "Ferry" } },
 	};
 
-	// TODO more options
 	protected override readonly options = {
 		bike: {},
 		accessible: {},
+		noReservation: {},
 		maxTransfers: {},
 		minTransferTime: {},
 	};

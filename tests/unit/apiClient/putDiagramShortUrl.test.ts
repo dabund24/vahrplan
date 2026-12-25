@@ -31,6 +31,7 @@ const input: Parameters<(typeof client)["request"]>[0] = {
 			options: {
 				bike: false,
 				accessible: true,
+				noReservation: true,
 				minTransferTime: 10,
 				maxTransfers: 4,
 			},
