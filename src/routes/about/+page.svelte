@@ -57,11 +57,6 @@
 				"https://transitous.org/",
 			)}
 			{@render tool(
-				m.about_a_dependencies_public_transport_data_motis_parsing(),
-				"motis-fptf-client",
-				"https://github.com/motis-project/motis-fptf-client",
-			)}
-			{@render tool(
 				m.about_a_dependencies_public_transport_data_proprietary_parsing(),
 				"hafas-client",
 				"https://github.com/public-transport/hafas-client",

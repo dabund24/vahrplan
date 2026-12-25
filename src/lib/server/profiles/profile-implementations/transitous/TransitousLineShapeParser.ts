@@ -2,15 +2,18 @@ import {
 	type LineShape,
 	LineShapeParser,
 } from "#lib/server/journey-data/line-shapes/LineShapeParser.ts";
-import type { Line } from "hafas-client";
+import type { MotisLineDetails } from "#lib/server/journey-data/motis/MotisResponseParser.ts";
 import { TransitousProfile } from "#lib/server/profiles/profile-implementations/transitous/transitousProfile.ts";
 
-export class TransitousLineShapeParser extends LineShapeParser<Line> {
-	override getLineShape(lineDetails: Line | undefined): LineShape | undefined {
-		if (lineDetails == undefined) {
-			return undefined;
-		}
-
+export class TransitousLineShapeParser extends LineShapeParser<MotisLineDetails> {
+	override getLineShape({
+		name,
+		productName,
+		operatorName,
+		operatorId,
+		backgroundColor,
+		textColor,
+	}: MotisLineDetails): LineShape | undefined {
 		type CustomProductKey = Parameters<typeof this.getCustomLineShape>[1];
 		const hardCodedProducts: {
 			productNames: string[];
@@ -34,27 +37,17 @@ export class TransitousLineShapeParser extends LineShapeParser<Line> {
 			},
 			{ productNames: ["EC", "ECE", "EN"], customProductKey: "eurocity" },
 			{ productNames: ["NJ", "N"], operators: ["oebb"], customProductKey: "oebbNightjet" },
-			{
-				productNames: ["FLX", "FlixBus"],
-				operators: ["flix"],
-				customProductKey: "flix",
-			},
 			{ productNames: ["WB"], operators: ["westbahn"], customProductKey: "westbahn" },
 		];
 		for (const { productNames, operators, customProductKey } of hardCodedProducts) {
 			if (
-				productNames.includes(lineDetails.productName ?? "") &&
+				productNames.includes(productName ?? "") &&
 				(operators === undefined ||
 					operators.some((operator) =>
-						TransitousProfile.operatorNames[operator].includes(
-							lineDetails.operator?.name ?? "",
-						),
+						TransitousProfile.operatorNames[operator].includes(operatorName ?? ""),
 					))
 			) {
-				return this.getCustomLineShape(
-					lineDetails.name ?? lineDetails.productName ?? "",
-					customProductKey,
-				);
+				return this.getCustomLineShape(name ?? productName ?? "", customProductKey);
 			}
 		}
 
@@ -62,20 +55,28 @@ export class TransitousLineShapeParser extends LineShapeParser<Line> {
 			.flat()
 			.find(
 				({ gtfsAgencyId, lineName }) =>
-					gtfsAgencyId === lineDetails.operator?.id &&
-					this.stringToNormalForm(lineName) ===
-						this.stringToNormalForm(lineDetails.name ?? ""),
+					gtfsAgencyId === operatorId &&
+					this.stringToNormalForm(lineName) === this.stringToNormalForm(name ?? ""),
 			);
-		if (res === undefined) {
-			return res;
+		if (res !== undefined) {
+			return {
+				lineName: res.lineName,
+				text: res.text,
+				background: res.background,
+				border: res.border,
+				shape: res.shape,
+			};
+		}
+
+		if (backgroundColor === undefined || textColor === undefined) {
+			return this.getProductLineShape(name ?? "?", { shape: "pill", type: "filled" });
 		}
 
 		return {
-			lineName: res.lineName,
-			text: res.text,
-			background: res.background,
-			border: res.border,
-			shape: res.shape,
+			background: { type: "fixed", value: backgroundColor },
+			text: { type: "fixed", value: textColor },
+			lineName: name ?? "?",
+			shape: "pill",
 		};
 	}
 }
