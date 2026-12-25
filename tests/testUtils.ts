@@ -16,6 +16,7 @@ export const exampleProfileConfig: ProfileConfig = {
 	options: {
 		minTransferTime: {},
 		bike: {},
+		noReservation: {},
 	},
 };
 
@@ -35,5 +36,6 @@ export const exampleProfileConfig2: ProfileConfig = {
 	options: {
 		maxTransfers: {},
 		accessible: {},
+		noReservation: {},
 	},
 };

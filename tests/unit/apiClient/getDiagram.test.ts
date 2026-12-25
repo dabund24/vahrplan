@@ -29,6 +29,7 @@ const input: Parameters<(typeof client)["request"]>[0] = {
 		options: {
 			bike: false, // note: bike is false
 			accessible: true,
+			noReservation: true,
 			minTransferTime: 10, // note: minTransferTime is set
 			maxTransfers: 4,
 		},
@@ -61,6 +62,7 @@ test(`GET ${route} api client parsing and formatting`, async () => {
 				options: {
 					bike: false, // note: bike is false
 					accessible: false, // default value, since not in config
+					noReservation: true,
 					minTransferTime: 10, // note: minTransferTime is set
 					maxTransfers: -1, // default value, since not in config
 				},
