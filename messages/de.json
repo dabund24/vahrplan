@@ -26,6 +26,7 @@
 	"regional_local_only": "Nur Regional-/Nahverkehr",
 	"bike_carriage": "Fahrradmitnahme",
 	"accessible_connections": "Barrierefreies Reisen",
+	"no_reservation_required": "Ohne Reservierungspflicht",
 	"max_transfers": "Maximalanzahl an Umstiegen",
 	"min_transfer_time": "Mindest-Umsteigezeit",
 
