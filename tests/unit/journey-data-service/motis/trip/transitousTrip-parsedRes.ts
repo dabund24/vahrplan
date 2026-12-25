@@ -2,7 +2,7 @@ export const transitousTripParsedRes = {
 	leg: {
 		type: "leg",
 		tripId: "20260608_14:46_de-DELFI_3211624697",
-		blockKey: "ExpressBusde_DELFI_3211624697X660Garching__Forschungszentrum__U_",
+		blockKey: "ExpressBus20260608_14_46_de_DELFI_3211624697X660Garching__Forschungszentrum__U_",
 		departureData: {
 			location: {
 				name: "Freising,Weihenstephaner Berg",
@@ -15,7 +15,7 @@ export const transitousTripParsedRes = {
 			},
 			time: {
 				departure: {
-					time: new Date("2026-06-08T12:46:00.000Z"),
+					time: "2026-06-08T12:46:00.000Z",
 				},
 			},
 			platformData: null,
@@ -32,7 +32,7 @@ export const transitousTripParsedRes = {
 			},
 			time: {
 				arrival: {
-					time: new Date("2026-06-08T13:17:00.000Z"),
+					time: "2026-06-08T13:17:00.000Z",
 				},
 			},
 			platformData: {
@@ -46,10 +46,21 @@ export const transitousTripParsedRes = {
 		productName: "X",
 		product: "bus",
 		operator: "ExpressBus",
-		tripNumber: "de-DELFI_3211624697",
 		info: {
 			statuses: [],
 			hints: [],
+		},
+		lineShape: {
+			background: {
+				type: "preset",
+				value: "product",
+			},
+			lineName: "X660",
+			shape: "pill",
+			text: {
+				type: "preset",
+				value: "background",
+			},
 		},
 		stopovers: [
 			{
@@ -64,10 +75,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T12:48:00.000Z"),
+						time: "2026-06-08T12:48:00.000Z",
 					},
 					departure: {
-						time: new Date("2026-06-08T12:48:00.000Z"),
+						time: "2026-06-08T12:48:00.000Z",
 					},
 				},
 				platformData: null,
@@ -84,10 +95,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T12:50:00.000Z"),
+						time: "2026-06-08T12:50:00.000Z",
 					},
 					departure: {
-						time: new Date("2026-06-08T12:50:00.000Z"),
+						time: "2026-06-08T12:50:00.000Z",
 					},
 				},
 				platformData: null,
@@ -104,10 +115,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T12:54:00.000Z"),
+						time: "2026-06-08T12:54:00.000Z",
 					},
 					departure: {
-						time: new Date("2026-06-08T12:54:00.000Z"),
+						time: "2026-06-08T12:54:00.000Z",
 					},
 				},
 				platformData: {
@@ -127,10 +138,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T12:58:00.000Z"),
+						time: "2026-06-08T12:58:00.000Z",
 					},
 					departure: {
-						time: new Date("2026-06-08T12:58:00.000Z"),
+						time: "2026-06-08T12:58:00.000Z",
 					},
 				},
 				platformData: {
@@ -150,10 +161,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T13:04:00.000Z"),
+						time: "2026-06-08T13:04:00.000Z",
 					},
 					departure: {
-						time: new Date("2026-06-08T13:04:00.000Z"),
+						time: "2026-06-08T13:04:00.000Z",
 					},
 				},
 				platformData: null,
@@ -170,10 +181,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T13:08:00.000Z"),
+						time: "2026-06-08T13:08:00.000Z",
 					},
 					departure: {
-						time: new Date("2026-06-08T13:08:00.000Z"),
+						time: "2026-06-08T13:08:00.000Z",
 					},
 				},
 				platformData: {
@@ -193,10 +204,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T13:12:00.000Z"),
+						time: "2026-06-08T13:12:00.000Z",
 					},
 					departure: {
-						time: new Date("2026-06-08T13:12:00.000Z"),
+						time: "2026-06-08T13:12:00.000Z",
 					},
 				},
 				platformData: null,
@@ -213,10 +224,10 @@ export const transitousTripParsedRes = {
 				},
 				time: {
 					arrival: {
-						time: new Date("2026-06-08T13:13:00.000Z"),
+						time: "2026-06-08T13:13:00.000Z",
 					},
 					departure: {
-						time: new Date("2026-06-08T13:13:00.000Z"),
+						time: "2026-06-08T13:13:00.000Z",
 					},
 				},
 				platformData: null,

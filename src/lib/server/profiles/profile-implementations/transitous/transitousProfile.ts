@@ -1,13 +1,8 @@
 import { Profile } from "#lib/server/profiles/profile.ts";
 import {
-	FptfDataService,
-	type FptfOptionId,
-} from "#lib/server/journey-data/fptf-clients/FptfDataService.ts";
-// @ts-expect-error missing motis-fptf-client types
-import { createClient } from "@motis-project/motis-fptf-client";
-// @ts-expect-error missing motis-fptf-client types
-import { profile } from "@motis-project/motis-fptf-client/p/transitous";
-import type { HafasClient } from "hafas-client";
+	MotisDataService,
+	type MotisOptionId,
+} from "#lib/server/journey-data/motis/MotisDataService.ts";
 import { TransitousLineShapeParser } from "#lib/server/profiles/profile-implementations/transitous/TransitousLineShapeParser.ts";
 
 export class TransitousProfile extends Profile<
@@ -22,14 +17,13 @@ export class TransitousProfile extends Profile<
 	| "bus"
 	| "taxi"
 	| "ferry",
-	FptfOptionId
+	MotisOptionId
 > {
 	static readonly operatorNames = {
 		db: ["DB Fernverkehr AG", "Deutsche Bahn AG"],
 		oebb: ["OEBB Personenverkehr AG Kundenservice", "Österreichische Bundesbahnen"],
 		sbb: ["Schweizerische Bundesbahnen SBB", "SBB"],
 		ns: ["NS Int"],
-		flix: ["FlixBus-eu", "FlixTrain-de"],
 		westbahn: ["WESTbahn Management GmbH"],
 	};
 
@@ -43,8 +37,8 @@ export class TransitousProfile extends Profile<
 	protected override readonly fallbackLanguage = "en";
 	protected override readonly products = {
 		longDistanceExpress: { name: { de: "Hochgeschwindigkeits-Zug", en: "High-Speed Train" } },
-		longDistance: { name: { de: "Fernzug/Nachtzug", en: "Long-Distance Train/Night Train" } },
-		regionalExpress: { name: { de: "sonstige Schnellzüge", en: "other Fast Trains" } },
+		longDistance: { name: { de: "Fernzug", en: "Long-Distance Train" } },
+		regionalExpress: { name: { de: "Nachtzug", en: "Night Train" } },
 		regional: { name: { de: "Regionalzug", en: "Regional Train" } },
 		suburban: { name: { de: "S-Bahn", en: "Commuter Train" } },
 		subway: { name: { de: "U-Bahn", en: "Underground Railway" } },
@@ -53,6 +47,8 @@ export class TransitousProfile extends Profile<
 		taxi: { name: { de: "Ruftaxi", en: "On-Demand Service" } },
 		ferry: { name: { de: "Schiff", en: "Ferry" } },
 	};
+
+	// TODO more options
 	protected override readonly options = {
 		bike: {},
 		accessible: {},
@@ -60,24 +56,25 @@ export class TransitousProfile extends Profile<
 		minTransferTime: {},
 	};
 
-	protected override readonly journeyDataService = new FptfDataService({
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-call
-		client: createClient(profile, this.userAgent, {}) as HafasClient,
+	// TODO separate products
+	protected override readonly journeyDataService = new MotisDataService({
+		baseUrl: process.env.MOTIS_BASE_URL ?? "https://api.transitous.org",
+		userAgent: this.userAgent,
 		productMapping: {
-			longDistanceExpress: "nationalExpress",
-			longDistance: "national",
-			regionalExpress: "regionalExpress",
-			regional: "regional",
-			suburban: "suburban",
-			subway: "subway",
-			tram: "tram",
-			bus: "bus",
-			ferry: "ferry",
-			taxi: "taxi",
+			longDistanceExpress: ["HIGHSPEED_RAIL"],
+			longDistance: ["LONG_DISTANCE"],
+			regionalExpress: ["NIGHT_RAIL"],
+			regional: ["REGIONAL_FAST_RAIL", "REGIONAL_RAIL", "OTHER"],
+			suburban: ["SUBURBAN"],
+			subway: ["SUBWAY"],
+			tram: ["TRAM"],
+			bus: ["BUS", "COACH"],
+			ferry: ["FERRY"],
+			taxi: ["ODM"],
 		},
 		lineShapeParser: new TransitousLineShapeParser(),
 		quota: {
-			threshold: 1000,
+			threshold: 5000,
 			interval: 60,
 		},
 	});
