@@ -51,7 +51,7 @@
 
 <style>
 	.flex-row {
-        width: 100%;
+		width: 100%;
 		align-items: center;
 		gap: 1rem;
 		justify-content: space-between;
