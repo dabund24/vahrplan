@@ -44,21 +44,15 @@
 		return `${m.journey_trip_number()}: ${tripNumber}`;
 	}
 
-	const info = $derived.by(() => {
-		const info: LegBlock["info"] = block.info;
-		if (block.loadFactor !== undefined) {
-			info.hints.push(loadFactorToString(block.loadFactor));
-		}
-		if (block.operator !== undefined) {
-			info.hints.push(operatorToString(block.operator));
-		}
-		if (block.cycle !== undefined) {
-			info.hints.push(cycleToString(block.cycle));
-		}
-		if (block.tripNumber !== undefined) {
-			info.hints.push(tripNumberToString(block.tripNumber));
-		}
-		return info;
+	const info = $derived({
+		...block.info,
+		hints: [
+			...block.info.hints,
+			...(block.loadFactor !== undefined ? [loadFactorToString(block.loadFactor)] : []),
+			...(block.cycle !== undefined ? [cycleToString(block.cycle)] : []),
+			...(block.operator !== undefined ? [operatorToString(block.operator)] : []),
+			...(block.tripNumber !== undefined ? [tripNumberToString(block.tripNumber)] : []),
+		],
 	});
 </script>
 
