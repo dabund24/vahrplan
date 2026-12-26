@@ -98,6 +98,30 @@
 				</Warning>
 			</li>
 		{/each}
+		{#if info.isBikeAllowed}
+			<Warning>
+				{#snippet icon()}
+					<IconBicycle />
+				{/snippet}
+				{m.journey_trip_info_bicycle()}
+			</Warning>
+		{/if}
+		{#if info.isWheelchairAccessible}
+			<Warning>
+				{#snippet icon()}
+					<IconWheelchair />
+				{/snippet}
+				{m.journey_trip_info_wheelchair()}
+		 	</Warning>
+		{/if}
+		{#if info.isReservationRequired}
+			<Warning>
+				{#snippet icon()}
+					<IconReservation />
+				{/snippet}
+				{m.journey_trip_info_reservation()}
+			</Warning>
+		{/if}
 		{#each info.hints as warningText, i (i)}
 			<li>
 				<Warning>
