@@ -2,13 +2,17 @@
 	import IconInfo from "#lib/components/icons/IconInfo.svelte";
 	import type { Snippet } from "svelte";
 
-	type Props = { color?: string; children: Snippet };
+	type Props = { color?: string; icon?: Snippet; children: Snippet };
 
-	let { color, children }: Props = $props();
+	let { color, icon, children }: Props = $props();
 </script>
 
 <div class="padded-top-bottom text--{color} flex-row">
-	<IconInfo {color} />
+	{#if icon}
+		{@render icon()}
+	{:else}
+		<IconInfo {color} />
+	{/if}
 	<span>
 		{@render children()}
 	</span>
