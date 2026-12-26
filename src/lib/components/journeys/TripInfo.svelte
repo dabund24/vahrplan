@@ -112,7 +112,7 @@
 					<IconWheelchair />
 				{/snippet}
 				{m.journey_trip_info_wheelchair()}
-		 	</Warning>
+			</Warning>
 		{/if}
 		{#if info.isReservationRequired}
 			<Warning>
