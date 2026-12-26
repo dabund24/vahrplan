@@ -83,8 +83,13 @@
 	.flex-row {
 		align-items: center;
 		justify-content: space-between;
+		gap: 0.5rem;
 		> :global(button) {
 			translate: 0 0.25rem;
 		}
+	}
+
+	h1 {
+		min-width: 0;
 	}
 </style>
