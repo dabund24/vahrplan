@@ -91,7 +91,6 @@
 		border-style: solid;
 		background-size: calc(100% + 0.25em) calc(100% + 0.25em) !important;
 		background-position: -0.125em -0.125em !important;
-		line-height: calc(1lh + 0.25em);
 	}
 
 	.shape--pill,
