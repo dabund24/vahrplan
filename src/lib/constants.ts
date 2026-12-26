@@ -1,6 +1,7 @@
 import type { ProfileConfig } from "./server/profiles/profile";
 import type { Locale } from "#lib/paraglide/runtime.js";
 import type { ProfileId } from "../params.ts";
+import type { LocalizedString } from "@inlang/paraglide-js";
 
 export const YEAR_IN_SECONDS = 31_536_000;
 export const DAY_IN_SECONDS = 86400;
@@ -14,7 +15,7 @@ export const DIAGRAM_MIN_COLUMNS = 1;
 export const DIAGRAM_MAX_COLUMNS = 5;
 
 export const EMPTY_PROFILE: ProfileConfig = {
-	name: "",
+	name: "" as LocalizedString,
 	id: "empty",
 	supportedLanguages: ["de"],
 	lang: "de",

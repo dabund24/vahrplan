@@ -8,18 +8,12 @@
 		settingInfo: SettingInfo;
 		tooltipText?: LocalizedString;
 	};
-	type SettingInfo = T extends string | number
-		? {
+	type SettingInfo =
+		| {
 				type: "options";
-				options: { value: T; name: LocalizedString }[];
-			}
-		: T extends boolean
-			? {
-					type: "boolean";
-				}
-			: {
-					type: "never";
-				};
+				options: readonly { value: T; name: LocalizedString }[];
+		  }
+		| { type: "boolean" };
 
 	let { settingName, setting = $bindable(), settingInfo, tooltipText }: Props = $props();
 	const propsId = $props.id();
@@ -57,6 +51,7 @@
 
 <style>
 	.flex-row {
+		width: 100%;
 		align-items: center;
 		gap: 1rem;
 		justify-content: space-between;

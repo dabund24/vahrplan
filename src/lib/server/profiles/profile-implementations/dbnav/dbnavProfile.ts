@@ -10,6 +10,7 @@ import { profile } from "db-vendo-client/p/db";
 import type { HafasClient } from "hafas-client";
 import { DbnavLineShapeParser } from "#lib/server/profiles/profile-implementations/dbnav/DbnavLineShapeParser.ts";
 import { DbnavTicketUrlParser } from "#lib/server/profiles/profile-implementations/dbnav/DbnavTicketUrlParser.ts";
+import type { LocalizedString } from "@inlang/paraglide-js";
 
 /**
  * uses https://github.com/public-transport/hafas-client/tree/main/p/db
@@ -30,26 +31,43 @@ export class DbnavProfile extends Profile<
 	FptfOptionId
 > {
 	protected override readonly id = "empty";
-	protected override readonly name = { de: "Deutschland", en: "Germany" };
+	protected override readonly name = {
+		de: "Deutschland" as LocalizedString,
+		en: "Germany" as LocalizedString,
+	};
 	protected override readonly disabledNotice = {
 		name: {
-			de: "Leider ist die Datenschnittstelle der DB nicht verwendbar.",
-			en: "Unfortunately, the API of DB is not usable.",
+			de: "Leider ist die Datenschnittstelle der DB nicht verwendbar." as LocalizedString,
+			en: "Unfortunately, the API of DB is not usable." as LocalizedString,
 		},
 	};
 	protected override readonly supportedLanguages = ["de", "en"] as const satisfies string[];
 	protected override readonly fallbackLanguage = "en";
 	protected override readonly products = {
-		longDistanceExpress: { name: Profile.translingual("InterCityExpress") },
-		longDistance: { name: Profile.translingual("InterCity") },
-		regionalExpress: { name: { de: "sonst. Fernzug", en: "other Long-Distance Train" } },
-		regional: { name: { de: "Regionalexpress/-bahn", en: "Regional Train" } },
-		suburban: { name: { de: "S-Bahn", en: "S-Bahn" } },
-		subway: { name: { de: "U-Bahn", en: "Underground Railway" } },
-		tram: { name: { de: "Straßenbahn", en: "Tram" } },
-		bus: { name: { de: "Bus", en: "Bus" } },
-		taxi: { name: { de: "Ruftaxi", en: "On-Demand Service" } },
-		ferry: { name: { de: "Schiff", en: "Ferry" } },
+		longDistanceExpress: { name: Profile.translingual("InterCityExpress" as LocalizedString) },
+		longDistance: { name: Profile.translingual("InterCity" as LocalizedString) },
+		regionalExpress: {
+			name: {
+				de: "sonst. Fernzug" as LocalizedString,
+				en: "other Long-Distance Train" as LocalizedString,
+			},
+		},
+		regional: {
+			name: {
+				de: "Regionalexpress/-bahn" as LocalizedString,
+				en: "Regional Train" as LocalizedString,
+			},
+		},
+		suburban: { name: { de: "S-Bahn" as LocalizedString, en: "S-Bahn" as LocalizedString } },
+		subway: {
+			name: { de: "U-Bahn" as LocalizedString, en: "Underground Railway" as LocalizedString },
+		},
+		tram: { name: { de: "Straßenbahn" as LocalizedString, en: "Tram" as LocalizedString } },
+		bus: { name: { de: "Bus" as LocalizedString, en: "Bus" as LocalizedString } },
+		taxi: {
+			name: { de: "Ruftaxi" as LocalizedString, en: "On-Demand Service" as LocalizedString },
+		},
+		ferry: { name: { de: "Schiff" as LocalizedString, en: "Ferry" as LocalizedString } },
 	};
 	protected override readonly options = {
 		bike: {},

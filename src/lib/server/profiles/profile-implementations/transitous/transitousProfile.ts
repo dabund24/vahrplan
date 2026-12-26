@@ -4,6 +4,7 @@ import {
 	type MotisOptionId,
 } from "#lib/server/journey-data/motis/MotisDataService.ts";
 import { TransitousLineShapeParser } from "#lib/server/profiles/profile-implementations/transitous/TransitousLineShapeParser.ts";
+import type { LocalizedString } from "@inlang/paraglide-js";
 
 export class TransitousProfile extends Profile<
 	"transitous",
@@ -28,24 +29,50 @@ export class TransitousProfile extends Profile<
 	};
 
 	protected override readonly id = "transitous" as const;
-	protected override readonly name = { de: "Weltweit", en: "Worldwide" };
+	protected override readonly name = {
+		de: "Weltweit" as LocalizedString,
+		en: "Worldwide" as LocalizedString,
+	};
 	protected override readonly infoLink = {
-		name: { de: "Über die Datenquelle", en: "About this data source" },
+		name: {
+			de: "Über die Datenquelle" as LocalizedString,
+			en: "About this data source" as LocalizedString,
+		},
 		url: "https://transitous.org/sources/",
 	};
 	protected override readonly supportedLanguages = ["de", "en"] as const satisfies string[];
 	protected override readonly fallbackLanguage = "en";
 	protected override readonly products = {
-		longDistanceExpress: { name: { de: "Hochgeschwindigkeits-Zug", en: "High-Speed Train" } },
-		longDistance: { name: { de: "Fernzug", en: "Long-Distance Train" } },
-		regionalExpress: { name: { de: "Nachtzug", en: "Night Train" } },
-		regional: { name: { de: "Regionalzug", en: "Regional Train" } },
-		suburban: { name: { de: "S-Bahn", en: "Commuter Train" } },
-		subway: { name: { de: "U-Bahn", en: "Underground Railway" } },
-		tram: { name: { de: "Straßenbahn", en: "Tram" } },
-		bus: { name: { de: "Bus", en: "Bus" } },
-		taxi: { name: { de: "Ruftaxi", en: "On-Demand Service" } },
-		ferry: { name: { de: "Schiff", en: "Ferry" } },
+		longDistanceExpress: {
+			name: {
+				de: "Hochgeschwindigkeits-Zug" as LocalizedString,
+				en: "High-Speed Train" as LocalizedString,
+			},
+		},
+		longDistance: {
+			name: {
+				de: "Fernzug" as LocalizedString,
+				en: "Long-Distance Train" as LocalizedString,
+			},
+		},
+		regionalExpress: {
+			name: { de: "Nachtzug" as LocalizedString, en: "Night Train" as LocalizedString },
+		},
+		regional: {
+			name: { de: "Regionalzug" as LocalizedString, en: "Regional Train" as LocalizedString },
+		},
+		suburban: {
+			name: { de: "S-Bahn" as LocalizedString, en: "Commuter Train" as LocalizedString },
+		},
+		subway: {
+			name: { de: "U-Bahn" as LocalizedString, en: "Underground Railway" as LocalizedString },
+		},
+		tram: { name: { de: "Straßenbahn" as LocalizedString, en: "Tram" as LocalizedString } },
+		bus: { name: { de: "Bus" as LocalizedString, en: "Bus" as LocalizedString } },
+		taxi: {
+			name: { de: "Ruftaxi" as LocalizedString, en: "On-Demand Service" as LocalizedString },
+		},
+		ferry: { name: { de: "Schiff" as LocalizedString, en: "Ferry" as LocalizedString } },
 	};
 
 	protected override readonly options = {

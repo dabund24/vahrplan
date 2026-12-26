@@ -1,16 +1,17 @@
 import type { ProfileConfig } from "#lib/server/profiles/profile.ts";
+import type { LocalizedString } from "@inlang/paraglide-js";
 
 export const exampleProfileConfig: ProfileConfig = {
-	name: "Beispiel",
+	name: "Beispiel" as LocalizedString,
 	id: "transitous",
 	lang: "de",
 	supportedLanguages: ["de"],
 	products: {
 		longDistanceExpress: {
-			name: "InterCityExpress",
+			name: "InterCityExpress" as LocalizedString,
 		},
 		bus: {
-			name: "Bus",
+			name: "Bus" as LocalizedString,
 		},
 	},
 	options: {
@@ -21,16 +22,16 @@ export const exampleProfileConfig: ProfileConfig = {
 };
 
 export const exampleProfileConfig2: ProfileConfig = {
-	name: "Beispiel2",
+	name: "Beispiel2" as LocalizedString,
 	id: "oebb",
 	lang: "de",
 	supportedLanguages: ["de"],
 	products: {
 		tram: {
-			name: "Straßenbahn",
+			name: "Straßenbahn" as LocalizedString,
 		},
 		suburban: {
-			name: "S-Bahn",
+			name: "S-Bahn" as LocalizedString,
 		},
 	},
 	options: {

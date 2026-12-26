@@ -4,8 +4,9 @@ import type { JourneyDataService } from "#lib/server/journey-data/JourneyDataSer
 import { version } from "$app/env";
 import { type Locale } from "#lib/paraglide/runtime.js";
 import type { ProfileId } from "../../../params.ts";
+import type { LocalizedString } from "@inlang/paraglide-js";
 
-type LocaleString = Record<Locale, string>;
+type LocaleString = Record<Locale, LocalizedString>;
 
 type OptionValues = {
 	bike: boolean;
@@ -39,13 +40,15 @@ export type PossibleOptionValues<T extends OptionId> =
 type ProductConfig = { name: LocaleString };
 type DisabledNotice = { name: LocaleString };
 type InfoLink = { name: LocaleString; url: string };
-type NameWithKnownLocale<T extends { name: LocaleString }> = Omit<T, "name"> & { name: string };
+type NameWithKnownLocale<T extends { name: LocaleString }> = Omit<T, "name"> & {
+	name: LocalizedString;
+};
 
 export type ProfileConfig = {
 	/** very short identifier used for urls */
 	id: ProfileId;
 	/** human-readable, unique profile name; ideally the city or region where it can be used */
-	name: string;
+	name: LocalizedString;
 	lang: Locale;
 	supportedLanguages: Locale[];
 	products: Partial<Record<Product, NameWithKnownLocale<ProductConfig>>>;
@@ -151,7 +154,7 @@ export abstract class Profile<
 	 * @protected
 	 * @sealed
 	 */
-	protected static translingual(name: string): LocaleString {
+	protected static translingual(name: LocalizedString): LocaleString {
 		return { de: name, en: name };
 	}
 

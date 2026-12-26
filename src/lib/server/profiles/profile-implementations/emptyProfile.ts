@@ -5,13 +5,14 @@ import { JourneyDataRequestFormatter } from "#lib/server/journey-data/JourneyDat
 import { FptfResponseParser } from "#lib/server/journey-data/fptf-clients/FptfResponseParser.ts";
 import { DbnavLineShapeParser } from "#lib/server/profiles/profile-implementations/dbnav/DbnavLineShapeParser.ts";
 import { DEFAULT_LOCALE } from "#lib/constants.ts";
+import type { LocalizedString } from "@inlang/paraglide-js";
 
 /**
  * used as a fallback if no profile is set yet
  */
 export class EmptyProfile extends Profile<"empty"> {
 	protected override readonly id = "empty";
-	protected override readonly name = Profile.translingual("");
+	protected override readonly name = Profile.translingual("" as LocalizedString);
 	protected override readonly supportedLanguages = [];
 	protected override readonly fallbackLanguage = "de";
 	protected override readonly products = {};

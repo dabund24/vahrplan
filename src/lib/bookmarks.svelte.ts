@@ -236,7 +236,7 @@ export const bookmarkToString: {
 	diagram: (_) => m.bookmarks_search_query(),
 	journey: (_) => m.bookmarks_journey(),
 	location: (bookmarkData) => bookmarkData.name as LocalizedString,
-	profile: (bookmarkData) => bookmarkData.name as LocalizedString,
+	profile: (bookmarkData) => bookmarkData.name,
 };
 
 /**
