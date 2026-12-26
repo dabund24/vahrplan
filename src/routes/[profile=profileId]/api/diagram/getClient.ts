@@ -1,6 +1,5 @@
 import type { Ctx, JourneysFilters, Product, RelativeTimeType, TimeData } from "#lib/types.ts";
 import type { RequestEvent } from "./$types";
-import { error } from "@sveltejs/kit";
 import { QueryParamSettable } from "#lib/api-client/QueryParamSettableApiClient.ts";
 import type { CamelToKebab } from "#lib/utilityTypes.ts";
 import type { DiagramData, DisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
@@ -136,23 +135,17 @@ export class GetDiagramApiClient extends NonApiUsable<ReqType, DiagramData, Requ
 			url.searchParams.get(this.queryParamNames.timeRole) === "arrival" ? "earlier" : "later";
 
 		if (stops.length - 1 < DIAGRAM_MIN_COLUMNS || stops.length - 1 > DIAGRAM_MAX_COLUMNS) {
-			error(
-				400,
-				VahrplanError.withMessage(
-					"HAFAS_INVALID_REQUEST",
-					m.error_invalid_connection_count({}, { locale: lang }),
-				),
-			);
+			return VahrplanError.withMessage(
+				"HAFAS_INVALID_REQUEST",
+				m.error_invalid_connection_count({}, { locale: lang }),
+			).throwIfError();
 		}
 
 		if (timeParam === null) {
-			error(
-				400,
-				VahrplanError.withMessage(
-					"HAFAS_INVALID_REQUEST",
-					m.error_invalid_time({}, { locale: lang }),
-				),
-			);
+			return VahrplanError.withMessage(
+				"HAFAS_INVALID_REQUEST",
+				m.error_invalid_time({}, { locale: lang }),
+			).throwIfError();
 		}
 
 		const products: Record<Product, boolean> = {
