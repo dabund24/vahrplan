@@ -5,6 +5,7 @@
 	import { basePath } from "../../../routes/[profile=profileId]/basePath.svelte";
 	import { page } from "$app/state";
 	import LanguageSelection from "#lib/components/navbar/LanguageSelection.svelte";
+	import AppearanceDialog from "#lib/components/navbar/AppearanceDialog.svelte";
 
 	type Props = {
 		currentRoute: Route | null;
@@ -21,6 +22,7 @@
 		Vahrplan
 	</a>
 
+	<AppearanceDialog />
 	<LanguageSelection />
 	<NavigationDrawer {currentRoute} {diagramUrl} {journeyUrl} />
 </div>
