@@ -51,14 +51,14 @@
 		<b>
 			{lineShape.linePrefix}
 			<span
-				class="shape shape--{lineShape.shape}"
+				class="shape shape--{lineShape.shape} line-text"
 				style:background
 				style:color={foregroundColor}
 				style:border-color={borderColor}
 			>
 				{lineShape.lineName}
 			</span>
-		</b>{:else}<b>{lineName ?? productName}</b>{/if}{#if isAlert}<svg
+		</b>{:else}<b class="line-text">{lineName ?? productName}</b>{/if}{#if isAlert}<svg
 			width="0.4rem"
 			height="0.4rem"
 			viewBox="0 0 2 2"
@@ -67,7 +67,7 @@
 		</svg>
 	{/if}
 	{#if direction !== undefined}
-		→ {direction}
+		<span class="direction">→ {direction}</span>
 	{/if}
 </span>
 
@@ -75,6 +75,15 @@
 	.container {
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
+	}
+	.line-text {
+		display: inline-block;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		max-width: 100%;
+		box-sizing: border-box;
+		vertical-align: middle;
 	}
 	.shape {
 		padding: 0 0.5em;
@@ -103,5 +112,9 @@
 		display: inline;
 		vertical-align: top;
 		margin-left: 0.2rem;
+	}
+
+	.direction {
+		vertical-align: middle;
 	}
 </style>
