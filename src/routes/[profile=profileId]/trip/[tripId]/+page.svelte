@@ -83,7 +83,7 @@
 	.flex-row {
 		align-items: center;
 		justify-content: space-between;
-		> :global(:last-child) {
+		> :global(button) {
 			translate: 0 0.25rem;
 		}
 	}
