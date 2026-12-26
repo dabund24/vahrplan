@@ -488,7 +488,13 @@ export class MotisResponseParser<
 			...(leg.from.alerts ?? []),
 			...(leg.to.alerts ?? []),
 		];
-		const info: LegBlock["info"] = { statuses: [], hints: [] };
+		const info: LegBlock["info"] = {
+			statuses: [],
+			hints: [],
+			isBikeAllowed: leg.bikesAllowed,
+			isWheelchairAccessible: leg.wheelchairAccessible === "ACCESSIBLE",
+			isReservationRequired: leg.reservation === "COMPULSORY",
+		};
 		const seen = new Set<string>();
 		for (const alert of alerts) {
 			const text = alert.descriptionText || alert.headerText;

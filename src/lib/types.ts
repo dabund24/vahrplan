@@ -179,6 +179,9 @@ export type LegBlock = {
 	info: {
 		statuses: string[];
 		hints: string[];
+		isWheelchairAccessible?: boolean;
+		isBikeAllowed?: boolean;
+		isReservationRequired?: boolean;
 	};
 	currentLocation?: ParsedGeolocation;
 	stopovers: TransitData[];
