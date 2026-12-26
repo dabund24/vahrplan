@@ -9,7 +9,6 @@ import {
 	type TransferSvgData,
 } from "#lib/server/svgData/transferSvgData.ts";
 import { computeLegSvgData, type LegSvgData } from "#lib/server/svgData/legSvgData.ts";
-import { error } from "@sveltejs/kit";
 import { VahrplanError } from "#lib/VahrplanError.ts";
 import { computeCoordinateY } from "#lib/server/svgData/util.ts";
 import { computeTimeMarksData } from "#lib/server/svgData/timeMarks.ts";
@@ -120,7 +119,7 @@ function legBlockToLocation(
 	} else if (block.type === "leg") {
 		location = block[`${locationType}Data`].location;
 	} else {
-		error(500, new VahrplanError("ERROR", DEFAULT_LOCALE));
+		return new VahrplanError("ERROR", DEFAULT_LOCALE).throwIfError();
 	}
 
 	return getLocationRepresentative(transferLocations, location);

@@ -23,7 +23,7 @@ export class VahrplanError extends Error {
 	}
 
 	throwIfError(): never {
-		error(this.code, { ...this });
+		error(this.code, this.message, { ...this });
 	}
 
 	static withMessage(type: VahrplanErrorType, message: LocalizedString): VahrplanError {

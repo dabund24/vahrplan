@@ -1,7 +1,7 @@
 import type { PageLoad } from "./$types";
 import type { Ctx, KeyedItem, ParsedLocation } from "#lib/types.ts";
 import { browser } from "$app/env";
-import { error, redirect } from "@sveltejs/kit";
+import { redirect } from "@sveltejs/kit";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { getDisplayedFormData, type DisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
 import type { GetDiagramApiClient } from "../api/diagram/getClient";
@@ -78,13 +78,10 @@ async function diagramRequestDataToFormData(
 	);
 
 	if (stopObjects.length < 2) {
-		error(
-			400,
-			VahrplanError.withMessage(
-				"HAFAS_INVALID_REQUEST",
-				m.error_less_than_2_stops_specified({}, { locale: serverRequestData.lang }),
-			),
-		);
+		return VahrplanError.withMessage(
+			"HAFAS_INVALID_REQUEST",
+			m.error_less_than_2_stops_specified({}, { locale: serverRequestData.lang }),
+		).throwIfError();
 	}
 
 	return {
