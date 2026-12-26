@@ -252,7 +252,7 @@
 	}
 
 	.button-content {
-		padding: 0.5rem;
+		padding: 0.5rem 0.25rem;
 	}
 
 	@media screen and (max-width: 999px) {
