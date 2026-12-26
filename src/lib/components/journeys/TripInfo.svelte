@@ -6,6 +6,9 @@
 	import LineNameDirection from "#lib/components/LineNameDirection.svelte";
 	import { m } from "#lib/paraglide/messages.js";
 	import ModalToggle from "#lib/components/ModalToggle.svelte";
+	import IconBicycle from "#lib/components/icons/IconBicycle.svelte";
+	import IconWheelchair from "#lib/components/icons/IconWheelchair.svelte";
+	import IconReservation from "#lib/components/icons/IconReservation.svelte";
 
 	type Props = {
 		block: LegBlock;
@@ -41,31 +44,37 @@
 		return `${m.journey_trip_number()}: ${tripNumber}`;
 	}
 
-	const info = $derived.by(() => {
-		const info: LegBlock["info"] = {
-			statuses: [...block.info.statuses],
-			hints: [...block.info.hints],
-		};
-		if (block.loadFactor !== undefined) {
-			info.hints.push(loadFactorToString(block.loadFactor));
-		}
-		if (block.operator !== undefined) {
-			info.hints.push(operatorToString(block.operator));
-		}
-		if (block.cycle !== undefined) {
-			info.hints.push(cycleToString(block.cycle));
-		}
-		if (block.tripNumber !== undefined) {
-			info.hints.push(tripNumberToString(block.tripNumber));
-		}
-		return info;
+	const info = $derived({
+		...block.info,
+		hints: [
+			...block.info.hints,
+			...(block.loadFactor !== undefined ? [loadFactorToString(block.loadFactor)] : []),
+			...(block.cycle !== undefined ? [cycleToString(block.cycle)] : []),
+			...(block.operator !== undefined ? [operatorToString(block.operator)] : []),
+			...(block.tripNumber !== undefined ? [tripNumberToString(block.tripNumber)] : []),
+		],
 	});
 </script>
 
 {#if info.statuses.length > 0 || info.hints.length > 0}
+	{@const isNoStatuses = info.statuses.length === 0}
 	<ModalToggle showModalKey="showTripInfoModal{blockKey}">
-		<span class="padded-top-bottom">
-			<IconInfo color={info.statuses.length > 0 ? "red" : undefined} />
+		<span class="padded-top-bottom flex-row">
+			{#if !isNoStatuses}
+				<IconInfo color="red" />
+			{/if}
+			{#if info.isBikeAllowed}
+				<IconBicycle />
+			{/if}
+			{#if info.isWheelchairAccessible}
+				<IconWheelchair />
+			{/if}
+			{#if info.isReservationRequired}
+				<IconReservation />
+			{/if}
+			{#if isNoStatuses}
+				<IconInfo />
+			{/if}
 		</span>
 	</ModalToggle>
 {/if}
@@ -83,6 +92,30 @@
 				</Warning>
 			</li>
 		{/each}
+		{#if info.isBikeAllowed}
+			<Warning>
+				{#snippet icon()}
+					<IconBicycle />
+				{/snippet}
+				{m.journey_trip_info_bicycle()}
+			</Warning>
+		{/if}
+		{#if info.isWheelchairAccessible}
+			<Warning>
+				{#snippet icon()}
+					<IconWheelchair />
+				{/snippet}
+				{m.journey_trip_info_wheelchair()}
+			</Warning>
+		{/if}
+		{#if info.isReservationRequired}
+			<Warning>
+				{#snippet icon()}
+					<IconReservation />
+				{/snippet}
+				{m.journey_trip_info_reservation()}
+			</Warning>
+		{/if}
 		{#each info.hints as warningText, i (i)}
 			<li>
 				<Warning>
@@ -92,3 +125,9 @@
 		{/each}
 	</ul>
 </Modal>
+
+<style>
+	.flex-row {
+		gap: 0.5rem;
+	}
+</style>
