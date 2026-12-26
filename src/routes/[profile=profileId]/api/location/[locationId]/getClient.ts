@@ -15,7 +15,7 @@ export class GetLocationApiClient extends PathParamSettable<string, ParsedLocati
 	protected override formatUrlPath = (
 		content: string,
 		{ apiPathBase }: Pick<Ctx, "apiPathBase" | "profileConfig">,
-	): `${Ctx["apiPathBase"]}${string}` => `${apiPathBase}location/${content}`;
+	): `${Ctx["apiPathBase"]}${string}` => `${apiPathBase}location/${encodeURIComponent(content)}`;
 
 	protected override parseRequestContent = (
 		reqEvent: MinimalRequestEvent<"GET", RequestEvent>,
