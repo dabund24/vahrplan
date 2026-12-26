@@ -49,6 +49,8 @@ export const transitousTripParsedRes = {
 		info: {
 			statuses: [],
 			hints: [],
+			isReservationRequired: false,
+			isWheelchairAccessible: false,
 		},
 		lineShape: {
 			background: {

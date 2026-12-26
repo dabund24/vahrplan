@@ -93,7 +93,13 @@ export const transitousJourneysParsedRes = {
 					},
 					operator: "ExpressBus",
 					tripNumber: "1100013",
-					info: { statuses: [], hints: [] },
+					info: {
+						statuses: [],
+						hints: [],
+						isBikeAllowed: false,
+						isReservationRequired: false,
+						isWheelchairAccessible: false,
+					},
 					stopovers: [
 						{
 							location: {
@@ -920,7 +926,13 @@ export const transitousJourneysParsedRes = {
 					},
 					operator: "U-Bahn München",
 					tripNumber: "1300041",
-					info: { statuses: [], hints: [] },
+					info: {
+						statuses: [],
+						hints: [],
+						isBikeAllowed: false,
+						isReservationRequired: false,
+						isWheelchairAccessible: false,
+					},
 					stopovers: [
 						{
 							location: {
@@ -1562,7 +1574,13 @@ export const transitousJourneysParsedRes = {
 					},
 					operator: "ExpressBus",
 					tripNumber: "1100013",
-					info: { statuses: [], hints: [] },
+					info: {
+						statuses: [],
+						hints: [],
+						isBikeAllowed: false,
+						isReservationRequired: false,
+						isWheelchairAccessible: false,
+					},
 					stopovers: [
 						{
 							location: {
@@ -1938,7 +1956,13 @@ export const transitousJourneysParsedRes = {
 					},
 					operator: "DB Regio AG Bayern",
 					tripNumber: "004059",
-					info: { statuses: [], hints: [] },
+					info: {
+						statuses: [],
+						hints: [],
+						isBikeAllowed: false,
+						isReservationRequired: false,
+						isWheelchairAccessible: false,
+					},
 					stopovers: [],
 					polyline: [
 						[48.395203, 11.744528999999998],
@@ -2613,7 +2637,13 @@ export const transitousJourneysParsedRes = {
 					},
 					operator: "DB Regio AG S-Bahn München",
 					tripNumber: "008259",
-					info: { statuses: [], hints: [] },
+					info: {
+						statuses: [],
+						hints: [],
+						isBikeAllowed: false,
+						isReservationRequired: false,
+						isWheelchairAccessible: false,
+					},
 					stopovers: [
 						{
 							location: {
