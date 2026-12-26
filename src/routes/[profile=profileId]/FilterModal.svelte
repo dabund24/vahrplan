@@ -132,9 +132,14 @@
 </script>
 
 <ModalToggle showModalKey="showFilterModal">
-	<div class="button-content">{m.filter()}</div>
+	<div class="button-content">{m.options()}</div>
 </ModalToggle>
-<Modal showModalKey="showFilterModal" title={m.filter()} height="40rem" isScrollFromBottomOnMobile>
+<Modal
+	showModalKey="showFilterModal"
+	title={m.search_options()}
+	height="40rem"
+	isScrollFromBottomOnMobile
+>
 	<Tabs tabs={modalTabContent} />
 </Modal>
 
