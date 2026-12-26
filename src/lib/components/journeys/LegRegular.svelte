@@ -160,8 +160,9 @@
 	}
 
 	summary {
-		margin-left: calc(-0.5rem - var(--line-width));
+		margin: 0 calc(-0.5rem - var(--line-width));
 		width: fit-content;
+		max-width: 100%;
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.5rem;
