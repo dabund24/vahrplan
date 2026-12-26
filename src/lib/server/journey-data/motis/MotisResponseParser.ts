@@ -216,7 +216,7 @@ export class MotisResponseParser<
 				platformData: this.parsePlatformData(leg.to, isArrivalCancelled),
 			},
 			duration: dateDifference(leg.startTime, leg.endTime) ?? 0,
-			direction: leg.headsign,
+			direction: leg.headsign === "" ? undefined : leg.headsign,
 			name: lineDetails.name ?? lineDetails.productName,
 			productName: lineDetails.productName ?? lineDetails.name,
 			product: this.parseProduct(leg.mode),
