@@ -94,6 +94,7 @@ export default [
 					message: "method syntax is not allowed. use an arrow function instead",
 				},
 			],
+			"@typescript-eslint/no-deprecated": "error",
 		},
 	},
 	{
