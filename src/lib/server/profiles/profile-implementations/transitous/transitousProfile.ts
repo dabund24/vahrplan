@@ -14,6 +14,7 @@ export class TransitousProfile extends Profile<
 	| "regional"
 	| "suburban"
 	| "subway"
+	| "coach"
 	| "tram"
 	| "bus"
 	| "taxi"
@@ -68,6 +69,7 @@ export class TransitousProfile extends Profile<
 			name: { de: "U-Bahn" as LocalizedString, en: "Underground Railway" as LocalizedString },
 		},
 		tram: { name: { de: "Straßenbahn" as LocalizedString, en: "Tram" as LocalizedString } },
+		coach: { name: { de: "Fernbus" as LocalizedString, en: "Coach" as LocalizedString } },
 		bus: { name: { de: "Bus" as LocalizedString, en: "Bus" as LocalizedString } },
 		taxi: {
 			name: { de: "Ruftaxi" as LocalizedString, en: "On-Demand Service" as LocalizedString },
@@ -95,7 +97,8 @@ export class TransitousProfile extends Profile<
 			suburban: ["SUBURBAN"],
 			subway: ["SUBWAY"],
 			tram: ["TRAM"],
-			bus: ["BUS", "COACH"],
+			coach: ["COACH"],
+			bus: ["BUS"],
 			ferry: ["FERRY"],
 			taxi: ["ODM"],
 		},
