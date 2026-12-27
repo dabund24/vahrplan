@@ -67,6 +67,14 @@
 		var(--accent-base--green),
 		oklch(from var(--accent-base--green) 0.8 0.1 h)
 	);
+	--accent--blue: light-dark(
+		var(--accent-base--blue),
+		oklch(from var(--accent-base--blue) 0.8 0.1 h)
+	);
+	--accent--purple: light-dark(
+		var(--accent-base--purple),
+		oklch(from var(--accent-base--purple) 0.8 0.1 h)
+	);
 
 	--background-color--light: oklch(from var(--accent-base) 0.99 0.002 h);
 	--background-color--dark: oklch(from var(--accent-base) 0.15 0.015 h);
