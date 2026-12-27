@@ -117,6 +117,10 @@
 	--bus-color: oklch(0.5 0.1327 315.7);
 	--taxi-color: oklch(0.8 0.1827 95.76);
 	--ferry-color: oklch(0.66 0.1213 232.8);
+
+	--color--success: var(--accent--green);
+	--color--warning: var(--accent--yellow);
+	--color--error: var(--accent--red);
 }
 
 [data-theme="light"],
@@ -166,6 +170,10 @@
 
 [data-theme="midnight"] {
 	--background-color: var(--background-color--midnight);
+}
+
+:root[data-realtime-colors="blueRed"] {
+	--color--success: var(--accent--blue);
 }
 
 ul,
@@ -332,12 +340,13 @@ h2 {
 	border-radius: var(--border-radius--small);
 }
 
+.line--green,
 .line--success {
-	background-color: var(--accent--green);
+	background-color: var(--color--success);
 }
 .text--green,
 .text--on-time {
-	color: var(--accent--green);
+	color: var(--color--success);
 }
 
 .line--neutral {
@@ -345,19 +354,20 @@ h2 {
 }
 
 .line--warning {
-	background-color: var(--accent-base--yellow);
+	background-color: var(--color--warning);
 }
 .text--yellow {
-	color: var(--accent-base--yellow);
+	color: var(--color--warning);
 }
 
+.line--red,
 .line--error {
-	background-color: var(--accent--red);
+	background-color: var(--color--error);
 }
 .text--red,
 .text--cancelled,
 .text--delayed {
-	color: var(--accent--red);
+	color: var(--color--error);
 }
 
 .line--product {

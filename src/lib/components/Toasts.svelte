@@ -17,13 +17,7 @@
 
 <div popover="manual" class="toasts flex-column">
 	{#each $toasts as toast (toast.id)}
-		<div
-			class="toast"
-			transition:scale
-			animate:flip={{ duration: 400 }}
-			style="--color: var(--accent--{toast.color})"
-			role="alert"
-		>
+		<div class="toast" transition:scale animate:flip={{ duration: 400 }} role="alert">
 			<div class="flex-row">
 				{#if toast.color === "red"}
 					<IconClose />
@@ -80,7 +74,6 @@
 		width: calc(100% + 1rem);
 		translate: 0 0.5rem;
 		transition: width 3s var(--cubic-bezier--regular);
-		background-color: var(--color);
 	}
 
 	@starting-style {
