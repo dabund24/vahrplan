@@ -17,12 +17,7 @@
 
 <div popover="manual" class="toasts flex-column">
 	{#each $toasts as toast (toast.id)}
-		<div
-			class="toast"
-			transition:scale
-			animate:flip={{ duration: 400 }}
-			role="alert"
-		>
+		<div class="toast" transition:scale animate:flip={{ duration: 400 }} role="alert">
 			<div class="flex-row">
 				{#if toast.color === "red"}
 					<IconClose />
