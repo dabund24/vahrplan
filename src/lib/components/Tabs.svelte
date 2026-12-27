@@ -1,9 +1,10 @@
 <script lang="ts">
-	import SlidingLine from "#lib/components/SlidingLine.svelte";
+	import SingleSelect, { getTabId } from "#lib/components/SingleSelect.svelte";
 	import type { Snippet } from "svelte";
 	import type { LocalizedString } from "@inlang/paraglide-js";
 
 	type Props = {
+		label: LocalizedString;
 		isAtTopOnMobile?: boolean;
 		isBelowHeader?: boolean;
 		tabs: {
@@ -12,9 +13,11 @@
 		}[];
 	};
 
-	const { isAtTopOnMobile = false, isBelowHeader = false, tabs }: Props = $props();
+	const { label, isAtTopOnMobile = false, isBelowHeader = false, tabs }: Props = $props();
 
 	let activeTab = $state(0);
+
+	const tabPanelId = $props.id();
 </script>
 
 <div
@@ -22,39 +25,21 @@
 	class:always-top={isAtTopOnMobile}
 	class:below-header={isBelowHeader}
 >
-	<ul
-		class="flex-row hoverable--visible--group hoverable--visible--group--no-side-padding"
+	<SingleSelect
 		role="tablist"
-	>
-		{#each tabs as tab, i (i)}
-			<li role="tab" aria-selected={activeTab === i}>
-				<button onclick={() => void (activeTab = i)} type="button">{tab.title}</button>
-			</li>
-		{/each}
-	</ul>
-	<div class="line-container">
-		<SlidingLine amountOfPositions={tabs.length} newPosition={activeTab} />
-	</div>
+		{label}
+		{tabPanelId}
+		hasNoSidePadding={true}
+		titles={tabs.map((tab) => ({ type: "text", title: tab.title }))}
+		bind:selected={activeTab}
+	/>
 </div>
 
-<div>
+<div id={tabPanelId} role="tabpanel" aria-labelledby={getTabId(tabPanelId, activeTab)}>
 	{@render tabs[activeTab].content()}
 </div>
 
 <style>
-	li {
-		width: 100%;
-	}
-
-	button {
-		width: 100%;
-	}
-
-	.line-container {
-		position: relative;
-		padding: 0 0.25rem;
-	}
-
 	@media screen and (max-width: 999px) {
 		.always-top {
 			position: sticky;
