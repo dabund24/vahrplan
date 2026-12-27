@@ -23,7 +23,7 @@
 		bind:setting={$settings.map.isAlwaysLight}
 		settingInfo={{ type: "boolean" }}
 	/>
-	<hr>
+	<hr />
 	<RememberMyChoicesButton settingsKey="map" />
 </div>
 
