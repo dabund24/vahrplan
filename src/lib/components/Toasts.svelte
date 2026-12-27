@@ -21,7 +21,6 @@
 			class="toast"
 			transition:scale
 			animate:flip={{ duration: 400 }}
-			style="--color: var(--accent--{toast.color})"
 			role="alert"
 		>
 			<div class="flex-row">
@@ -80,7 +79,6 @@
 		width: calc(100% + 1rem);
 		translate: 0 0.5rem;
 		transition: width 3s var(--cubic-bezier--regular);
-		background-color: var(--color);
 	}
 
 	@starting-style {

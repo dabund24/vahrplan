@@ -340,6 +340,7 @@ h2 {
 	border-radius: var(--border-radius--small);
 }
 
+.line--green,
 .line--success {
 	background-color: var(--color--success);
 }
@@ -359,6 +360,7 @@ h2 {
 	color: var(--color--warning);
 }
 
+.line--red,
 .line--error {
 	background-color: var(--color--error);
 }
