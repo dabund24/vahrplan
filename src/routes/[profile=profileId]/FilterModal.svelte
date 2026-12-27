@@ -112,6 +112,7 @@
 				subway: preset === "all" || preset === "regional",
 				suburban: preset === "all" || preset === "regional",
 				tram: preset === "all" || preset === "regional",
+				coach: preset === "all" || preset === "longDistance",
 				bus: preset === "all" || preset === "regional",
 				taxi: preset === "all" || preset === "regional",
 				ferry: preset === "all" || preset === "regional",

@@ -25,6 +25,7 @@ const defaultProducts: Record<Product, true> = {
 	suburban: true,
 	subway: true,
 	tram: true,
+	coach: true,
 	bus: true,
 	taxi: true,
 	ferry: true,
