@@ -147,6 +147,7 @@
 	"settings": "Settings",
 	"settings_subtitle": "Modify how Vahrplan looks and behaves",
 	"settings_general": "General",
+	"settings_appearance": "Appearance settings",
 	"settings_theme": "Theme",
 	"settings_theme_system": "System",
 	"settings_theme_light": "Light",
