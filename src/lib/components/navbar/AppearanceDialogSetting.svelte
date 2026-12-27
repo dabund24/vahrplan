@@ -18,23 +18,49 @@
 
 	const labelId = $derived(`setting-label__${settingKey}`);
 
+	let buttons: HTMLButtonElement[] = $state([]);
+
 	function select(value: Settings["general"][T]): void {
 		selectedValue = value;
+	}
+
+	function onkeydown(event: KeyboardEvent): void {
+		let offset: number;
+		switch (event.key) {
+			case "ArrowRight":
+			case "ArrowDown":
+				offset = 1;
+				break;
+			case "ArrowLeft":
+			case "ArrowUp":
+				offset = -1;
+				break;
+			default:
+				return;
+		}
+		event.preventDefault();
+		const currentIndex = settings.findIndex(({ value }) => value === selectedValue);
+		const newIndex = (currentIndex + offset + settings.length) % settings.length;
+		select(settings[newIndex].value);
+		buttons[newIndex].focus();
 	}
 </script>
 
 <div class="padded-top-bottom" role="radiogroup" aria-labelledby={labelId}>
 	<b id={labelId}>{title}</b>
 	<div class="flex-row padded-top-bottom">
-		{#each settings as { buttonContent, title, value } (value)}
+		{#each settings as { buttonContent, title, value }, i (value)}
 			<button
+				bind:this={buttons[i]}
+				type="button"
 				class="hoverable"
 				role="radio"
-				tabindex="0"
+				tabindex={value === selectedValue ? 0 : -1}
 				aria-checked={value === selectedValue}
 				{title}
 				aria-label={title}
 				onclick={() => void select(value)}
+				{onkeydown}
 			>
 				{@render buttonContent()}
 			</button>
