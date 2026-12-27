@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { settings } from "#lib/state/settingStore.ts";
 	import type { LineShape } from "#lib/server/journey-data/line-shapes/LineShapeParser.ts";
 	import type { Product } from "#lib/types.ts";
 
@@ -43,7 +42,7 @@
 </script>
 
 <span class="container limit-lines product--{product}">
-	{#if lineShape !== undefined && $settings.general.isLineIcons}
+	{#if lineShape !== undefined}
 		{@const background = lineColorToCssColor(lineShape.background)}
 		{@const foregroundColor = lineColorToCssColor(lineShape.text)}
 		{@const borderColor =

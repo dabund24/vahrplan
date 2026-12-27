@@ -9,8 +9,6 @@ export type Settings = {
 	general: {
 		colorScheme: "system" | "light" | "dark" | "midnight";
 		color: "red" | "yellow" | "green" | "blue" | "purple";
-		isLineIcons: boolean;
-		journeyDetailsStandardView: "classic" | "map";
 		mapGeolocation: boolean;
 		isMapAlwaysLight: boolean;
 	};
@@ -51,8 +49,6 @@ export const settings = writable<Settings>({
 	general: {
 		colorScheme: "system",
 		color: "green",
-		isLineIcons: true,
-		journeyDetailsStandardView: "classic",
 		mapGeolocation: false,
 		isMapAlwaysLight: false,
 	},

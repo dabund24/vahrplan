@@ -13,7 +13,6 @@
 	import IconJourneyInfo from "#lib/components/icons/IconJourneyInfo.svelte";
 	import { dateToString } from "#lib/util.ts";
 	import { timeToString } from "#lib/util.js";
-	import { settings } from "#lib/state/settingStore.ts";
 	import JourneyOptions from "../journey/JourneyOptions.svelte";
 	import TicketModal from "#lib/components/TicketModal.svelte";
 	import {
@@ -237,9 +236,6 @@
 							},
 							{ title: m.journey_map_view(), icon: mapIcon, content: map },
 						]}
-						startingTab={$settings.general.journeyDetailsStandardView === "classic"
-							? 0
-							: 1}
 					>
 						{#snippet tabEnvironment(miniTabSelector: Snippet, tabContent: Snippet)}
 							<div class="flex-row journey-actions actions--desktop">

@@ -5,7 +5,6 @@
 	import MiniTabs from "#lib/components/MiniTabs.svelte";
 	import TicketModal from "#lib/components/TicketModal.svelte";
 	import IconMap from "#lib/components/icons/IconMap.svelte";
-	import { settings } from "#lib/state/settingStore.ts";
 	import type {
 		DisplayedJourney,
 		SelectedData,
@@ -62,7 +61,6 @@
 			{ title: m.journey_classic_view(), icon: iconJourneyInfo, content: journeyOverview },
 			{ title: m.journey_map_view(), icon: iconMap, content: map, isFullHeight: true },
 		]}
-		startingTab={$settings.general.journeyDetailsStandardView === "classic" ? 0 : 1}
 	>
 		{#snippet tabEnvironment(miniTabSelector: Snippet, tabContent: Snippet)}
 			<div class="actions actions--mobile flex-row">
