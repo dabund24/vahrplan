@@ -1,9 +1,10 @@
 <script lang="ts">
 	import type { ComponentProps, Snippet } from "svelte";
-	import SingleSelect from "#lib/components/SingleSelect.svelte";
+	import SingleSelect, { getTabId } from "#lib/components/SingleSelect.svelte";
 	import type { LocalizedString } from "@inlang/paraglide-js";
 
 	type Props = {
+		label: LocalizedString; // accessible name of the tab list
 		isContentPadded?: boolean;
 		tabs: {
 			title: LocalizedString; // for accessibility
@@ -15,7 +16,13 @@
 		startingTab?: number;
 	};
 
-	const { isContentPadded = false, tabs, tabEnvironment, startingTab = 0 }: Props = $props();
+	const {
+		label,
+		isContentPadded = false,
+		tabs,
+		tabEnvironment,
+		startingTab = 0,
+	}: Props = $props();
 	const tabsWithType: ComponentProps<SingleSelect<"icon">>["titles"] = $derived(
 		tabs.map((tab) => ({
 			title: tab.title,
@@ -25,14 +32,28 @@
 	);
 
 	let activeTab = $derived(startingTab);
+
+	const tabPanelId = $props.id();
 </script>
 
 {#snippet miniTabs()}
-	<SingleSelect titles={tabsWithType} bind:selected={activeTab} />
+	<SingleSelect
+		role="tablist"
+		{label}
+		{tabPanelId}
+		titles={tabsWithType}
+		bind:selected={activeTab}
+	/>
 {/snippet}
 
 {#snippet tabContent()}
-	<div class:pad-content={isContentPadded} class:full-height={tabs[activeTab].isFullHeight}>
+	<div
+		id={tabPanelId}
+		role="tabpanel"
+		aria-labelledby={getTabId(tabPanelId, activeTab)}
+		class:pad-content={isContentPadded}
+		class:full-height={tabs[activeTab].isFullHeight}
+	>
 		{@render tabs[activeTab].content()}
 	</div>
 {/snippet}
