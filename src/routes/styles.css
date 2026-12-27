@@ -67,19 +67,26 @@
 		var(--accent-base--green),
 		oklch(from var(--accent-base--green) 0.8 0.1 h)
 	);
+
+	--background-color--light: oklch(from var(--accent-base) 0.99 0.002 h);
+	--background-color--dark: oklch(from var(--accent-base) 0.15 0.015 h);
+	--background-color--midnight: black;
+	--foreground-color--light: oklch(from var(--accent-base) 0.25 0.02 h);
+	--foreground-color--dark: oklch(from var(--accent-base) 0.95 0.002 h);
+
 	--foreground-color: oklch(
 		from var(--accent-base) 0.25 0.02 h
 	); /* TODO not using light-dark() due to https://github.com/dabund24/vahrplan/issues/170. Change back later */
 	--foreground-color--constant: light-dark(
-		oklch(from var(--accent-base) 0.25 0.02 h),
-		oklch(from var(--accent-base) 0.95 0.002 h)
+		var(--foreground-color--light),
+		var(--foreground-color--dark)
 	);
 	--background-color: oklch(
 		from var(--accent-base) 0.99 0.002 h
 	); /* TODO not using light-dark() due to https://github.com/dabund24/vahrplan/issues/170. Change back later */
 	--background-color--constant: light-dark(
-		oklch(from var(--accent-base) 0.99 0.002 h),
-		oklch(from var(--accent-base) 0.15 0.015 h)
+		var(--background-color--light),
+		var(--background-color--dark)
 	);
 	--foreground-color--transparent: oklch(from var(--foreground-color) l c h / 0.12);
 	--foreground-color--very-transparent: oklch(from var(--foreground-color) l c h / 0.06);
@@ -133,8 +140,8 @@
 	color-scheme: dark;
 	--external-ref-icon--inverse: var(--external-ref-icon--light);
 	--external-ref-icon: var(--external-ref-icon--dark);
-	--foreground-color: oklch(from var(--accent-base) 0.95 0.002 h);
-	--background-color: oklch(from var(--accent-base) 0.15 0.015 h);
+	--foreground-color: var(--foreground-color--dark);
+	--background-color: var(--background-color--dark);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -143,13 +150,13 @@
 		color-scheme: dark;
 		--external-ref-icon--inverse: var(--external-ref-icon--light);
 		--external-ref-icon: var(--external-ref-icon--dark);
-		--foreground-color: oklch(from var(--accent-base) 0.95 0.002 h);
-		--background-color: oklch(from var(--accent-base) 0.15 0.015 h);
+		--foreground-color: var(--foreground-color--dark);
+		--background-color: var(--background-color--dark);
 	}
 }
 
 [data-theme="midnight"] {
-	--background-color: black;
+	--background-color: var(--background-color--midnight);
 }
 
 ul,
