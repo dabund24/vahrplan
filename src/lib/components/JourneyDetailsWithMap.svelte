@@ -57,6 +57,7 @@
 
 {#if clientWidth < 1000}
 	<MiniTabs
+		label={m.journey_view()}
 		tabs={[
 			{ title: m.journey_classic_view(), icon: iconJourneyInfo, content: journeyOverview },
 			{ title: m.journey_map_view(), icon: iconMap, content: map, isFullHeight: true },
