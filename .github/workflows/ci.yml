@@ -49,8 +49,8 @@ jobs:
             - name: Format check
               run: npm run format
 
-    lint:
-        name: Lint
+    eslint:
+        name: ESLint
         runs-on: ubuntu-latest
 
         steps:
@@ -73,8 +73,26 @@ jobs:
             - name: Build
               run: npm run build
 
-            - name: Linter check
-              run: npm run lint
+            - name: Run ESLint
+              run: npm run eslint
+
+    i18n-check:
+        name: Inlang check
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v3
+
+            - name: Setup node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "26.x"
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Run Inlang check
+              run: npm run i18n-check
 
     svelte-check:
         name: Svelte-check
@@ -100,8 +118,8 @@ jobs:
             - name: Build
               run: npm run build
 
-            - name: Svelte check
-              run: npm run check
+            - name: Run svelte-check
+              run: npm run svelte-check
 
     test:
         name: Test
