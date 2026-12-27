@@ -148,7 +148,7 @@
 	"profiles_select_data_source": "Select data source",
 	"profiles_more_in_future": "More data sources will be added in the future...",
 	"profiles_do_select_data_source": "Datenquelle {profile} auswählen",
-	"profiles_profile_not_selectable": "Cannot select data source. {reason}",
+	"profiles_profile_not_selectable": "Cannot select data source {profile}. {reason}",
 
 	"settings": "Settings",
 	"settings_subtitle": "Modify how Vahrplan looks and behaves",
