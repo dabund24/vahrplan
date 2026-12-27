@@ -251,5 +251,7 @@
 	"cancel": "Cancel",
 	"apply": "Apply",
 	"navigation": "Navigation",
-	"current_location": "Current location"
+	"current_location": "Current location",
+	"remember_my_choices": "Remember my choices",
+	"remember_my_choices_help": "Store these settings locally in the browser"
 }

@@ -20,7 +20,7 @@
 	const id = `setting-${propsId}`;
 </script>
 
-<div class="flex-row">
+<div class="setting-wrapper flex-row">
 	<span class="name flex-row">
 		<label for={id}>
 			{settingName}
@@ -50,11 +50,14 @@
 </div>
 
 <style>
+	.setting-wrapper {
+		justify-content: space-between;
+	}
+
 	.flex-row {
 		width: 100%;
 		align-items: center;
 		gap: 1rem;
-		justify-content: space-between;
 		margin: calc(var(--line-width) / 2) 0;
 	}
 

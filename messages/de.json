@@ -251,5 +251,7 @@
 	"cancel": "Abbrechen",
 	"apply": "Übernehmen",
 	"navigation": "Navigation",
-	"current_location": "Standort"
+	"current_location": "Standort",
+	"remember_my_choices": "Auswahl merken",
+	"remember_my_choices_help": "Diese Einstellungen lokal im Browser speichern"
 }
