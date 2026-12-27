@@ -55,7 +55,7 @@
 	</noscript>
 	<ProgressBar />
 	<Navbar />
-	<main>
+	<main id="main">
 		{@render children()}
 		<footer>
 			<small>

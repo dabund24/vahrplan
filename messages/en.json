@@ -1,6 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 
+	"skip_navigation": "Skip navigation",
 	"home": "Home",
 	"subtitle": "Plan journeys with connection diagrams",
 	"journey_search": "Connection search",
