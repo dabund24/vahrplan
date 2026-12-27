@@ -9,6 +9,7 @@
 	"remove_stop": "Stopp entfernen",
 	"reverse_stops": "Stopp-Reihenfolge umkehren",
 	"stop_n": "Halt {n}",
+	"stop_n_actions": "Aktionen für Halt {n}",
 	"clear_input": "Eingabe löschen",
 	"start_location": "Start",
 	"via": "Zwischenstopp",

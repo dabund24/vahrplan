@@ -2,9 +2,8 @@
 	import type { KeyedItem, ParsedLocation } from "#lib/types.ts";
 	import { DIAGRAM_MAX_COLUMNS } from "#lib/constants.ts";
 	import { toast } from "#lib/state/toastStore.ts";
-	import IconSwap from "#lib/components/icons/IconSwap.svelte";
 	import StationInput from "./StationInput.svelte";
-	import IconClose from "#lib/components/icons/IconClose.svelte";
+	import StopActions from "./StopActions.svelte";
 	import IconPlus from "#lib/components/icons/IconPlus.svelte";
 	import { flip } from "svelte/animate";
 	import { scale } from "svelte/transition";
@@ -66,7 +65,7 @@
 				animate:flip={{ duration: 400 }}
 			>
 				<button
-					class="add-button hoverable hoverable--visible"
+					class="add-button add-button--before hoverable hoverable--visible"
 					type="button"
 					onclick={() => void addVia(i)}
 					title={m.add_stop()}
@@ -83,32 +82,16 @@
 							: m.destination()}
 					stationInputId={i}
 				/>
-				<button
-					class="remove-button hoverable hoverable--visible"
-					type="button"
-					onclick={() => void removeVia(i)}
-					title={m.remove_stop()}
-				>
-					<IconClose />
-				</button>
-				<button
-					class="hoverable hoverable--visible switch-button"
-					type="button"
-					onclick={reverseStops}
-					title={m.reverse_stops()}
-					aria-label="Stationsreihenfolge umkehren"
-				>
-					<IconSwap />
-				</button>
-				<button
-					class="add-button hoverable hoverable--visible"
-					type="button"
-					onclick={() => void addVia(i + 1)}
-					title={m.add_stop()}
-					tabindex={i === stops.length - 1 && stop.value === undefined ? -1 : 0}
-				>
-					<IconPlus />
-				</button>
+				<StopActions
+					stopNumber={i + 1}
+					location={stop.value}
+					isRemoveShown={i > 0 && i < stops.length - 1}
+					isSwapShown={i === stops.length - 1}
+					isAddShown={!(i === stops.length - 1 && stop.value === undefined)}
+					onRemove={() => void removeVia(i)}
+					onSwap={reverseStops}
+					onAdd={() => void addVia(i + 1)}
+				/>
 			</li>
 		{/each}
 	</ol>
@@ -135,7 +118,8 @@
 		position: relative;
 	}
 
-	.add-button {
+	.add-button--before,
+	.input-container :global(.add-button--after) {
 		position: absolute;
 		left: 0;
 		top: 50%;
@@ -143,41 +127,40 @@
 		transition: scale 0.4s var(--cubic-bezier--regular);
 	}
 
-	.input-container:first-child .remove-button {
+	.input-container:first-child :global(.remove-button) {
 		visibility: hidden;
 	}
 
-	.input-container:not(:first-child) .add-button:first-child,
-	.input-container:last-child .remove-button,
-	.input-container:not(:last-child) .switch-button {
+	.input-container:not(:first-child) .add-button--before,
+	.input-container:last-child :global(.remove-button),
+	.input-container:not(:last-child) :global(.switch-button) {
 		display: none;
 	}
 
-	.add-button:first-child,
-	.input-container:last-child:nth-child(2) .switch-button {
+	.add-button--before,
+	.input-container:last-child:nth-child(2) :global(.switch-button) {
 		translate: 0 calc((var(--input-container-height) + var(--line-width)) / -2 - 50%);
 	}
-	.add-button:last-child {
+	.input-container :global(.add-button--after) {
 		translate: 0 calc((var(--input-container-height) + var(--line-width)) / 2 - 50%);
 	}
 
-	.input-container:last-child:nth-child(2) .switch-button {
+	.input-container:last-child:nth-child(2) :global(.switch-button) {
 		translate: 0 calc((var(--input-container-height) + var(--line-width)) / -2);
 	}
 
-	.switch-button,
-	.remove-button {
+	.input-container :global(:is(.switch-button, .remove-button)) {
 		align-self: center;
 		transition: translate 0.4s var(--cubic-bezier--regular);
 	}
 
-	.location-inputs:not(.first-station-defined)
-		.input-container:first-child
-		.add-button:first-child {
+	.location-inputs:not(.first-station-defined) .input-container:first-child .add-button--before {
 		scale: 0;
 	}
 
-	.location-inputs:not(.last-station-defined) .input-container:last-child .add-button:last-child {
+	.location-inputs:not(.last-station-defined)
+		.input-container:last-child
+		:global(.add-button--after) {
 		scale: 0;
 	}
 </style>

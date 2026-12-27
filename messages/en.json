@@ -9,6 +9,7 @@
 	"remove_stop": "Remove stop",
 	"reverse_stops": "Reverse stop order",
 	"stop_n": "Stop {n}",
+	"stop_n_actions": "Actions for stop {n}",
 	"clear_input": "Clear input",
 	"start_location": "Start location",
 	"via": "Stopover",

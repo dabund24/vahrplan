@@ -65,3 +65,9 @@
 	{/if}
 	<IconBookmark {isBookmarked} type={iconType} />
 </button>
+
+<style>
+	button {
+        height: fit-content;
+	}
+</style>

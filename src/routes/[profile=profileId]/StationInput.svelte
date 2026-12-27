@@ -106,6 +106,18 @@
 	}
 
 	function handleInputKeydown(ev: KeyboardEvent): void {
+		if (ev.key === "Escape") {
+			if (isFocused && !isSuggestionsHidden) {
+				// first escape: close the suggestions
+				isSuggestionsHidden = true;
+			} else {
+				// second escape: clear the input
+				inputText = "";
+				selectedLocation = undefined;
+			}
+			focusedId = -1;
+			return;
+		}
 		void suggestions.then((suggestions) => {
 			switch (ev.key) {
 				case "ArrowDown":
@@ -177,18 +189,11 @@
 				aria-expanded={isFocused && !isSuggestionsHidden}
 				aria-controls="search-input__{stationInputId}--suggestions"
 			/>
-			{#if selectedLocation !== undefined && selectedLocation.name !== m.current_location()}
-				<BookmarkToggle
-					type="location"
-					value={selectedLocation}
-					isVisuallyHidden={true}
-					iconType="star"
-				/>
-			{/if}
 			{#if inputText !== ""}
 				<button
 					type="button"
 					class="hoverable clear-input"
+					tabindex="-1"
 					onclick={clearInput}
 					aria-label={m.clear_input()}
 				>
