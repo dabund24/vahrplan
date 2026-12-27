@@ -113,6 +113,7 @@
 	--suburban-color: oklch(0.55 0.1316 140);
 	--subway-color: oklch(0.48 0.1797 260);
 	--tram-color: oklch(0.53 0.1329 0);
+	--coach-color: oklch(0.5 0.1327 290);
 	--bus-color: oklch(0.5 0.1327 315.7);
 	--taxi-color: oklch(0.8 0.1827 95.76);
 	--ferry-color: oklch(0.66 0.1213 232.8);
@@ -388,6 +389,11 @@ h2 {
 .product--tram {
 	--product-color: light-dark(var(--tram-color), oklch(from var(--tram-color) 0.8 0.15 h));
 	--product-color--alt: oklch(from var(--tram-color) 0.8 0.1 h);
+}
+
+.product--coach {
+	--product-color: light-dark(var(--coach-color), oklch(from var(--coach-color) 0.8 0.15 h));
+	--product-color--alt: oklch(from var(--coach-color) 0.8 0.1 h);
 }
 
 .product--bus {

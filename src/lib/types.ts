@@ -87,6 +87,7 @@ export type Product =
 	| "suburban"
 	| "subway"
 	| "tram"
+	| "coach"
 	| "bus"
 	| "taxi"
 	| "ferry";
