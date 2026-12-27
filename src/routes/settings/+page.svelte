@@ -13,33 +13,6 @@
 	<h1>{m.settings()}</h1>
 	<h2>{m.settings_general()}</h2>
 	<Setting
-		settingName={m.settings_theme()}
-		bind:setting={$settings.general.colorScheme}
-		settingInfo={{
-			type: "options",
-			options: [
-				{ value: "system", name: m.settings_theme_system() },
-				{ value: "light", name: m.settings_theme_light() },
-				{ value: "dark", name: m.settings_theme_dark() },
-				{ value: "midnight", name: m.settings_theme_midnight() },
-			],
-		}}
-	/>
-	<Setting
-		settingName={m.settings_accent_color()}
-		bind:setting={$settings.general.color}
-		settingInfo={{
-			type: "options",
-			options: [
-				{ value: "red", name: m.settings_accent_color_red() },
-				{ value: "yellow", name: m.settings_accent_color_yellow() },
-				{ value: "green", name: m.settings_accent_color_green() },
-				{ value: "blue", name: m.settings_accent_color_blue() },
-				{ value: "purple", name: m.settings_accent_color_purple() },
-			],
-		}}
-	/>
-	<Setting
 		settingName={m.settings_use_line_icons()}
 		bind:setting={$settings.general.isLineIcons}
 		settingInfo={{ type: "boolean" }}

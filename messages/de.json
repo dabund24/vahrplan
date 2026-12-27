@@ -147,6 +147,7 @@
 	"settings": "Einstellungen",
 	"settings_subtitle": "Verändere das Aussehen und Verhalten von Vahrplan",
 	"settings_general": "Allgemein",
+	"settings_appearance": "Erscheinungsbild",
 	"settings_theme": "Schema",
 	"settings_theme_system": "System",
 	"settings_theme_light": "Hell",

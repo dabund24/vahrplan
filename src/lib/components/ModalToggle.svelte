@@ -6,9 +6,10 @@
 		children: Snippet;
 		showModalKey: keyof App.PageState;
 		title?: string;
+		isNotVisible?: boolean;
 	};
 
-	let { children, showModalKey, title }: Props = $props();
+	let { children, showModalKey, title, isNotVisible = false }: Props = $props();
 
 	function handleButtonClick(): Promise<void> {
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
@@ -20,7 +21,8 @@
 	type="button"
 	{title}
 	aria-label={title}
-	class="hoverable hoverable--visible"
+	class="hoverable"
+	class:hoverable--visible={!isNotVisible}
 	onclick={handleButtonClick}
 >
 	{@render children()}
