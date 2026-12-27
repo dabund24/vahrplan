@@ -68,6 +68,6 @@
 
 <style>
 	button {
-        height: fit-content;
+		height: fit-content;
 	}
 </style>
