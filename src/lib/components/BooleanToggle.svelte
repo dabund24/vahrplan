@@ -30,6 +30,7 @@
 
 <style>
 	button {
+        width: fit-content;
 		border: var(--border);
 		border-radius: 50vh;
 		padding: 0.5rem 0.75rem;
