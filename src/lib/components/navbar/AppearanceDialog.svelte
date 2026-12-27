@@ -23,7 +23,7 @@
 					r="10"
 					mask="url(#appearance-toggle-mask)"
 				/>
-				{#if $settings.general.colorScheme === "system"}
+				{#if $settings.appearance.colorScheme === "system"}
 					<path
 						d="M 10.5 3 A 10 10 180 0 0 10.5 23"
 						fill="var(--background-color--light)"
@@ -78,8 +78,7 @@
 		<AppearanceDialogSetting
 			title={m.settings_theme()}
 			settingKey="colorScheme"
-			bind:selectedValue={$settings.general.colorScheme}
-			settings={[
+			options={[
 				{ value: "system", title: m.settings_theme_system(), buttonContent: system },
 				{ value: "light", title: m.settings_theme_light(), buttonContent: light },
 				{ value: "dark", title: m.settings_theme_dark(), buttonContent: dark },
@@ -89,8 +88,7 @@
 		<AppearanceDialogSetting
 			title={m.settings_accent_color()}
 			settingKey="color"
-			bind:selectedValue={$settings.general.color}
-			settings={[
+			options={[
 				{ value: "red", title: m.settings_accent_color_red(), buttonContent: red },
 				{ value: "yellow", title: m.settings_accent_color_yellow(), buttonContent: yellow },
 				{ value: "green", title: m.settings_accent_color_green(), buttonContent: green },
@@ -99,7 +97,7 @@
 			]}
 		/>
 		<hr />
-		<RememberMyChoicesButton settingsKey="general" />
+		<RememberMyChoicesButton settingsKey="appearance" />
 	</div>
 </Modal>
 

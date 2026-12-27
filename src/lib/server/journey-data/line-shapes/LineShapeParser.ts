@@ -6,7 +6,7 @@ import lineShapesSeCsv from "../../../../../assets/line-colors-SE.csv?url";
 import lineShapesVbnCsv from "../../../../../assets/line-colors-VBN.csv?url";
 import type { Settings } from "#lib/state/settingStore.ts";
 
-type PresetColor = "product" | "background" | "foreground" | Settings["general"]["color"];
+type PresetColor = "product" | "background" | "foreground" | Settings["appearance"]["color"];
 
 export type LineShape = {
 	linePrefix?: string;

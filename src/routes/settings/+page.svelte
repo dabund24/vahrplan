@@ -2,6 +2,7 @@
 	import Setting from "#lib/components/Setting.svelte";
 	import { settings } from "#lib/state/settingStore.ts";
 	import { m } from "#lib/paraglide/messages.js";
+	import RememberMyChoicesButton from "#lib/components/RememberMyChoicesButton.svelte";
 </script>
 
 <svelte:head>
@@ -11,55 +12,19 @@
 
 <div class="content-wrapper">
 	<h1>{m.settings()}</h1>
-	<h2>{m.settings_general()}</h2>
-	<Setting
-		settingName={m.settings_use_line_icons()}
-		bind:setting={$settings.general.isLineIcons}
-		settingInfo={{ type: "boolean" }}
-	/>
-	<h2>
-		<span class="mobile-only">{m.settings_journey_details()}</span><span class="desktop-only"
-			>{m.settings_journey_preview()}</span
-		>
-	</h2>
-	<Setting
-		settingName={m.diagram_standard_view()}
-		bind:setting={$settings.general.journeyDetailsStandardView}
-		settingInfo={{
-			type: "options",
-			options: [
-				{ value: "classic", name: m.settings_default_view_classic() },
-				{ value: "map", name: m.settings_map() },
-			],
-		}}
-	/>
 	<h2>{m.settings_map()}</h2>
 	<Setting
 		settingName={m.settings_map_show_live_location()}
-		bind:setting={$settings.general.mapGeolocation}
+		bind:setting={$settings.map.isGeolocation}
 		settingInfo={{ type: "boolean" }}
 	/>
 	<Setting
 		settingName={m.settings_map_always_light()}
-		bind:setting={$settings.general.isMapAlwaysLight}
+		bind:setting={$settings.map.isAlwaysLight}
 		settingInfo={{ type: "boolean" }}
 	/>
-	<h2>{m.settings_remember_choices()}</h2>
-	<Setting
-		settingName={m.settings_remember_choices_app_settings()}
-		bind:setting={$settings.storage.general}
-		settingInfo={{ type: "boolean" }}
-	/>
-	<Setting
-		settingName={m.settings_remember_choices_means_of_transport()}
-		bind:setting={$settings.storage.products}
-		settingInfo={{ type: "boolean" }}
-	/>
-	<Setting
-		settingName={m.settings_remember_choices_miscellaneous_filters()}
-		bind:setting={$settings.storage.options}
-		settingInfo={{ type: "boolean" }}
-	/>
+	<hr />
+	<RememberMyChoicesButton settingsKey="map" />
 </div>
 
 <style>

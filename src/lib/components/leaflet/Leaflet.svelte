@@ -110,7 +110,7 @@
 <div
 	class="map"
 	bind:this={mapElement}
-	data-theme={$settings.general.isMapAlwaysLight ? "light" : $settings.general.colorScheme}
+	data-theme={$settings.map.isAlwaysLight ? "light" : $settings.appearance.colorScheme}
 >
 	{#if map !== undefined}
 		{#each displayedJourney.blocks as subJourneyBlocks (subJourneyBlocks.key)}
