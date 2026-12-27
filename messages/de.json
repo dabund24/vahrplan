@@ -15,6 +15,7 @@
 	"departure_time": "Abfahrtszeit",
 	"arrival": "Ankunft",
 	"arrival_time": "Ankunftszeit",
+	"departure_or_arrival": "Abfahrt oder Ankunft",
 	"now": "jetzt",
 	"in_15_mins": "in 15min",
 	"in_1_hour": "in 1h",

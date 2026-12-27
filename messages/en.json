@@ -15,6 +15,7 @@
 	"departure_time": "Departure time",
 	"arrival": "Arrival",
 	"arrival_time": "Arrival time",
+	"departure_or_arrival": "Departure or arrival",
 	"now": "now",
 	"in_15_mins": "in 15min",
 	"in_1_hour": "in 1h",
