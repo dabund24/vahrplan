@@ -51,7 +51,7 @@
 
 <style>
 	.setting-wrapper {
-        justify-content: space-between;
+		justify-content: space-between;
 	}
 
 	.flex-row {
