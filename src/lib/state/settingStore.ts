@@ -9,6 +9,7 @@ export type Settings = {
 	appearance: {
 		colorScheme: "system" | "light" | "dark" | "midnight";
 		color: "red" | "yellow" | "green" | "blue" | "purple";
+		realtimeColors: "greenRed" | "blueRed";
 	};
 	map: {
 		isGeolocation: boolean;
@@ -52,6 +53,7 @@ export const settings = writable<Settings>({
 	appearance: {
 		colorScheme: "system",
 		color: "green",
+		realtimeColors: "greenRed",
 	},
 	map: {
 		isGeolocation: false,
@@ -92,6 +94,10 @@ if (browser) {
 		}
 		document.documentElement.setAttribute("data-theme", settings.appearance.colorScheme);
 		document.documentElement.setAttribute("data-color", settings.appearance.color);
+		document.documentElement.setAttribute(
+			"data-realtime-colors",
+			settings.appearance.realtimeColors,
+		);
 
 		const themeColorElement = document.getElementById("theme-color")!;
 		themeColorElement.setAttribute(
