@@ -1,4 +1,4 @@
-<script lang="ts" generics="T extends keyof Settings['general']">
+<script lang="ts" generics="T extends keyof Settings['appearance']">
 	import type { LocalizedString } from "@inlang/paraglide-js";
 	import type { Snippet } from "svelte";
 	import type { Settings } from "#lib/state/settingStore.ts";
@@ -6,11 +6,11 @@
 	type Props = {
 		title: LocalizedString;
 		settingKey: T;
-		selectedValue: Settings["general"][T];
+		selectedValue: Settings["appearance"][T];
 		settings: {
 			buttonContent: Snippet;
 			title: LocalizedString;
-			value: Settings["general"][T];
+			value: Settings["appearance"][T];
 		}[];
 	};
 
@@ -20,7 +20,7 @@
 
 	let buttons: HTMLButtonElement[] = $state([]);
 
-	function select(value: Settings["general"][T]): void {
+	function select(value: Settings["appearance"][T]): void {
 		selectedValue = value;
 	}
 

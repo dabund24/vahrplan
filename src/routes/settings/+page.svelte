@@ -14,12 +14,12 @@
 	<h2>{m.settings_map()}</h2>
 	<Setting
 		settingName={m.settings_map_show_live_location()}
-		bind:setting={$settings.general.mapGeolocation}
+		bind:setting={$settings.map.isGeolocation}
 		settingInfo={{ type: "boolean" }}
 	/>
 	<Setting
 		settingName={m.settings_map_always_light()}
-		bind:setting={$settings.general.isMapAlwaysLight}
+		bind:setting={$settings.map.isAlwaysLight}
 		settingInfo={{ type: "boolean" }}
 	/>
 </div>

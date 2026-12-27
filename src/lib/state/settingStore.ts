@@ -6,11 +6,13 @@ import type { Profile } from "../server/profiles/profile";
 export type Settings = {
 	options: JourneysFilters["options"];
 	products: JourneysFilters["products"];
-	general: {
+	appearance: {
 		colorScheme: "system" | "light" | "dark" | "midnight";
 		color: "red" | "yellow" | "green" | "blue" | "purple";
-		mapGeolocation: boolean;
-		isMapAlwaysLight: boolean;
+	};
+	map: {
+		isGeolocation: boolean;
+		isAlwaysLight: boolean;
 	};
 	storage: Record<Exclude<keyof Settings, "storage">, boolean>;
 };
@@ -46,15 +48,18 @@ export const defaultJourneysFilters: JourneysFilters = {
 };
 
 export const settings = writable<Settings>({
-	general: {
+	appearance: {
 		colorScheme: "system",
 		color: "green",
-		mapGeolocation: false,
-		isMapAlwaysLight: false,
+	},
+	map: {
+		isGeolocation: false,
+		isAlwaysLight: false,
 	},
 	...defaultJourneysFilters,
 	storage: {
-		general: false,
+		appearance: false,
+		map: false,
 		options: false,
 		products: false,
 	},
@@ -69,8 +74,8 @@ if (browser) {
 			}
 			settings = applyLocalStorageSettingGroupToAppSettings(key, settings);
 		}
-		document.documentElement.setAttribute("data-theme", settings.general.colorScheme);
-		document.documentElement.setAttribute("data-color", settings.general.color);
+		document.documentElement.setAttribute("data-theme", settings.appearance.colorScheme);
+		document.documentElement.setAttribute("data-color", settings.appearance.color);
 		return settings;
 	});
 
@@ -84,13 +89,13 @@ if (browser) {
 				window.localStorage.removeItem(k);
 			}
 		}
-		document.documentElement.setAttribute("data-theme", settings.general.colorScheme);
-		document.documentElement.setAttribute("data-color", settings.general.color);
+		document.documentElement.setAttribute("data-theme", settings.appearance.colorScheme);
+		document.documentElement.setAttribute("data-color", settings.appearance.color);
 
 		const themeColorElement = document.getElementById("theme-color")!;
 		themeColorElement.setAttribute(
 			"content",
-			themeColorFromColorScheme(settings.general.colorScheme, settings.general.color),
+			themeColorFromColorScheme(settings.appearance.colorScheme, settings.appearance.color),
 		);
 
 		return settings;
@@ -128,8 +133,8 @@ function applyLocalStorageSettingGroupToAppSettings<K extends Exclude<keyof Sett
 }
 
 function themeColorFromColorScheme(
-	colorScheme: Settings["general"]["colorScheme"],
-	accentColor: Settings["general"]["color"],
+	colorScheme: Settings["appearance"]["colorScheme"],
+	accentColor: Settings["appearance"]["color"],
 ): string {
 	if (colorScheme === "midnight") {
 		return "#000";
