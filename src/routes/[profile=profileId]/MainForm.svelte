@@ -118,6 +118,8 @@
 	<div class="time-filter-submit">
 		<div class="flex-row">
 			<SingleSelect
+				role="radiogroup"
+				label={m.departure_or_arrival()}
 				titles={[
 					{ type: "text", title: m.departure() },
 					{ type: "text", title: m.arrival() },

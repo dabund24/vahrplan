@@ -193,7 +193,7 @@
 				</section>
 				<section class="diagram">
 					{#if displayedFormData !== undefined}
-						<MiniTabs tabs={diagramTabData}>
+						<MiniTabs label={m.diagram_view()} tabs={diagramTabData}>
 							{#snippet tabEnvironment(
 								miniTabs: Snippet,
 								tabContent: Snippet,
@@ -228,6 +228,7 @@
 						{/await}
 					{/snippet}
 					<MiniTabs
+						label={m.journey()}
 						tabs={[
 							{
 								title: m.journey_classic_view(),

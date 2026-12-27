@@ -6,6 +6,7 @@
 	import { page } from "$app/state";
 	import LanguageSelection from "#lib/components/navbar/LanguageSelection.svelte";
 	import AppearanceDialog from "#lib/components/navbar/AppearanceDialog.svelte";
+	import { m } from "#lib/paraglide/messages.js";
 
 	type Props = {
 		currentRoute: Route | null;
@@ -17,7 +18,13 @@
 </script>
 
 <div class="flex-row">
-	<a class="hoverable flex-row" href={basePath(page)}>
+	<a
+		class="hoverable flex-row hoverable--visible skip-navigation visually-hidden visually-hidden--focusable"
+		href="#main"
+	>
+		{m.skip_navigation()}
+	</a>
+	<a class="hoverable flex-row logo" href={basePath(page)}>
 		<IconLogo />
 		Vahrplan
 	</a>
@@ -28,12 +35,14 @@
 </div>
 
 <style>
-	a {
+	.logo {
 		gap: 1rem;
-		align-items: center;
+		margin-right: auto;
+	}
+	a {
 		text-decoration: none;
+		align-items: center;
 		font-weight: bold;
 		padding: 0.5rem 1rem;
-		margin-right: auto;
 	}
 </style>

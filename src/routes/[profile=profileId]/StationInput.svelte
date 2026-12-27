@@ -106,6 +106,18 @@
 	}
 
 	function handleInputKeydown(ev: KeyboardEvent): void {
+		if (ev.key === "Escape") {
+			if (isFocused && !isSuggestionsHidden) {
+				// first escape: close the suggestions
+				isSuggestionsHidden = true;
+			} else {
+				// second escape: clear the input
+				inputText = "";
+				selectedLocation = undefined;
+			}
+			focusedId = -1;
+			return;
+		}
 		void suggestions.then((suggestions) => {
 			switch (ev.key) {
 				case "ArrowDown":
@@ -169,7 +181,7 @@
 					isSuggestionsHidden = false;
 				}}
 				role="combobox"
-				aria-label="Station {stationInputId + 1}"
+				aria-label={m.stop_n({ n: stationInputId + 1 })}
 				aria-autocomplete="list"
 				aria-activedescendant={focusedId !== -1
 					? `search-input__${stationInputId}--suggestions__${focusedId}`
@@ -177,20 +189,13 @@
 				aria-expanded={isFocused && !isSuggestionsHidden}
 				aria-controls="search-input__{stationInputId}--suggestions"
 			/>
-			{#if selectedLocation !== undefined && selectedLocation.name !== m.current_location()}
-				<BookmarkToggle
-					type="location"
-					value={selectedLocation}
-					isVisuallyHidden={true}
-					iconType="star"
-				/>
-			{/if}
 			{#if inputText !== ""}
 				<button
 					type="button"
 					class="hoverable clear-input"
+					tabindex="-1"
 					onclick={clearInput}
-					aria-label="Eingabe löschen"
+					aria-label={m.clear_input()}
 				>
 					<IconClearInput />
 				</button>
@@ -221,7 +226,7 @@
 						id="search-input__{stationInputId}--suggestions__{i}"
 						class="suggestion flex-row"
 						role="option"
-						aria-selected={inputText === suggestion.name}
+						aria-selected={focusedId === i}
 						animate:flip
 					>
 						<button

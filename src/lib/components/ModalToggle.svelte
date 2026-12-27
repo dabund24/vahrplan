@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { goto } from "$app/navigation";
+	import { page } from "$app/state";
 
 	type Props = {
 		children: Snippet;
@@ -11,7 +12,14 @@
 
 	let { children, showModalKey, title, isNotVisible = false }: Props = $props();
 
-	function handleButtonClick(): Promise<void> {
+	async function handleButtonClick(): Promise<void> {
+		const url = page.url.href;
+		const hashIndex = url.indexOf("#");
+		if (hashIndex !== -1) {
+			// remove hash from url
+			// eslint-disable-next-line svelte/no-navigation-without-resolve
+			await goto(url.substring(0, url.indexOf("#")), { shallow: true, replace: true });
+		}
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		return goto("", { shallow: true, state: { [showModalKey]: true } });
 	}

@@ -140,7 +140,7 @@
 	height="40rem"
 	isScrollFromBottomOnMobile
 >
-	<Tabs tabs={modalTabContent} />
+	<Tabs label={m.search_options()} tabs={modalTabContent} />
 </Modal>
 
 {#snippet bicycleIcon()}
