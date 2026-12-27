@@ -192,16 +192,6 @@ body:has(dialog[open]) {
 	overflow: hidden;
 }
 
-body,
-a,
-input,
-button {
-	transition:
-		color 0.4s var(--cubic-bezier--regular),
-		background 0.4s var(--cubic-bezier--regular),
-		border-color 0.4s var(--cubic-bezier--regular);
-}
-
 svg {
 	display: block;
 	flex-shrink: 0;
@@ -209,15 +199,6 @@ svg {
 	line {
 		vector-effect: non-scaling-stroke;
 	}
-}
-
-svg polyline,
-svg line,
-svg path,
-svg circle {
-	transition:
-		stroke 0.4s var(--cubic-bezier--regular),
-		fill 0.4s var(--cubic-bezier--regular);
 }
 
 button {
@@ -339,7 +320,6 @@ h2 {
 
 .line--accent {
 	background-color: var(--accent-color);
-	transition: background-color 0.4s var(--cubic-bezier--regular);
 	border-radius: var(--border-radius--small);
 }
 
@@ -450,7 +430,6 @@ h2 {
 	cursor: pointer;
 	border-radius: 50vh;
 	border: var(--line-width) solid transparent;
-	transition: color 0.4s var(--cubic-bezier--regular);
 	padding: 0.5rem;
 	display: flex;
 }
@@ -490,7 +469,6 @@ h2 {
 		border-bottom: var(--border--very-transparant);
 		background-color: var(--foreground-color--very-transparent);
 		padding: 0.5rem calc(var(--base-padding) + var(--line-width));
-		transition: none;
 		min-height: 100%;
 	}
 	:where(button, input):hover,

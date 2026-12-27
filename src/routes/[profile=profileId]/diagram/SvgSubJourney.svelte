@@ -113,9 +113,6 @@
 		stroke-dasharray: 6 9;
 		opacity: 0.5;
 	}
-	.svg-journey-polyline-def {
-		transition: none;
-	}
 	.svg-journey--hoverable:hover {
 		cursor: pointer;
 	}

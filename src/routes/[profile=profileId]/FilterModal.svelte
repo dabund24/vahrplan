@@ -241,7 +241,6 @@
 		:global(button) {
 			font-weight: bold;
 			color: var(--product-color);
-			transition: none;
 
 			&[aria-pressed="true"] {
 				background: var(--product-color);
