@@ -40,6 +40,7 @@ const bookmarkData: BookmarkData<"diagram"> = {
 				suburban: false,
 				subway: false,
 				tram: false,
+				coach: true,
 				bus: false,
 				taxi: false,
 				ferry: false,

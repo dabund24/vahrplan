@@ -19,6 +19,7 @@ const input: Parameters<(typeof client)["request"]>[0] = {
 			suburban: true,
 			subway: true,
 			tram: true,
+			coach: false,
 			bus: true,
 			taxi: true,
 			ferry: true,

@@ -22,6 +22,7 @@ const input: Parameters<(typeof client)["request"]>[0] = {
 			suburban: true,
 			subway: false,
 			tram: true,
+			coach: true,
 			bus: false, // note: bus is false
 			taxi: true,
 			ferry: false,
@@ -55,6 +56,7 @@ test(`GET ${route} api client parsing and formatting`, async () => {
 					suburban: false,
 					subway: false,
 					tram: false, // default value, since not in config
+					coach: false, // default value, since not in config
 					bus: false, // note: bus is false
 					taxi: false, // default value, since not in config
 					ferry: false,
