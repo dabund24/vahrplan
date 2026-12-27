@@ -2,6 +2,7 @@
 	import Setting from "#lib/components/Setting.svelte";
 	import { settings } from "#lib/state/settingStore.ts";
 	import { m } from "#lib/paraglide/messages.js";
+	import RememberMyChoicesButton from "#lib/components/RememberMyChoicesButton.svelte";
 </script>
 
 <svelte:head>
@@ -22,6 +23,8 @@
 		bind:setting={$settings.map.isAlwaysLight}
 		settingInfo={{ type: "boolean" }}
 	/>
+	<hr>
+	<RememberMyChoicesButton settingsKey="map" />
 </div>
 
 <style>
