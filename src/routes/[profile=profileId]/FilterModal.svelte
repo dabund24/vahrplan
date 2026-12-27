@@ -20,6 +20,7 @@
 	import IconBicycle from "#lib/components/icons/IconBicycle.svelte";
 	import IconWheelchair from "#lib/components/icons/IconWheelchair.svelte";
 	import IconReservation from "#lib/components/icons/IconReservation.svelte";
+	import RememberMyChoicesButton from "#lib/components/RememberMyChoicesButton.svelte";
 
 	type SelectOptionEntry<K extends OptionId> = (typeof Profile.availableOptions)[K] extends {
 		optionNames: infer N;
@@ -181,6 +182,8 @@
 		{#each supportedMiscOptions.filter((option) => option.type === "options") as option (option.key)}
 			{@render optionSelect(option.key, option.name, option.options)}
 		{/each}
+		<hr />
+		<RememberMyChoicesButton settingsKey="options" />
 	</div>
 {/snippet}
 {#snippet meansFilter()}
@@ -217,6 +220,8 @@
 				/>
 			{/each}
 		</div>
+		<hr />
+		<RememberMyChoicesButton settingsKey="products" />
 	</div>
 {/snippet}
 

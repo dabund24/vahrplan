@@ -5,6 +5,7 @@
 	import AppearanceDialogSetting from "#lib/components/navbar/AppearanceDialogSetting.svelte";
 	import IconColorCircle from "../icons/IconColorCircle.svelte";
 	import { m } from "#lib/paraglide/messages.js";
+	import RememberMyChoicesButton from "#lib/components/RememberMyChoicesButton.svelte";
 </script>
 
 <ModalToggle showModalKey="showAppearanceModal" title={m.settings_appearance()} isNotVisible={true}>
@@ -97,6 +98,8 @@
 				{ value: "purple", title: m.settings_accent_color_purple(), buttonContent: purple },
 			]}
 		/>
+		<hr />
+		<RememberMyChoicesButton settingsKey="general" />
 	</div>
 </Modal>
 
