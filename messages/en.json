@@ -8,6 +8,8 @@
 	"add_stop": "Add stop",
 	"remove_stop": "Remove stop",
 	"reverse_stops": "Reverse stop order",
+	"stop_n": "Stop {n}",
+	"clear_input": "Clear input",
 	"start_location": "Start location",
 	"via": "Stopover",
 	"destination": "Destination",

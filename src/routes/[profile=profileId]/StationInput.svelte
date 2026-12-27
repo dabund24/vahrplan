@@ -169,7 +169,7 @@
 					isSuggestionsHidden = false;
 				}}
 				role="combobox"
-				aria-label="Station {stationInputId + 1}"
+				aria-label={m.stop_n({ n: stationInputId + 1 })}
 				aria-autocomplete="list"
 				aria-activedescendant={focusedId !== -1
 					? `search-input__${stationInputId}--suggestions__${focusedId}`
@@ -190,7 +190,7 @@
 					type="button"
 					class="hoverable clear-input"
 					onclick={clearInput}
-					aria-label="Eingabe löschen"
+					aria-label={m.clear_input()}
 				>
 					<IconClearInput />
 				</button>
@@ -221,7 +221,7 @@
 						id="search-input__{stationInputId}--suggestions__{i}"
 						class="suggestion flex-row"
 						role="option"
-						aria-selected={inputText === suggestion.name}
+						aria-selected={focusedId === i}
 						animate:flip
 					>
 						<button

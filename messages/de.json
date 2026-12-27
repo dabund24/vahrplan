@@ -8,6 +8,8 @@
 	"add_stop": "Stopp hinzufügen",
 	"remove_stop": "Stopp entfernen",
 	"reverse_stops": "Stopp-Reihenfolge umkehren",
+	"stop_n": "Halt {n}",
+	"clear_input": "Eingabe löschen",
 	"start_location": "Start",
 	"via": "Zwischenstopp",
 	"destination": "Ziel",
