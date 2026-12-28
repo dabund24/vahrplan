@@ -221,7 +221,7 @@
 					</li>
 				{/each}
 			{:then suggestions}
-				{#each suggestions as suggestion, i (suggestion.id)}
+				{#each suggestions as suggestion, i (i)}
 					<li
 						id="search-input__{stationInputId}--suggestions__{i}"
 						class="suggestion flex-row"
