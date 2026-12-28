@@ -33,11 +33,13 @@ function leg(
 		polyline: [],
 		departureData: {
 			location: from,
+			scheduledTime: { departure },
 			time: { departure: { time: departure } },
 			platformData: { platform: "1", platformChanged: false },
 		},
 		arrivalData: {
 			location: to,
+			scheduledTime: { arrival },
 			time: { arrival: { time: arrival } },
 			platformData: { platform: "2", platformChanged: false },
 		},
@@ -63,7 +65,7 @@ const secondLeg = leg(
 const transfer: JourneyBlock = {
 	type: "transfer",
 	transferTime: 15,
-	transitData: { location: leipzig, time: {}, platformData: null },
+	transitData: { location: leipzig, scheduledTime: {}, time: {}, platformData: null },
 	arrivalProduct: "regional",
 	departureProduct: "regional",
 	isStopover: false,

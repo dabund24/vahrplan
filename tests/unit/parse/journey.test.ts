@@ -27,9 +27,12 @@ const berlinToBerlinFernsehturmExpected = {
 						lng: 13.369629,
 					},
 				},
+				scheduledTime: {
+					departure: "2025-05-27T19:14:00.000Z",
+				},
 				time: {
 					departure: {
-						time: new Date("2025-05-27T19:16:00.000Z"),
+						time: "2025-05-27T19:16:00.000Z",
 						delay: 2,
 						status: "on-time",
 					},
@@ -49,9 +52,12 @@ const berlinToBerlinFernsehturmExpected = {
 						lng: 13.411088,
 					},
 				},
+				scheduledTime: {
+					arrival: "2025-05-27T19:20:00.000Z",
+				},
 				time: {
 					arrival: {
-						time: new Date("2025-05-27T19:21:00.000Z"),
+						time: "2025-05-27T19:21:00.000Z",
 						delay: 1,
 						status: "on-time",
 					},
@@ -92,14 +98,18 @@ const berlinToBerlinFernsehturmExpected = {
 							lng: 13.386925,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-05-27T19:16:00.000Z",
+						departure: "2025-05-27T19:17:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-05-27T19:17:00.000Z"),
+							time: "2025-05-27T19:17:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-05-27T19:18:00.000Z"),
+							time: "2025-05-27T19:18:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
@@ -136,22 +146,26 @@ const berlinToBerlinFernsehturmExpected = {
 					lng: 13.409694,
 				},
 			},
-			time: {
-				arrival: {
-					time: new Date("2025-05-27T19:21:00.000Z"),
-					delay: 1,
-					status: "on-time",
-				},
-				departure: {
-					time: new Date("2025-05-27T19:24:00.000Z"),
-					delay: 1,
-					status: "on-time",
-				},
-			},
 			polyline: [
 				[52.521526, 13.411088],
 				[52.5213, 13.409694],
 			],
+			scheduledTime: {
+				arrival: "2025-05-27T19:20:00.000Z",
+				departure: "2025-05-27T19:23:00.000Z",
+			},
+			time: {
+				arrival: {
+					time: "2025-05-27T19:21:00.000Z",
+					delay: 1,
+					status: "on-time",
+				},
+				departure: {
+					time: "2025-05-27T19:24:00.000Z",
+					delay: 1,
+					status: "on-time",
+				},
+			},
 			transferTime: 3,
 			travelTime: 3,
 			distance: 137,
@@ -167,25 +181,30 @@ const berlinToBerlinFernsehturmExpected = {
 					lng: 13.409694,
 				},
 			},
+			scheduledTime: {
+				arrival: "2025-05-27T19:24:00.000Z",
+			},
 			time: {
 				arrival: {
-					time: new Date("2025-05-27T19:24:00.000Z"),
+					time: "2025-05-27T19:24:00.000Z",
 				},
 			},
 			hidden: false,
 		},
 	],
+	scheduledArrivalTime: "2025-05-27T19:24:00.000Z",
+	scheduledDepartureTime: "2025-05-27T19:14:00.000Z",
 	arrivalTime: {
-		time: new Date("2025-05-27T19:24:00.000Z"),
+		time: "2025-05-27T19:24:00.000Z",
 	},
 	departureTime: {
-		time: new Date("2025-05-27T19:16:00.000Z"),
+		time: "2025-05-27T19:16:00.000Z",
 		delay: 2,
 		status: "on-time",
 	},
 	ticketData: {
 		currency: "EUR",
-		url: "https://www.bahn.de/buchung/start?so=Berlin+Hbf&zo=Berlin%2C+Fernsehturm+%28Tourismus%29&soid=O%3DBerlin+Hbf&zoid=O%3DBerlin%2C+Fernsehturm+%28Tourismus%29&cbs=true&hd=Tue+May+27+2025+19%3A16%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29&gh=%C2%B6HKI%C2%B6T%24A%3D1%40O%3DBerlin+Hbf%40X%3D13369549%40Y%3D52525589%40L%3D8011160%40a%3D128%40%24A%3D1%40O%3DBerlin+Alexanderplatz%40X%3D13410962%40Y%3D52521481%40L%3D8011155%40a%3D128%40%24202505272114%24202505272120%24RE+73786%24%241%24%24%24%24%24%24%C2%A7W%24A%3D1%40O%3DBerlin+Alexanderplatz%40X%3D13410962%40Y%3D52521481%40L%3D8011155%40a%3D128%40%24A%3D1%40O%3DBerlin+Alexanderplatz%40X%3D13410728%40Y%3D52521409%40L%3D618011155%40a%3D128%40%24202505272120%24202505272120%24%24%241%24%24%24%24%24%24%C2%A7G%40F%24A%3D1%40O%3DBerlin+Alexanderplatz%40X%3D13410728%40Y%3D52521409%40L%3D618011155%40a%3D128%40%24A%3D4%40O%3DBerlin%2C+Fernsehturm+%28Tourismus%29%40X%3D13409694%40Y%3D52521301%40L%3D991671997%40a%3D128%40%24202505272121%24202505272123%24%24%241%24%24%24%24%24%24%C2%B6GP%C2%B6ft%400%402000%40120%401%40100%401%400%400%40%40%40%40%40false%400%40-1%400%40-1%40-1%40%24f%40%24f%40%24f%40%24f%40%24f%40%24%C2%A7bt%400%402000%40120%401%40100%401%400%400%40%40%40%40%40false%400%40-1%400%40-1%40-1%40%24f%40%24f%40%24f%40%24f%40%24f%40%24%C2%A7tf%40%24f%40%24f%40%24f%40%24f%40%24f%40%24#sts=true",
+		url: "https://www.bahn.de/buchung/start?so=Berlin+Hbf&zo=Berlin%2C+Fernsehturm+%28Tourismus%29&soid=O%3DBerlin+Hbf&zoid=O%3DBerlin%2C+Fernsehturm+%28Tourismus%29&cbs=true&hd=2025-05-27T19%3A16%3A00.000Z&gh=%C2%B6HKI%C2%B6T%24A%3D1%40O%3DBerlin+Hbf%40X%3D13369549%40Y%3D52525589%40L%3D8011160%40a%3D128%40%24A%3D1%40O%3DBerlin+Alexanderplatz%40X%3D13410962%40Y%3D52521481%40L%3D8011155%40a%3D128%40%24202505272114%24202505272120%24RE+73786%24%241%24%24%24%24%24%24%C2%A7W%24A%3D1%40O%3DBerlin+Alexanderplatz%40X%3D13410962%40Y%3D52521481%40L%3D8011155%40a%3D128%40%24A%3D1%40O%3DBerlin+Alexanderplatz%40X%3D13410728%40Y%3D52521409%40L%3D618011155%40a%3D128%40%24202505272120%24202505272120%24%24%241%24%24%24%24%24%24%C2%A7G%40F%24A%3D1%40O%3DBerlin+Alexanderplatz%40X%3D13410728%40Y%3D52521409%40L%3D618011155%40a%3D128%40%24A%3D4%40O%3DBerlin%2C+Fernsehturm+%28Tourismus%29%40X%3D13409694%40Y%3D52521301%40L%3D991671997%40a%3D128%40%24202505272121%24202505272123%24%24%241%24%24%24%24%24%24%C2%B6GP%C2%B6ft%400%402000%40120%401%40100%401%400%400%40%40%40%40%40false%400%40-1%400%40-1%40-1%40%24f%40%24f%40%24f%40%24f%40%24f%40%24%C2%A7bt%400%402000%40120%401%40100%401%400%400%40%40%40%40%40false%400%40-1%400%40-1%40-1%40%24f%40%24f%40%24f%40%24f%40%24f%40%24%C2%A7tf%40%24f%40%24f%40%24f%40%24f%40%24f%40%24#sts=true",
 	},
 };
 
@@ -204,9 +223,12 @@ const lindauInselToAugsburgExpected = {
 					lng: 9.68078,
 				},
 			},
+			scheduledTime: {
+				departure: "2025-05-30T14:50:00.000Z",
+			},
 			time: {
 				departure: {
-					time: new Date("2025-05-30T14:50:00.000Z"),
+					time: "2025-05-30T14:50:00.000Z",
 				},
 			},
 			hidden: false,
@@ -231,18 +253,22 @@ const lindauInselToAugsburgExpected = {
 					lng: 9.70284,
 				},
 			},
-			time: {
-				arrival: {
-					time: new Date("2025-05-30T14:50:00.000Z"),
-				},
-				departure: {
-					time: new Date("2025-05-30T15:10:00.000Z"),
-				},
-			},
 			polyline: [
 				[47.544308, 9.68078],
 				[47.552406, 9.70284],
 			],
+			scheduledTime: {
+				arrival: "2025-05-30T14:50:00.000Z",
+				departure: "2025-05-30T15:10:00.000Z",
+			},
+			time: {
+				arrival: {
+					time: "2025-05-30T14:50:00.000Z",
+				},
+				departure: {
+					time: "2025-05-30T15:10:00.000Z",
+				},
+			},
 			transferTime: 20,
 			travelTime: 20,
 			distance: 1886,
@@ -261,9 +287,12 @@ const lindauInselToAugsburgExpected = {
 						lng: 9.70284,
 					},
 				},
+				scheduledTime: {
+					departure: "2025-05-30T15:10:00.000Z",
+				},
 				time: {
 					departure: {
-						time: new Date("2025-05-30T15:10:00.000Z"),
+						time: "2025-05-30T15:10:00.000Z",
 						delay: 0,
 						status: "on-time",
 					},
@@ -283,9 +312,12 @@ const lindauInselToAugsburgExpected = {
 						lng: 10.71623,
 					},
 				},
+				scheduledTime: {
+					arrival: "2025-05-30T16:23:00.000Z",
+				},
 				time: {
 					arrival: {
-						time: new Date("2025-05-30T16:29:00.000Z"),
+						time: "2025-05-30T16:29:00.000Z",
 						delay: 6,
 						status: "delayed",
 					},
@@ -299,23 +331,23 @@ const lindauInselToAugsburgExpected = {
 			direction: "München Hbf Gl.27-36",
 			name: "ECE 195",
 			productName: "ECE",
+			product: "longDistanceExpress",
 			lineShape: {
+				lineName: "ECE 195",
 				background: {
 					type: "preset",
 					value: "background",
+				},
+				text: {
+					type: "preset",
+					value: "product",
 				},
 				border: {
 					type: "preset",
 					value: "product",
 				},
-				lineName: "ECE 195",
 				shape: "pill",
-				text: {
-					type: "preset",
-					value: "product",
-				},
 			},
-			product: "longDistanceExpress",
 			operator: "DB Fernverkehr AG",
 			loadFactor: "high",
 			tripNumber: "195",
@@ -338,14 +370,18 @@ const lindauInselToAugsburgExpected = {
 							lng: 10.186954,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-05-30T15:58:00.000Z",
+						departure: "2025-05-30T16:01:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-05-30T16:04:00.000Z"),
+							time: "2025-05-30T16:04:00.000Z",
 							delay: 6,
 							status: "delayed",
 						},
 						departure: {
-							time: new Date("2025-05-30T16:06:00.000Z"),
+							time: "2025-05-30T16:06:00.000Z",
 							delay: 5,
 							status: "on-time",
 						},
@@ -376,14 +412,18 @@ const lindauInselToAugsburgExpected = {
 						lng: 10.71623,
 					},
 				},
+				scheduledTime: {
+					arrival: "2025-05-30T16:23:00.000Z",
+					departure: "2025-05-30T16:38:00.000Z",
+				},
 				time: {
 					arrival: {
-						time: new Date("2025-05-30T16:29:00.000Z"),
+						time: "2025-05-30T16:29:00.000Z",
 						delay: 6,
 						status: "delayed",
 					},
 					departure: {
-						time: new Date("2025-05-30T16:38:00.000Z"),
+						time: "2025-05-30T16:38:00.000Z",
 						delay: 0,
 						status: "on-time",
 					},
@@ -415,9 +455,12 @@ const lindauInselToAugsburgExpected = {
 						lng: 10.71623,
 					},
 				},
+				scheduledTime: {
+					departure: "2025-05-30T16:38:00.000Z",
+				},
 				time: {
 					departure: {
-						time: new Date("2025-05-30T16:38:00.000Z"),
+						time: "2025-05-30T16:38:00.000Z",
 						delay: 0,
 						status: "on-time",
 					},
@@ -437,9 +480,12 @@ const lindauInselToAugsburgExpected = {
 						lng: 10.885595,
 					},
 				},
+				scheduledTime: {
+					arrival: "2025-05-30T17:09:00.000Z",
+				},
 				time: {
 					arrival: {
-						time: new Date("2025-05-30T17:09:00.000Z"),
+						time: "2025-05-30T17:09:00.000Z",
 						delay: 0,
 						status: "on-time",
 					},
@@ -477,14 +523,18 @@ const lindauInselToAugsburgExpected = {
 							lng: 10.768106,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-05-30T16:47:00.000Z",
+						departure: "2025-05-30T16:48:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-05-30T16:47:00.000Z"),
+							time: "2025-05-30T16:47:00.000Z",
 							delay: 0,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-05-30T16:48:00.000Z"),
+							time: "2025-05-30T16:48:00.000Z",
 							delay: 0,
 							status: "on-time",
 						},
@@ -504,14 +554,18 @@ const lindauInselToAugsburgExpected = {
 							lng: 10.83789,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-05-30T16:55:00.000Z",
+						departure: "2025-05-30T16:55:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-05-30T16:55:00.000Z"),
+							time: "2025-05-30T16:55:00.000Z",
 							delay: 0,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-05-30T16:55:00.000Z"),
+							time: "2025-05-30T16:55:00.000Z",
 							delay: 0,
 							status: "on-time",
 						},
@@ -531,14 +585,18 @@ const lindauInselToAugsburgExpected = {
 							lng: 10.868911,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-05-30T16:59:00.000Z",
+						departure: "2025-05-30T17:00:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-05-30T16:59:00.000Z"),
+							time: "2025-05-30T16:59:00.000Z",
 							delay: 0,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-05-30T17:00:00.000Z"),
+							time: "2025-05-30T17:00:00.000Z",
 							delay: 0,
 							status: "on-time",
 						},
@@ -558,14 +616,18 @@ const lindauInselToAugsburgExpected = {
 							lng: 10.886081,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-05-30T17:03:00.000Z",
+						departure: "2025-05-30T17:03:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-05-30T17:03:00.000Z"),
+							time: "2025-05-30T17:03:00.000Z",
 							delay: 0,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-05-30T17:03:00.000Z"),
+							time: "2025-05-30T17:03:00.000Z",
 							delay: 0,
 							status: "on-time",
 						},
@@ -585,14 +647,18 @@ const lindauInselToAugsburgExpected = {
 							lng: 10.893074,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-05-30T17:05:00.000Z",
+						departure: "2025-05-30T17:06:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-05-30T17:05:00.000Z"),
+							time: "2025-05-30T17:05:00.000Z",
 							delay: 0,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-05-30T17:06:00.000Z"),
+							time: "2025-05-30T17:06:00.000Z",
 							delay: 0,
 							status: "on-time",
 						},
@@ -615,17 +681,19 @@ const lindauInselToAugsburgExpected = {
 			precededBy: "transfer",
 		},
 	],
+	scheduledArrivalTime: "2025-05-30T17:09:00.000Z",
+	scheduledDepartureTime: "2025-05-30T14:50:00.000Z",
 	arrivalTime: {
-		time: new Date("2025-05-30T17:09:00.000Z"),
+		time: "2025-05-30T17:09:00.000Z",
 		delay: 0,
 		status: "on-time",
 	},
 	departureTime: {
-		time: new Date("2025-05-30T14:50:00.000Z"),
+		time: "2025-05-30T14:50:00.000Z",
 	},
 	ticketData: {
 		currency: "EUR",
-		url: "https://www.bahn.de/buchung/start?so=Lindau-Insel&zo=Augsburg+Hbf&soid=O%3DLindau-Insel&zoid=O%3DAugsburg+Hbf&cbs=true&hd=Fri+May+30+2025+14%3A50%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29&gh=%C2%B6HKI%C2%B6TF%24A%3D1%40O%3DLindau-Insel%40X%3D9680465%40Y%3D47544343%40L%3D8000230%40a%3D128%40%24A%3D1%40O%3DLindau-Reutin%40X%3D9703289%40Y%3D47552388%40L%3D8003693%40a%3D128%40%24202505301650%24202505301710%24%24%241%24%24%24%24%24%24%C2%A7T%24A%3D1%40O%3DLindau-Reutin%40X%3D9703289%40Y%3D47552388%40L%3D8003693%40a%3D128%40%24A%3D1%40O%3DBuchloe%40X%3D10716221%40Y%3D48033725%40L%3D8000057%40a%3D128%40%24202505301710%24202505301823%24ECE++195%24%241%24%24%24%24%24%24%C2%A7T%24A%3D1%40O%3DBuchloe%40X%3D10716221%40Y%3D48033725%40L%3D8000057%40a%3D128%40%24A%3D1%40O%3DAugsburg+Hbf%40X%3D10885568%40Y%3D48365444%40L%3D8000013%40a%3D128%40%24202505301838%24202505301909%24BRB62785%24%241%24%24%24%24%24%24#sts=true",
+		url: "https://www.bahn.de/buchung/start?so=Lindau-Insel&zo=Augsburg+Hbf&soid=O%3DLindau-Insel&zoid=O%3DAugsburg+Hbf&cbs=true&hd=2025-05-30T14%3A50%3A00.000Z&gh=%C2%B6HKI%C2%B6TF%24A%3D1%40O%3DLindau-Insel%40X%3D9680465%40Y%3D47544343%40L%3D8000230%40a%3D128%40%24A%3D1%40O%3DLindau-Reutin%40X%3D9703289%40Y%3D47552388%40L%3D8003693%40a%3D128%40%24202505301650%24202505301710%24%24%241%24%24%24%24%24%24%C2%A7T%24A%3D1%40O%3DLindau-Reutin%40X%3D9703289%40Y%3D47552388%40L%3D8003693%40a%3D128%40%24A%3D1%40O%3DBuchloe%40X%3D10716221%40Y%3D48033725%40L%3D8000057%40a%3D128%40%24202505301710%24202505301823%24ECE++195%24%241%24%24%24%24%24%24%C2%A7T%24A%3D1%40O%3DBuchloe%40X%3D10716221%40Y%3D48033725%40L%3D8000057%40a%3D128%40%24A%3D1%40O%3DAugsburg+Hbf%40X%3D10885568%40Y%3D48365444%40L%3D8000013%40a%3D128%40%24202505301838%24202505301909%24BRB62785%24%241%24%24%24%24%24%24#sts=true",
 	},
 };
 
