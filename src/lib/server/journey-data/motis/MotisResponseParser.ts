@@ -451,7 +451,7 @@ export class MotisResponseParser<
 
 		return {
 			scheduledTime: {
-				[type]: new Date(planned ?? ""),
+				[type]: new Date(planned ?? "").toISOString(),
 			},
 			time: {
 				[type]: {

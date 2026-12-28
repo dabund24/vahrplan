@@ -5,7 +5,6 @@ import type {
 	OnwardJourneyBlock,
 	ParsedGeolocation,
 	ParsedLocation,
-	ParsedTime,
 	Product,
 	SubJourney,
 	TransitAttribute,
@@ -63,9 +62,13 @@ export abstract class JourneyDataResponseParser<ProductT extends Product> {
 
 	protected abstract readonly parseStopover: (...params: never[]) => TransitData;
 
-	protected abstract readonly parseSingleTime: (...params: never[]) => ParsedTime;
+	protected abstract readonly parseSingleTime: (
+		...params: never[]
+	) => Pick<TransitData, "time" | "scheduledTime">;
 
-	protected abstract readonly parseTimePair: (...params: never[]) => ParsedTime;
+	protected abstract readonly parseTimePair: (
+		...params: never[]
+	) => Pick<TransitData, "time" | "scheduledTime">;
 
 	protected abstract readonly parsePlatformData: (
 		...params: never[]

@@ -444,11 +444,11 @@ export class FptfResponseParser<
 
 		return {
 			scheduledTime: {
-				[type]: new Date(timePlanned ?? ""),
+				[type]: new Date(timePlanned ?? "").toISOString(),
 			},
 			time: {
 				[type]: {
-					time: new Date((hasRealtime ? time : timePlanned) ?? ""),
+					time: new Date((hasRealtime ? time : timePlanned) ?? "").toISOString(),
 					delay: hasRealtime ? delay / 60 : undefined,
 					status,
 				},
