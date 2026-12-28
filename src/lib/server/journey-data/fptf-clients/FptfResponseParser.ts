@@ -66,13 +66,15 @@ export class FptfResponseParser<
 
 	protected override readonly parseSubJourney = (journey: Journey): SubJourney => {
 		const blocks = this.parseJourneyBlocks(journey);
-		const { arrival, departure } = getFirstAndLastTime(blocks);
+		const { time, scheduledTime } = getFirstAndLastTime(blocks);
 		const ticketData = this.parseTicketData(journey);
 		const res = {
 			refreshToken: journey.refreshToken ?? "",
 			blocks,
-			arrivalTime: arrival.arrival ?? { time: new Date(0).toISOString() },
-			departureTime: departure.departure ?? { time: new Date(0).toISOString() },
+			scheduledArrivalTime: scheduledTime.arrival,
+			scheduledDepartureTime: scheduledTime.departure,
+			arrivalTime: time.arrival.arrival ?? { time: new Date(0).toISOString() },
+			departureTime: time.departure.departure ?? { time: new Date(0).toISOString() },
 		};
 		if (this.ticketUrlParser !== undefined && ticketData !== undefined) {
 			ticketData.url = this.ticketUrlParser.generateTicketUrl(res);
@@ -185,7 +187,7 @@ export class FptfResponseParser<
 			departureData: {
 				location: departureLocation,
 				attribute: this.parseTransitAttribute(leg.stopovers?.at(0)),
-				time: this.parseSingleTime(
+				...this.parseSingleTime(
 					{
 						time: leg.departure,
 						timePlanned: leg.plannedDeparture,
@@ -201,7 +203,7 @@ export class FptfResponseParser<
 			arrivalData: {
 				location: arrivalLocation,
 				attribute: this.parseTransitAttribute(leg.stopovers?.at(-1)),
-				time: this.parseSingleTime(
+				...this.parseSingleTime(
 					{ time: leg.arrival, timePlanned: leg.plannedArrival, delay: leg.arrivalDelay },
 					"arrival",
 				),
@@ -257,7 +259,7 @@ export class FptfResponseParser<
 	): LocationBlock => ({
 		type: "location",
 		location,
-		time: this.parseSingleTime({ time, timePlanned: time, delay: undefined }, type),
+		...this.parseSingleTime({ time, timePlanned: time, delay: undefined }, type),
 		hidden: false,
 	});
 
@@ -272,7 +274,7 @@ export class FptfResponseParser<
 			originLocation,
 			destinationLocation,
 			polyline: this.parsePolyline(walk.polyline, [originLocation, destinationLocation]),
-			time: this.parseTimePair(
+			...this.parseTimePair(
 				{
 					time: walk.departure,
 					timePlanned: walk.plannedDeparture,
@@ -302,7 +304,7 @@ export class FptfResponseParser<
 			originLocation,
 			destinationLocation,
 			polyline: this.parsePolyline(leg.polyline, [originLocation, destinationLocation]),
-			time: this.parseTimePair(
+			...this.parseTimePair(
 				{
 					time: leg.departure,
 					timePlanned: leg.plannedDeparture,
@@ -404,8 +406,8 @@ export class FptfResponseParser<
 		);
 		let attribute: TransitData["attribute"] = undefined;
 		if (
-			(time.arrival === null || time.arrival?.status === "cancelled") &&
-			(time.departure === null || time.departure?.status === "cancelled")
+			(time.time.arrival === null || time.time.arrival?.status === "cancelled") &&
+			(time.time.departure === null || time.time.departure?.status === "cancelled")
 		) {
 			attribute = "cancelled";
 		} else if (stopover.additional) {
@@ -414,7 +416,7 @@ export class FptfResponseParser<
 		return {
 			location: this.parseStationStopLocation(stopover.stop),
 			attribute,
-			time,
+			...time,
 			platformData: this.parsePlatformData(
 				platform,
 				stopover.plannedArrivalPlatform ?? stopover.plannedDeparturePlatform,
@@ -425,9 +427,9 @@ export class FptfResponseParser<
 	protected override readonly parseSingleTime = (
 		{ time, timePlanned, delay }: HafasTimeData,
 		type: TransitType,
-	): ParsedTime => {
+	): Pick<TransitData, "time" | "scheduledTime"> => {
 		if ((timePlanned ?? undefined) === undefined) {
-			return { [type]: null };
+			return { scheduledTime: {}, time: { [type]: null } };
 		}
 		const hasRealtime = delay !== null && delay !== undefined;
 
@@ -441,10 +443,15 @@ export class FptfResponseParser<
 		}
 
 		return {
-			[type]: {
-				time: new Date((hasRealtime ? time : timePlanned) ?? ""),
-				delay: hasRealtime ? delay / 60 : undefined,
-				status,
+			scheduledTime: {
+				[type]: new Date(timePlanned ?? ""),
+			},
+			time: {
+				[type]: {
+					time: new Date((hasRealtime ? time : timePlanned) ?? ""),
+					delay: hasRealtime ? delay / 60 : undefined,
+					status,
+				},
 			},
 		};
 	};
@@ -452,10 +459,20 @@ export class FptfResponseParser<
 	protected override readonly parseTimePair = (
 		arrivalTimeData: HafasTimeData,
 		departureTimeData: HafasTimeData,
-	): ParsedTime => ({
-		...this.parseSingleTime(arrivalTimeData, "arrival"),
-		...this.parseSingleTime(departureTimeData, "departure"),
-	});
+	): Pick<TransitData, "time" | "scheduledTime"> => {
+		const { scheduledTime: scheduledArrivalTime, time: arrivalTime } = this.parseSingleTime(
+			arrivalTimeData,
+			"arrival",
+		);
+		const { scheduledTime: scheduledDepartureTime, time: departureTime } = this.parseSingleTime(
+			departureTimeData,
+			"departure",
+		);
+		return {
+			scheduledTime: { ...scheduledArrivalTime, ...scheduledDepartureTime },
+			time: { ...arrivalTime, ...departureTime },
+		};
+	};
 
 	protected override readonly parsePlatformData = (
 		platform: Leg[`${TransitType}Platform`],

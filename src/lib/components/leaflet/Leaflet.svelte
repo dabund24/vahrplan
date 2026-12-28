@@ -153,6 +153,7 @@
 						<Marker
 							data={{
 								location: block.currentLocation,
+								scheduledTime: {},
 								time: {},
 								platformData: null,
 							}}
@@ -179,6 +180,7 @@
 					<Marker
 						data={{
 							location: block.location,
+							scheduledTime: {},
 							time: block.time,
 							platformData: null,
 						}}
@@ -204,6 +206,7 @@
 						name: m.current_location(),
 						id: JSON.stringify({ type: "location" }),
 					},
+					scheduledTime: {},
 					time: {},
 					platformData: null,
 				}}

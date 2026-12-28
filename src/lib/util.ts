@@ -25,20 +25,40 @@ export function isTimeDefined(block: JourneyBlock): block is DefiningBlock {
 	return block.type === "leg" || block.type === "location";
 }
 
-export function getFirstAndLastTime(blocks: JourneyBlock[]): Record<TransitType, ParsedTime> {
+export function getFirstAndLastTime(blocks: JourneyBlock[]): {
+	scheduledTime: Partial<Record<TransitType, string>>;
+	time: Record<TransitType, ParsedTime>;
+} {
 	const departureBlock = blocks.find<DefiningBlock>(isTimeDefined);
 	const arrivalBlock = blocks.findLast<DefiningBlock>(isTimeDefined);
+	const departureTimes = getTimeFromBlock(departureBlock, "departure");
+	const arrivalTimes = getTimeFromBlock(arrivalBlock, "arrival");
 	return {
-		departure: getTimeFromBlock(departureBlock, "departure"),
-		arrival: getTimeFromBlock(arrivalBlock, "arrival"),
+		scheduledTime: {
+			departure: departureTimes.scheduledTime,
+			arrival: arrivalTimes.scheduledTime,
+		},
+		time: {
+			departure: departureTimes.time,
+			arrival: arrivalTimes.time,
+		},
 	};
 }
 
-function getTimeFromBlock(block: DefiningBlock | undefined, type: TransitType): ParsedTime {
+function getTimeFromBlock(
+	block: DefiningBlock | undefined,
+	type: TransitType,
+): { scheduledTime: string | undefined; time: ParsedTime } {
 	if (block?.type === "leg") {
-		return block[`${type}Data`].time;
+		return {
+			scheduledTime: block[`${type}Data`].scheduledTime[type],
+			time: block[`${type}Data`].time,
+		};
 	} else {
-		return { [type]: block?.time[type] };
+		return {
+			scheduledTime: block?.scheduledTime[type],
+			time: { [type]: block?.time[type] },
+		};
 	}
 }
 
@@ -85,6 +105,10 @@ export function mergeTransitData(
 ): TransitData {
 	return {
 		location: transitData1.location,
+		scheduledTime: {
+			arrival: transitData1.scheduledTime.arrival,
+			departure: transitData2.scheduledTime.departure,
+		},
 		time: {
 			arrival: transitData1.time.arrival,
 			departure: transitData2.time.departure,
@@ -100,6 +124,7 @@ export function getRawLocationBlock(location: ParsedLocation): LocationBlock {
 	return {
 		type: "location",
 		location,
+		scheduledTime: {},
 		time: {},
 		hidden: false,
 	};
