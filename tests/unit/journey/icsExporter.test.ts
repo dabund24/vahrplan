@@ -74,7 +74,9 @@ const transfer: JourneyBlock = {
 const subJourney: SubJourney = {
 	refreshToken: "token",
 	blocks: [firstLeg, transfer, secondLeg],
+	scheduledDepartureTime: firstLeg.departureData.scheduledTime.departure,
 	departureTime: firstLeg.departureData.time.departure,
+	scheduledArrivalTime: firstLeg.arrivalData.scheduledTime.arrival,
 	arrivalTime: secondLeg.arrivalData.time.arrival,
 };
 
@@ -86,8 +88,10 @@ const journeyData: JourneyData = {
 		{ key: 1, value: munich },
 	],
 	statuses: new Set(),
-	departure: "2026-12-15T08:00:00.000Z",
-	arrival: "2026-12-15T13:15:00.000Z",
+	departureTime: "2026-12-15T08:00:00.000Z",
+	scheduledDepartureTime: "2026-12-15T08:00:00.000Z",
+	arrivalTime: "2026-12-15T13:15:00.000Z",
+	scheduledArrivalTime: "2026-12-15T13:14:00.000Z",
 	url: "https://example.com/journey",
 };
 
@@ -124,7 +128,7 @@ describe("journeyToIcs", () => {
 			"UID:token@vahrplan",
 			"DTSTAMP:20261201T120000Z",
 			"DTSTART:20261215T080000Z",
-			"DTEND:20261215T131500Z",
+			"DTEND:20261215T131400Z",
 			"SUMMARY:Berlin Hbf → München Hbf",
 			"LOCATION:Berlin Hbf\\, Platform 1",
 			"GEO:52.500000;13.400000",
