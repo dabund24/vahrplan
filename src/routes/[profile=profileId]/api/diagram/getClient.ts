@@ -19,17 +19,27 @@ import {
 import type { OptionId, PossibleOptionValues, Profile } from "#lib/server/profiles/profile.ts";
 import { m } from "#lib/paraglide/messages.js";
 import { extractLocaleFromUrl } from "#lib/paraglide/runtime.js";
+import {
+	decodeSelection,
+	encodeSelection,
+	type SubJourneySelection,
+} from "#lib/diagramSelection.ts";
 
 type ReqType = {
 	stops: string[];
 	timeData: TimeData;
 	filters: JourneysFilters;
+	selections: SubJourneySelection[];
 };
 
-export class GetDiagramApiClient extends NonApiUsable<ReqType, DiagramData, RequestEvent>()(
-	PlausiblePropSettable<ReqType, DiagramData, RequestEvent>()(
-		QueryParamSettable<ReqType, DiagramData, RequestEvent>()(
-			ApiClient<ReqType, DiagramData, "GET", RequestEvent>,
+type ResType = DiagramData & {
+	selection: number[];
+};
+
+export class GetDiagramApiClient extends NonApiUsable<ReqType, ResType, RequestEvent>()(
+	PlausiblePropSettable<ReqType, ResType, RequestEvent>()(
+		QueryParamSettable<ReqType, ResType, RequestEvent>()(
+			ApiClient<ReqType, ResType, "GET", RequestEvent>,
 		),
 	),
 ) {
@@ -57,6 +67,7 @@ export class GetDiagramApiClient extends NonApiUsable<ReqType, DiagramData, Requ
 		noReservation: "no-reservation",
 		maxTransfers: "max-transfers",
 		minTransferTime: "min-transfer-time",
+		selections: "selections",
 	} as const satisfies Record<string, string> & {
 		[K in keyof ReqType["filters"]["products"]]: CamelToKebab<K>;
 	};
@@ -96,6 +107,15 @@ export class GetDiagramApiClient extends NonApiUsable<ReqType, DiagramData, Requ
 			} else {
 				queryParams.set(this.queryParamNames[optionKey], String(value));
 			}
+		}
+
+		const selections = content.selections ?? [];
+		if (selections.some((selection) => selection !== null)) {
+			this.writeArrayQueryParameter(
+				queryParams,
+				this.queryParamNames.selections,
+				selections.map(encodeSelection),
+			);
 		}
 
 		return queryParams;
@@ -171,8 +191,19 @@ export class GetDiagramApiClient extends NonApiUsable<ReqType, DiagramData, Requ
 			minTransferTime: this.readNonBooleanOptionValue("minTransferTime", 0, url.searchParams),
 		};
 
+		const encodedSelections = this.readArrayQueryParameter(
+			url.searchParams,
+			this.queryParamNames.selections,
+		);
+		// the selection is non-essential, so ignore it instead of failing if it doesn't fit the stops
+		const selections =
+			encodedSelections.length === stops.length - 1
+				? encodedSelections.map(decodeSelection)
+				: [];
+
 		return {
 			stops,
+			selections,
 			timeData: {
 				type: "absolute",
 				time: timeParam,
@@ -207,9 +238,13 @@ export class GetDiagramApiClient extends NonApiUsable<ReqType, DiagramData, Requ
 		params: { profile: ctx.profileConfig.id },
 	});
 
-	public formDataToRequestData = (formData: DisplayedFormData): ReqType => ({
+	public formDataToRequestData = (
+		formData: DisplayedFormData,
+		selections: SubJourneySelection[] = [],
+	): ReqType => ({
 		stops: formData.locations.map((l) => l.value.id),
 		timeData: formData.timeData,
 		filters: formData.filters,
+		selections,
 	});
 }
