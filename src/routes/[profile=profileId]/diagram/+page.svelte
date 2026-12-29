@@ -38,7 +38,7 @@
 	const diagramData = $derived(getDiagramData());
 
 	let { pageTitle, pageDescription } = $derived.by(() => {
-		const { departure, locations } = displayedJourney;
+		const { scheduledDepartureTime, locations } = displayedJourney;
 		if (locations.length === 0) {
 			return {
 				pageTitle: m.diagram(),
@@ -65,8 +65,8 @@
 				startLocation: locations[0]?.value.name ?? "",
 				vias: viaString,
 				destination: locations.at(-1)?.value.name ?? "",
-				departure: dateToString(departure, page.data.lang),
-				date: timeToString(departure),
+				departure: dateToString(scheduledDepartureTime, page.data.lang),
+				date: timeToString(scheduledDepartureTime),
 			}),
 		};
 	});

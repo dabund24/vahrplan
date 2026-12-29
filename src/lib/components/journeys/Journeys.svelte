@@ -32,8 +32,8 @@
 
 <div class="journeys-wrapper">
 	<DateDuration
-		date={displayedJourney.departure}
-		duration={dateDifference(displayedJourney.departure, displayedJourney.arrival)}
+		date={displayedJourney.departureTime}
+		duration={dateDifference(displayedJourney.departureTime, displayedJourney.arrivalTime)}
 	/>
 	{#if warningMessage !== undefined}
 		<Warning color="red">{warningMessage}</Warning>
