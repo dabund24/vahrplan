@@ -163,8 +163,8 @@ const addBookmark: {
 				type: bookmarkData.locations.at(-1)?.value.type ?? "station",
 				name: bookmarkData.locations.at(-1)?.value.name ?? "",
 			},
-			departure: bookmarkData.departure ?? new Date(0).toISOString(),
-			arrival: bookmarkData.arrival ?? new Date(0).toISOString(),
+			departure: bookmarkData.scheduledDepartureTime ?? new Date(0).toISOString(),
+			arrival: bookmarkData.scheduledArrivalTime ?? new Date(0).toISOString(),
 		}),
 	location: (_id, bookmarkData, { profileConfig }) =>
 		void bookmarks.location.push({ ...bookmarkData, profile: profileConfig.id }),
