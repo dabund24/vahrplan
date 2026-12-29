@@ -63,6 +63,7 @@ export type TransitData = {
 	attribute?: TransitAttribute;
 	attribute2?: TransitAttribute;
 	time: ParsedTime;
+	scheduledTime: Partial<Record<TransitType, string>>;
 	platformData: {
 		platform: string;
 		platformChanged: boolean;
@@ -109,7 +110,11 @@ export type SubJourney = {
 		hint?: string;
 		url?: string;
 	};
-} & { [K in TransitType as `${K}Time`]: ParsedTime[K] };
+} & {
+	[K in TransitType as `${K}Time`]: ParsedTime[K];
+} & {
+	[K in TransitType as `scheduled${Capitalize<K>}Time`]: string | undefined;
+};
 
 export type TreeNode = JourneyNode | EmptyNode;
 
@@ -226,6 +231,7 @@ export type TransferBlock = {
 
 export type LocationBlock = {
 	type: "location";
+	scheduledTime: Partial<Record<TransitType, string>>;
 	time: ParsedTime;
 	location: ParsedLocation;
 	hidden: boolean;

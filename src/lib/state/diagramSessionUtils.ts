@@ -8,7 +8,6 @@ import type {
 	RelativeTimeType,
 	SubJourney,
 	TimeData,
-	TransitType,
 	TreeNode,
 } from "#lib/types.ts";
 import type { LocationEquivalenceSystem } from "../../routes/[profile=profileId]/api/diagram/locationRepresentativesUtils";
@@ -52,7 +51,7 @@ export type DisplayedJourney = {
 	locations: KeyedItem<ParsedLocation, number>[];
 	selectedSubJourneys: (SubJourney | undefined)[];
 	statuses: Set<"cancelled" | "impossibleTransfer">;
-} & Partial<Record<TransitType, string>>;
+} & Partial<Record<`${string}Time` & keyof SubJourney, string>>;
 
 export function getEmptyDiagramData(columnCount: number): DiagramData {
 	return {
@@ -239,8 +238,10 @@ export function computeDisplayedJourney(
 		selectedSubJourneys,
 		locations: formData.locations,
 		statuses: computeStatuses(blocks),
-		departure: selectedSubJourneys[0]?.departureTime?.time,
-		arrival: selectedSubJourneys.at(-1)?.arrivalTime?.time,
+		departureTime: selectedSubJourneys[0]?.departureTime?.time,
+		scheduledDepartureTime: selectedSubJourneys[0]?.scheduledDepartureTime,
+		arrivalTime: selectedSubJourneys.at(-1)?.arrivalTime?.time,
+		scheduledArrivalTime: selectedSubJourneys.at(-1)?.scheduledArrivalTime,
 	};
 }
 

@@ -31,8 +31,10 @@ const bookmarkData: BookmarkData<"journey"> = {
 		},
 	],
 	selectedSubJourneys: [{ refreshToken: "a" } as SubJourney],
-	departure: new Date(1).toISOString(),
-	arrival: new Date(2).toISOString(),
+	departureTime: new Date(1).toISOString(),
+	arrivalTime: new Date(2).toISOString(),
+	scheduledDepartureTime: new Date(3).toISOString(),
+	scheduledArrivalTime: new Date(4).toISOString(),
 	statuses: new Set(),
 };
 
@@ -41,8 +43,8 @@ const bookmark: Bookmarks["journey"][number] = {
 	profile: "transitous",
 	start: { type: "address", name: "start" },
 	destination: { type: "address", name: "dest" },
-	departure: new Date(1).toISOString(),
-	arrival: new Date(2).toISOString(),
+	departure: new Date(3).toISOString(),
+	arrival: new Date(4).toISOString(),
 };
 
 test("format journey bookmark", () => {

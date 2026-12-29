@@ -18,9 +18,12 @@ export const bvgRefreshParsedRes = {
 					},
 				},
 				attribute: "cancelled",
+				scheduledTime: {
+					departure: "2025-12-07T21:00:00.000Z",
+				},
 				time: {
 					departure: {
-						time: new Date("2025-12-07T21:00:00.000Z"),
+						time: "2025-12-07T21:00:00.000Z",
 						status: "cancelled",
 					},
 				},
@@ -37,9 +40,12 @@ export const bvgRefreshParsedRes = {
 					},
 				},
 				attribute: "cancelled",
+				scheduledTime: {
+					arrival: "2025-12-07T21:10:00.000Z",
+				},
 				time: {
 					arrival: {
-						time: new Date("2025-12-07T21:10:00.000Z"),
+						time: "2025-12-07T21:10:00.000Z",
 						status: "cancelled",
 					},
 				},
@@ -77,7 +83,7 @@ export const bvgRefreshParsedRes = {
 					lat: 52.564602,
 					lng: 13.363813,
 				},
-				asAt: new Date(69),
+				asAt: new Date("1970-01-01T00:00:00.069Z"),
 			},
 			stopovers: [
 				{
@@ -91,13 +97,17 @@ export const bvgRefreshParsedRes = {
 						},
 					},
 					attribute: "cancelled",
+					scheduledTime: {
+						arrival: "2025-12-07T21:02:00.000Z",
+						departure: "2025-12-07T21:02:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:02:00.000Z"),
+							time: "2025-12-07T21:02:00.000Z",
 							status: "cancelled",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:02:00.000Z"),
+							time: "2025-12-07T21:02:00.000Z",
 							status: "cancelled",
 						},
 					},
@@ -114,13 +124,17 @@ export const bvgRefreshParsedRes = {
 						},
 					},
 					attribute: "cancelled",
+					scheduledTime: {
+						arrival: "2025-12-07T21:03:00.000Z",
+						departure: "2025-12-07T21:03:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:03:00.000Z"),
+							time: "2025-12-07T21:03:00.000Z",
 							status: "cancelled",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:03:00.000Z"),
+							time: "2025-12-07T21:03:00.000Z",
 							status: "cancelled",
 						},
 					},
@@ -137,13 +151,17 @@ export const bvgRefreshParsedRes = {
 						},
 					},
 					attribute: "cancelled",
+					scheduledTime: {
+						arrival: "2025-12-07T21:05:00.000Z",
+						departure: "2025-12-07T21:05:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:05:00.000Z"),
+							time: "2025-12-07T21:05:00.000Z",
 							status: "cancelled",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:05:00.000Z"),
+							time: "2025-12-07T21:05:00.000Z",
 							status: "cancelled",
 						},
 					},
@@ -160,13 +178,17 @@ export const bvgRefreshParsedRes = {
 						},
 					},
 					attribute: "cancelled",
+					scheduledTime: {
+						arrival: "2025-12-07T21:07:00.000Z",
+						departure: "2025-12-07T21:07:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:07:00.000Z"),
+							time: "2025-12-07T21:07:00.000Z",
 							status: "cancelled",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:07:00.000Z"),
+							time: "2025-12-07T21:07:00.000Z",
 							status: "cancelled",
 						},
 					},
@@ -183,13 +205,17 @@ export const bvgRefreshParsedRes = {
 						},
 					},
 					attribute: "cancelled",
+					scheduledTime: {
+						arrival: "2025-12-07T21:08:00.000Z",
+						departure: "2025-12-07T21:08:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:08:00.000Z"),
+							time: "2025-12-07T21:08:00.000Z",
 							status: "cancelled",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:08:00.000Z"),
+							time: "2025-12-07T21:08:00.000Z",
 							status: "cancelled",
 						},
 					},
@@ -243,13 +269,17 @@ export const bvgRefreshParsedRes = {
 						lng: 13.424724,
 					},
 				},
+				scheduledTime: {
+					arrival: "2025-12-07T21:10:00.000Z",
+					departure: "2025-12-07T21:15:00.000Z",
+				},
 				time: {
 					arrival: {
-						time: new Date("2025-12-07T21:10:00.000Z"),
+						time: "2025-12-07T21:10:00.000Z",
 						status: "cancelled",
 					},
 					departure: {
-						time: new Date("2025-12-07T21:16:00.000Z"),
+						time: "2025-12-07T21:16:00.000Z",
 						delay: 1,
 						status: "on-time",
 					},
@@ -279,9 +309,12 @@ export const bvgRefreshParsedRes = {
 						lng: 13.424724,
 					},
 				},
+				scheduledTime: {
+					departure: "2025-12-07T21:15:00.000Z",
+				},
 				time: {
 					departure: {
-						time: new Date("2025-12-07T21:16:00.000Z"),
+						time: "2025-12-07T21:16:00.000Z",
 						delay: 1,
 						status: "on-time",
 					},
@@ -301,9 +334,12 @@ export const bvgRefreshParsedRes = {
 						lng: 13.49653,
 					},
 				},
+				scheduledTime: {
+					arrival: "2025-12-07T21:33:00.000Z",
+				},
 				time: {
 					arrival: {
-						time: new Date("2025-12-07T21:34:00.000Z"),
+						time: "2025-12-07T21:34:00.000Z",
 						delay: 1,
 						status: "on-time",
 					},
@@ -339,7 +375,7 @@ export const bvgRefreshParsedRes = {
 					lat: 52.526263,
 					lng: 13.304808,
 				},
-				asAt: new Date(69),
+				asAt: new Date("1970-01-01T00:00:00.069Z"),
 			},
 			stopovers: [
 				{
@@ -352,14 +388,18 @@ export const bvgRefreshParsedRes = {
 							lng: 13.43481,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-12-07T21:17:00.000Z",
+						departure: "2025-12-07T21:17:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:18:00.000Z"),
+							time: "2025-12-07T21:18:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:18:00.000Z"),
+							time: "2025-12-07T21:18:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
@@ -379,14 +419,18 @@ export const bvgRefreshParsedRes = {
 							lng: 13.439808,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-12-07T21:18:00.000Z",
+						departure: "2025-12-07T21:18:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:19:00.000Z"),
+							time: "2025-12-07T21:19:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:19:00.000Z"),
+							time: "2025-12-07T21:19:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
@@ -406,14 +450,18 @@ export const bvgRefreshParsedRes = {
 							lng: 13.442011,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-12-07T21:20:00.000Z",
+						departure: "2025-12-07T21:20:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:21:00.000Z"),
+							time: "2025-12-07T21:21:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:21:00.000Z"),
+							time: "2025-12-07T21:21:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
@@ -433,14 +481,18 @@ export const bvgRefreshParsedRes = {
 							lng: 13.444824,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-12-07T21:21:00.000Z",
+						departure: "2025-12-07T21:21:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:22:00.000Z"),
+							time: "2025-12-07T21:22:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:22:00.000Z"),
+							time: "2025-12-07T21:22:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
@@ -460,14 +512,18 @@ export const bvgRefreshParsedRes = {
 							lng: 13.448977,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-12-07T21:23:00.000Z",
+						departure: "2025-12-07T21:23:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:24:00.000Z"),
+							time: "2025-12-07T21:24:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:24:00.000Z"),
+							time: "2025-12-07T21:24:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
@@ -487,14 +543,18 @@ export const bvgRefreshParsedRes = {
 							lng: 13.449966,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-12-07T21:24:00.000Z",
+						departure: "2025-12-07T21:24:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:25:00.000Z"),
+							time: "2025-12-07T21:25:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:25:00.000Z"),
+							time: "2025-12-07T21:25:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
@@ -514,14 +574,18 @@ export const bvgRefreshParsedRes = {
 							lng: 13.447665,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-12-07T21:26:00.000Z",
+						departure: "2025-12-07T21:26:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:27:00.000Z"),
+							time: "2025-12-07T21:27:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:27:00.000Z"),
+							time: "2025-12-07T21:27:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
@@ -541,14 +605,18 @@ export const bvgRefreshParsedRes = {
 							lng: 13.453849,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-12-07T21:27:00.000Z",
+						departure: "2025-12-07T21:27:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:28:00.000Z"),
+							time: "2025-12-07T21:28:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:28:00.000Z"),
+							time: "2025-12-07T21:28:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
@@ -568,14 +636,18 @@ export const bvgRefreshParsedRes = {
 							lng: 13.463108,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-12-07T21:29:00.000Z",
+						departure: "2025-12-07T21:29:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:30:00.000Z"),
+							time: "2025-12-07T21:30:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:30:00.000Z"),
+							time: "2025-12-07T21:30:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
@@ -595,14 +667,18 @@ export const bvgRefreshParsedRes = {
 							lng: 13.474821,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-12-07T21:30:00.000Z",
+						departure: "2025-12-07T21:30:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:31:00.000Z"),
+							time: "2025-12-07T21:31:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:31:00.000Z"),
+							time: "2025-12-07T21:31:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
@@ -622,14 +698,18 @@ export const bvgRefreshParsedRes = {
 							lng: 13.484368,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-12-07T21:31:00.000Z",
+						departure: "2025-12-07T21:31:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:32:00.000Z"),
+							time: "2025-12-07T21:32:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:32:00.000Z"),
+							time: "2025-12-07T21:32:00.000Z",
 							delay: 1,
 							status: "on-time",
 						},
@@ -704,14 +784,18 @@ export const bvgRefreshParsedRes = {
 						lng: 13.49653,
 					},
 				},
+				scheduledTime: {
+					arrival: "2025-12-07T21:33:00.000Z",
+					departure: "2025-12-07T21:37:00.000Z",
+				},
 				time: {
 					arrival: {
-						time: new Date("2025-12-07T21:34:00.000Z"),
+						time: "2025-12-07T21:34:00.000Z",
 						delay: 1,
 						status: "on-time",
 					},
 					departure: {
-						time: new Date("2025-12-07T21:37:00.000Z"),
+						time: "2025-12-07T21:37:00.000Z",
 						delay: 0,
 						status: "on-time",
 					},
@@ -743,9 +827,12 @@ export const bvgRefreshParsedRes = {
 						lng: 13.49653,
 					},
 				},
+				scheduledTime: {
+					departure: "2025-12-07T21:37:00.000Z",
+				},
 				time: {
 					departure: {
-						time: new Date("2025-12-07T21:37:00.000Z"),
+						time: "2025-12-07T21:37:00.000Z",
 						delay: 0,
 						status: "on-time",
 					},
@@ -765,9 +852,12 @@ export const bvgRefreshParsedRes = {
 						lng: 13.50987,
 					},
 				},
+				scheduledTime: {
+					arrival: "2025-12-07T21:50:00.000Z",
+				},
 				time: {
 					arrival: {
-						time: new Date("2025-12-07T21:50:00.000Z"),
+						time: "2025-12-07T21:50:00.000Z",
 						delay: 0,
 						status: "on-time",
 					},
@@ -779,25 +869,25 @@ export const bvgRefreshParsedRes = {
 			},
 			duration: 13,
 			direction: "Flughafen BER",
+			name: "X7",
+			productName: "Bus",
+			product: "bus",
 			lineShape: {
+				lineName: "X7",
 				background: {
 					type: "preset",
 					value: "background",
+				},
+				text: {
+					type: "preset",
+					value: "product",
 				},
 				border: {
 					type: "preset",
 					value: "product",
 				},
-				lineName: "X7",
 				shape: "pill",
-				text: {
-					type: "preset",
-					value: "product",
-				},
 			},
-			name: "X7",
-			productName: "Bus",
-			product: "bus",
 			operator: "Berliner Verkehrsbetriebe",
 			cycle: {
 				min: 10,
@@ -819,14 +909,18 @@ export const bvgRefreshParsedRes = {
 							lng: 13.51085,
 						},
 					},
+					scheduledTime: {
+						arrival: "2025-12-07T21:40:00.000Z",
+						departure: "2025-12-07T21:40:00.000Z",
+					},
 					time: {
 						arrival: {
-							time: new Date("2025-12-07T21:40:00.000Z"),
+							time: "2025-12-07T21:40:00.000Z",
 							delay: 0,
 							status: "on-time",
 						},
 						departure: {
-							time: new Date("2025-12-07T21:40:00.000Z"),
+							time: "2025-12-07T21:40:00.000Z",
 							delay: 0,
 							status: "on-time",
 						},
@@ -880,13 +974,15 @@ export const bvgRefreshParsedRes = {
 			precededBy: "transfer",
 		},
 	],
+	scheduledArrivalTime: "2025-12-07T21:50:00.000Z",
+	scheduledDepartureTime: "2025-12-07T21:00:00.000Z",
 	arrivalTime: {
-		time: new Date("2025-12-07T21:50:00.000Z"),
+		time: "2025-12-07T21:50:00.000Z",
 		delay: 0,
 		status: "on-time",
 	},
 	departureTime: {
-		time: new Date("2025-12-07T21:00:00.000Z"),
+		time: "2025-12-07T21:00:00.000Z",
 		status: "cancelled",
 	},
 	ticketData: {

@@ -7,7 +7,7 @@ import { page } from "$app/state";
 export function journeyToPlainText(journey: DisplayedJourney, url: string): string {
 	const header = [
 		`${journey.locations[0].value.name} → ${journey.locations.at(-1)?.value.name}`,
-		new Date(journey.departure ?? "").toLocaleDateString(page.data.lang, {
+		new Date(journey.scheduledDepartureTime ?? "").toLocaleDateString(page.data.lang, {
 			day: "numeric",
 			month: "numeric",
 			year: "numeric",

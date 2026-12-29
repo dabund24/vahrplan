@@ -155,6 +155,10 @@ export function mergeLocationBlocks(
 			arrival: arrivalBlock.time.arrival,
 			departure: departureBlock.time.departure,
 		},
+		scheduledTime: {
+			arrival: arrivalBlock.scheduledTime.arrival,
+			departure: departureBlock.scheduledTime.departure,
+		},
 		location: arrivalBlock.location,
 		hidden: false,
 	};

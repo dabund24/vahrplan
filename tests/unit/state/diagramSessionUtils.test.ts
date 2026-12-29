@@ -19,6 +19,8 @@ function subJourney(token: string): SubJourney {
 		blocks: [],
 		departureTime: { time: "2026-01-01T10:00:00Z" },
 		arrivalTime: { time: "2026-01-01T11:00:00Z" },
+		scheduledDepartureTime: "2026-01-01T10:30:00Z",
+		scheduledArrivalTime: "2026-01-01T11:30:00Z",
 	};
 }
 

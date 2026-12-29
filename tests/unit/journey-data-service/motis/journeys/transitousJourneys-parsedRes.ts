@@ -10,9 +10,19 @@ export const transitousJourneysParsedRes = {
 						name: "START",
 						id: '{"type":"location","latitude":48.3958,"longitude":11.7262,"name":"START"}',
 						type: "address",
-						position: { lat: 48.3958, lng: 11.7262 },
+						position: {
+							lat: 48.3958,
+							lng: 11.7262,
+						},
 					},
-					time: { departure: { time: "2026-12-28T07:05:00.000Z" } },
+					scheduledTime: {
+						departure: "2026-12-28T07:05:00.000Z",
+					},
+					time: {
+						departure: {
+							time: "2026-12-28T07:05:00.000Z",
+						},
+					},
 					hidden: false,
 				},
 				{
@@ -21,13 +31,19 @@ export const transitousJourneysParsedRes = {
 						name: "START",
 						id: '{"type":"location","latitude":48.3958,"longitude":11.7262,"name":"START"}',
 						type: "address",
-						position: { lat: 48.3958, lng: 11.7262 },
+						position: {
+							lat: 48.3958,
+							lng: 11.7262,
+						},
 					},
 					destinationLocation: {
 						name: "Freising,Weihenstephaner Berg",
 						id: "de-DELFI_de:09178:2617:0:1",
 						type: "station",
-						position: { lat: 48.39568, lng: 11.725835 },
+						position: {
+							lat: 48.39568,
+							lng: 11.725835,
+						},
 					},
 					polyline: [
 						[48.3958, 11.7262],
@@ -48,9 +64,17 @@ export const transitousJourneysParsedRes = {
 						[48.395689, 11.725811],
 						[48.39568, 11.725835],
 					],
+					scheduledTime: {
+						arrival: "2026-12-28T07:05:00.000Z",
+						departure: "2026-12-28T07:06:00.000Z",
+					},
 					time: {
-						arrival: { time: "2026-12-28T07:05:00.000Z" },
-						departure: { time: "2026-12-28T07:06:00.000Z" },
+						arrival: {
+							time: "2026-12-28T07:05:00.000Z",
+						},
+						departure: {
+							time: "2026-12-28T07:06:00.000Z",
+						},
 					},
 					transferTime: 1,
 					travelTime: 1,
@@ -65,9 +89,19 @@ export const transitousJourneysParsedRes = {
 							name: "Freising,Weihenstephaner Berg",
 							id: "de-DELFI_de:09178:2617:0:1",
 							type: "station",
-							position: { lat: 48.39568, lng: 11.725835 },
+							position: {
+								lat: 48.39568,
+								lng: 11.725835,
+							},
 						},
-						time: { departure: { time: "2026-12-28T07:06:00.000Z" } },
+						scheduledTime: {
+							departure: "2026-12-28T07:06:00.000Z",
+						},
+						time: {
+							departure: {
+								time: "2026-12-28T07:06:00.000Z",
+							},
+						},
 						platformData: null,
 					},
 					arrivalData: {
@@ -75,10 +109,23 @@ export const transitousJourneysParsedRes = {
 							name: "Garching, Forschungszentrum",
 							id: "de-DELFI_de:09184:460:30:1",
 							type: "station",
-							position: { lat: 48.26478, lng: 11.671226999999998 },
+							position: {
+								lat: 48.26478,
+								lng: 11.671226999999998,
+							},
 						},
-						time: { arrival: { time: "2026-12-28T07:37:00.000Z" } },
-						platformData: { platform: "2", platformChanged: false },
+						scheduledTime: {
+							arrival: "2026-12-28T07:37:00.000Z",
+						},
+						time: {
+							arrival: {
+								time: "2026-12-28T07:37:00.000Z",
+							},
+						},
+						platformData: {
+							platform: "2",
+							platformChanged: false,
+						},
 					},
 					duration: 31,
 					direction: "Garching, Forschungszentrum (U)",
@@ -86,8 +133,14 @@ export const transitousJourneysParsedRes = {
 					productName: "X",
 					product: "bus",
 					lineShape: {
-						background: { type: "fixed", value: "#c8602e" },
-						text: { type: "fixed", value: "#ffffff" },
+						background: {
+							type: "fixed",
+							value: "#c8602e",
+						},
+						text: {
+							type: "fixed",
+							value: "#ffffff",
+						},
 						lineName: "X660",
 						shape: "pill",
 					},
@@ -97,8 +150,8 @@ export const transitousJourneysParsedRes = {
 						statuses: [],
 						hints: [],
 						isBikeAllowed: false,
-						isReservationRequired: false,
 						isWheelchairAccessible: false,
+						isReservationRequired: false,
 					},
 					stopovers: [
 						{
@@ -106,11 +159,22 @@ export const transitousJourneysParsedRes = {
 								name: "Freising, Weihenstephan",
 								id: "de-DELFI_de:09178:2911:0:1",
 								type: "station",
-								position: { lat: 48.39785, lng: 11.723930999999999 },
+								position: {
+									lat: 48.39785,
+									lng: 11.723930999999999,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:08:00.000Z",
+								departure: "2026-12-28T07:08:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:08:00.000Z" },
-								departure: { time: "2026-12-28T07:08:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:08:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:08:00.000Z",
+								},
 							},
 							platformData: null,
 						},
@@ -119,11 +183,22 @@ export const transitousJourneysParsedRes = {
 								name: "Freising, Weihenstephaner Str",
 								id: "de-DELFI_de:09178:2918:0:1",
 								type: "station",
-								position: { lat: 48.39813600000001, lng: 11.737395999999999 },
+								position: {
+									lat: 48.39813600000001,
+									lng: 11.737395999999999,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:10:00.000Z",
+								departure: "2026-12-28T07:10:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:10:00.000Z" },
-								departure: { time: "2026-12-28T07:10:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:10:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:10:00.000Z",
+								},
 							},
 							platformData: null,
 						},
@@ -132,37 +207,76 @@ export const transitousJourneysParsedRes = {
 								name: "Freising",
 								id: "de-DELFI_de:09178:2680:2:12",
 								type: "station",
-								position: { lat: 48.39444399999999, lng: 11.742939 },
+								position: {
+									lat: 48.39444399999999,
+									lng: 11.742939,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:14:00.000Z",
+								departure: "2026-12-28T07:14:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:14:00.000Z" },
-								departure: { time: "2026-12-28T07:14:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:14:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:14:00.000Z",
+								},
 							},
-							platformData: { platform: "12", platformChanged: false },
+							platformData: {
+								platform: "12",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Freising, Schlüterstraße",
 								id: "de-DELFI_de:09178:2859:2:2",
 								type: "station",
-								position: { lat: 48.38639, lng: 11.736856999999999 },
+								position: {
+									lat: 48.38639,
+									lng: 11.736856999999999,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:18:00.000Z",
+								departure: "2026-12-28T07:18:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:18:00.000Z" },
-								departure: { time: "2026-12-28T07:18:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:18:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:18:00.000Z",
+								},
 							},
-							platformData: { platform: "2", platformChanged: false },
+							platformData: {
+								platform: "2",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Achering, Acheringer Hauptstr.",
 								id: "de-DELFI_de:09178:2871:0:2",
 								type: "station",
-								position: { lat: 48.343796, lng: 11.709396 },
+								position: {
+									lat: 48.343796,
+									lng: 11.709396,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:24:00.000Z",
+								departure: "2026-12-28T07:24:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:24:00.000Z" },
-								departure: { time: "2026-12-28T07:24:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:24:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:24:00.000Z",
+								},
 							},
 							platformData: null,
 						},
@@ -171,24 +285,49 @@ export const transitousJourneysParsedRes = {
 								name: "Mintraching, Münchner Straße",
 								id: "de-DELFI_de:09178:9617:0:2",
 								type: "station",
-								position: { lat: 48.317077999999995, lng: 11.690702 },
+								position: {
+									lat: 48.317077999999995,
+									lng: 11.690702,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:28:00.000Z",
+								departure: "2026-12-28T07:28:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:28:00.000Z" },
-								departure: { time: "2026-12-28T07:28:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:28:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:28:00.000Z",
+								},
 							},
-							platformData: { platform: "2", platformChanged: false },
+							platformData: {
+								platform: "2",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Dietersheim, Auweg",
 								id: "de-DELFI_de:09178:9616:0:2",
 								type: "station",
-								position: { lat: 48.281628, lng: 11.676679 },
+								position: {
+									lat: 48.281628,
+									lng: 11.676679,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:32:00.000Z",
+								departure: "2026-12-28T07:32:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:32:00.000Z" },
-								departure: { time: "2026-12-28T07:32:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:32:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:32:00.000Z",
+								},
 							},
 							platformData: null,
 						},
@@ -197,11 +336,22 @@ export const transitousJourneysParsedRes = {
 								name: "Dietersheim, Am Isardamm",
 								id: "de-DELFI_de:09178:9458:0:1",
 								type: "station",
-								position: { lat: 48.27801500000001, lng: 11.672933 },
+								position: {
+									lat: 48.27801500000001,
+									lng: 11.672933,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:33:00.000Z",
+								departure: "2026-12-28T07:33:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:33:00.000Z" },
-								departure: { time: "2026-12-28T07:33:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:33:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:33:00.000Z",
+								},
 							},
 							platformData: null,
 						},
@@ -855,13 +1005,19 @@ export const transitousJourneysParsedRes = {
 						name: "Garching, Forschungszentrum",
 						id: "de-DELFI_de:09184:460:30:1",
 						type: "station",
-						position: { lat: 48.26478, lng: 11.671226999999998 },
+						position: {
+							lat: 48.26478,
+							lng: 11.671226999999998,
+						},
 					},
 					destinationLocation: {
 						name: "Garching, Forschungszentrum",
 						id: "de-DELFI_de:09184:460:11:51",
 						type: "station",
-						position: { lat: 48.264790000000005, lng: 11.671487 },
+						position: {
+							lat: 48.264790000000005,
+							lng: 11.671487,
+						},
 					},
 					polyline: [
 						[48.26478, 11.671226999999998],
@@ -881,9 +1037,17 @@ export const transitousJourneysParsedRes = {
 						[48.264789, 11.671491],
 						[48.264790000000005, 11.671487],
 					],
+					scheduledTime: {
+						arrival: "2026-12-28T07:37:00.000Z",
+						departure: "2026-12-28T07:42:00.000Z",
+					},
 					time: {
-						arrival: { time: "2026-12-28T07:37:00.000Z" },
-						departure: { time: "2026-12-28T07:42:00.000Z" },
+						arrival: {
+							time: "2026-12-28T07:37:00.000Z",
+						},
+						departure: {
+							time: "2026-12-28T07:42:00.000Z",
+						},
 					},
 					transferTime: 9,
 					travelTime: 5,
@@ -898,20 +1062,46 @@ export const transitousJourneysParsedRes = {
 							name: "Garching, Forschungszentrum",
 							id: "de-DELFI_de:09184:460:11:51",
 							type: "station",
-							position: { lat: 48.264790000000005, lng: 11.671487 },
+							position: {
+								lat: 48.264790000000005,
+								lng: 11.671487,
+							},
 						},
-						time: { departure: { time: "2026-12-28T07:46:00.000Z" } },
-						platformData: { platform: "51", platformChanged: false },
+						scheduledTime: {
+							departure: "2026-12-28T07:46:00.000Z",
+						},
+						time: {
+							departure: {
+								time: "2026-12-28T07:46:00.000Z",
+							},
+						},
+						platformData: {
+							platform: "51",
+							platformChanged: false,
+						},
 					},
 					arrivalData: {
 						location: {
 							name: "Marienplatz",
 							id: "de-DELFI_de:09162:2:52:52",
 							type: "station",
-							position: { lat: 48.137905, lng: 11.575197000000001 },
+							position: {
+								lat: 48.137905,
+								lng: 11.575197000000001,
+							},
 						},
-						time: { arrival: { time: "2026-12-28T08:11:00.000Z" } },
-						platformData: { platform: "52", platformChanged: false },
+						scheduledTime: {
+							arrival: "2026-12-28T08:11:00.000Z",
+						},
+						time: {
+							arrival: {
+								time: "2026-12-28T08:11:00.000Z",
+							},
+						},
+						platformData: {
+							platform: "52",
+							platformChanged: false,
+						},
 					},
 					duration: 25,
 					direction: "Klinikum Großhadern",
@@ -919,8 +1109,14 @@ export const transitousJourneysParsedRes = {
 					productName: "U",
 					product: "subway",
 					lineShape: {
-						background: { type: "fixed", value: "#0065ae" },
-						text: { type: "fixed", value: "#ffffff" },
+						background: {
+							type: "fixed",
+							value: "#0065ae",
+						},
+						text: {
+							type: "fixed",
+							value: "#ffffff",
+						},
 						lineName: "U6",
 						shape: "pill",
 					},
@@ -930,8 +1126,8 @@ export const transitousJourneysParsedRes = {
 						statuses: [],
 						hints: [],
 						isBikeAllowed: false,
-						isReservationRequired: false,
 						isWheelchairAccessible: false,
+						isReservationRequired: false,
 					},
 					stopovers: [
 						{
@@ -939,169 +1135,351 @@ export const transitousJourneysParsedRes = {
 								name: "Garching",
 								id: "de-DELFI_de:09184:490:11:52",
 								type: "station",
-								position: { lat: 48.249382000000004, lng: 11.652362 },
+								position: {
+									lat: 48.249382000000004,
+									lng: 11.652362,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:48:00.000Z",
+								departure: "2026-12-28T07:49:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:48:00.000Z" },
-								departure: { time: "2026-12-28T07:49:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:48:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:49:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Garching-Hochbrück",
 								id: "de-DELFI_de:09184:480:12:52",
 								type: "station",
-								position: { lat: 48.247443999999994, lng: 11.631116999999998 },
+								position: {
+									lat: 48.247443999999994,
+									lng: 11.631116999999998,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:51:00.000Z",
+								departure: "2026-12-28T07:51:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:51:00.000Z" },
-								departure: { time: "2026-12-28T07:51:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:51:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:51:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Fröttmaning",
 								id: "de-DELFI_de:09162:470:52:52",
 								type: "station",
-								position: { lat: 48.211845, lng: 11.616519 },
+								position: {
+									lat: 48.211845,
+									lng: 11.616519,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:55:00.000Z",
+								departure: "2026-12-28T07:55:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:55:00.000Z" },
-								departure: { time: "2026-12-28T07:55:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:55:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:55:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Kieferngarten",
 								id: "de-DELFI_de:09162:430:52:52",
 								type: "station",
-								position: { lat: 48.203876, lng: 11.613133 },
+								position: {
+									lat: 48.203876,
+									lng: 11.613133,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:57:00.000Z",
+								departure: "2026-12-28T07:57:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:57:00.000Z" },
-								departure: { time: "2026-12-28T07:57:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:57:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:57:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Freimann",
 								id: "de-DELFI_de:09162:420:51:52",
 								type: "station",
-								position: { lat: 48.19198, lng: 11.614237 },
+								position: {
+									lat: 48.19198,
+									lng: 11.614237,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:59:00.000Z",
+								departure: "2026-12-28T07:59:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:59:00.000Z" },
-								departure: { time: "2026-12-28T07:59:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:59:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:59:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Studentenstadt",
 								id: "de-DELFI_de:09162:540:51:52",
 								type: "station",
-								position: { lat: 48.183537, lng: 11.60759 },
+								position: {
+									lat: 48.183537,
+									lng: 11.60759,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T08:00:00.000Z",
+								departure: "2026-12-28T08:01:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T08:00:00.000Z" },
-								departure: { time: "2026-12-28T08:01:00.000Z" },
+								arrival: {
+									time: "2026-12-28T08:00:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T08:01:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Alte Heide",
 								id: "de-DELFI_de:09162:530:51:52",
 								type: "station",
-								position: { lat: 48.178630000000005, lng: 11.602595 },
+								position: {
+									lat: 48.178630000000005,
+									lng: 11.602595,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T08:02:00.000Z",
+								departure: "2026-12-28T08:02:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T08:02:00.000Z" },
-								departure: { time: "2026-12-28T08:02:00.000Z" },
+								arrival: {
+									time: "2026-12-28T08:02:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T08:02:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Nordfriedhof",
 								id: "de-DELFI_de:09162:520:52:52",
 								type: "station",
-								position: { lat: 48.173120000000004, lng: 11.596855 },
+								position: {
+									lat: 48.173120000000004,
+									lng: 11.596855,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T08:03:00.000Z",
+								departure: "2026-12-28T08:03:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T08:03:00.000Z" },
-								departure: { time: "2026-12-28T08:03:00.000Z" },
+								arrival: {
+									time: "2026-12-28T08:03:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T08:03:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Dietlindenstraße",
 								id: "de-DELFI_de:09162:510:51:52",
 								type: "station",
-								position: { lat: 48.167168000000004, lng: 11.590862999999999 },
+								position: {
+									lat: 48.167168000000004,
+									lng: 11.590862999999999,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T08:04:00.000Z",
+								departure: "2026-12-28T08:05:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T08:04:00.000Z" },
-								departure: { time: "2026-12-28T08:05:00.000Z" },
+								arrival: {
+									time: "2026-12-28T08:04:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T08:05:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Münchner Freiheit",
 								id: "de-DELFI_de:09162:500:52:52",
 								type: "station",
-								position: { lat: 48.161545000000004, lng: 11.586264 },
+								position: {
+									lat: 48.161545000000004,
+									lng: 11.586264,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T08:06:00.000Z",
+								departure: "2026-12-28T08:06:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T08:06:00.000Z" },
-								departure: { time: "2026-12-28T08:06:00.000Z" },
+								arrival: {
+									time: "2026-12-28T08:06:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T08:06:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Giselastraße",
 								id: "de-DELFI_de:09162:80:51:52",
 								type: "station",
-								position: { lat: 48.156532000000006, lng: 11.583946000000001 },
+								position: {
+									lat: 48.156532000000006,
+									lng: 11.583946000000001,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T08:07:00.000Z",
+								departure: "2026-12-28T08:07:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T08:07:00.000Z" },
-								departure: { time: "2026-12-28T08:07:00.000Z" },
+								arrival: {
+									time: "2026-12-28T08:07:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T08:07:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Universität",
 								id: "de-DELFI_de:09162:70:51:52",
 								type: "station",
-								position: { lat: 48.150074, lng: 11.580946 },
+								position: {
+									lat: 48.150074,
+									lng: 11.580946,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T08:08:00.000Z",
+								departure: "2026-12-28T08:09:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T08:08:00.000Z" },
-								departure: { time: "2026-12-28T08:09:00.000Z" },
+								arrival: {
+									time: "2026-12-28T08:08:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T08:09:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 						{
 							location: {
 								name: "Odeonsplatz",
 								id: "de-DELFI_de:09162:60:51:52",
 								type: "station",
-								position: { lat: 48.143414, lng: 11.577937 },
+								position: {
+									lat: 48.143414,
+									lng: 11.577937,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T08:10:00.000Z",
+								departure: "2026-12-28T08:10:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T08:10:00.000Z" },
-								departure: { time: "2026-12-28T08:10:00.000Z" },
+								arrival: {
+									time: "2026-12-28T08:10:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T08:10:00.000Z",
+								},
 							},
-							platformData: { platform: "52", platformChanged: false },
+							platformData: {
+								platform: "52",
+								platformChanged: false,
+							},
 						},
 					],
 					polyline: [
@@ -1427,13 +1805,19 @@ export const transitousJourneysParsedRes = {
 						name: "Marienplatz",
 						id: "de-DELFI_de:09162:2:52:52",
 						type: "station",
-						position: { lat: 48.137905, lng: 11.575197000000001 },
+						position: {
+							lat: 48.137905,
+							lng: 11.575197000000001,
+						},
 					},
 					destinationLocation: {
 						name: "END",
 						id: '{"type":"location","latitude":48.1372,"longitude":11.5755,"name":"END"}',
 						type: "address",
-						position: { lat: 48.1372, lng: 11.5755 },
+						position: {
+							lat: 48.1372,
+							lng: 11.5755,
+						},
 					},
 					polyline: [
 						[48.137905, 11.575197000000001],
@@ -1457,9 +1841,17 @@ export const transitousJourneysParsedRes = {
 						[48.137207, 11.575504],
 						[48.1372, 11.5755],
 					],
+					scheduledTime: {
+						arrival: "2026-12-28T08:11:00.000Z",
+						departure: "2026-12-28T08:13:00.000Z",
+					},
 					time: {
-						arrival: { time: "2026-12-28T08:11:00.000Z" },
-						departure: { time: "2026-12-28T08:13:00.000Z" },
+						arrival: {
+							time: "2026-12-28T08:11:00.000Z",
+						},
+						departure: {
+							time: "2026-12-28T08:13:00.000Z",
+						},
 					},
 					transferTime: 2,
 					travelTime: 2,
@@ -1471,15 +1863,33 @@ export const transitousJourneysParsedRes = {
 						name: "END",
 						id: '{"type":"location","latitude":48.1372,"longitude":11.5755,"name":"END"}',
 						type: "address",
-						position: { lat: 48.1372, lng: 11.5755 },
+						position: {
+							lat: 48.1372,
+							lng: 11.5755,
+						},
 					},
-					time: { arrival: { time: "2026-12-28T08:13:00.000Z" } },
+					scheduledTime: {
+						arrival: "2026-12-28T08:13:00.000Z",
+					},
+					time: {
+						arrival: {
+							time: "2026-12-28T08:13:00.000Z",
+						},
+					},
 					hidden: false,
 				},
 			],
-			arrivalTime: { time: "2026-12-28T08:13:00.000Z" },
-			departureTime: { time: "2026-12-28T07:05:00.000Z" },
-			ticketData: { currency: "EUR" },
+			scheduledArrivalTime: "2026-12-28T08:13:00.000Z",
+			scheduledDepartureTime: "2026-12-28T07:05:00.000Z",
+			arrivalTime: {
+				time: "2026-12-28T08:13:00.000Z",
+			},
+			departureTime: {
+				time: "2026-12-28T07:05:00.000Z",
+			},
+			ticketData: {
+				currency: "EUR",
+			},
 		},
 		{
 			refreshToken:
@@ -1491,9 +1901,19 @@ export const transitousJourneysParsedRes = {
 						name: "START",
 						id: '{"type":"location","latitude":48.3958,"longitude":11.7262,"name":"START"}',
 						type: "address",
-						position: { lat: 48.3958, lng: 11.7262 },
+						position: {
+							lat: 48.3958,
+							lng: 11.7262,
+						},
 					},
-					time: { departure: { time: "2026-12-28T07:05:00.000Z" } },
+					scheduledTime: {
+						departure: "2026-12-28T07:05:00.000Z",
+					},
+					time: {
+						departure: {
+							time: "2026-12-28T07:05:00.000Z",
+						},
+					},
 					hidden: false,
 				},
 				{
@@ -1502,13 +1922,19 @@ export const transitousJourneysParsedRes = {
 						name: "START",
 						id: '{"type":"location","latitude":48.3958,"longitude":11.7262,"name":"START"}',
 						type: "address",
-						position: { lat: 48.3958, lng: 11.7262 },
+						position: {
+							lat: 48.3958,
+							lng: 11.7262,
+						},
 					},
 					destinationLocation: {
 						name: "Freising,Weihenstephaner Berg",
 						id: "de-DELFI_de:09178:2617:0:1",
 						type: "station",
-						position: { lat: 48.39568, lng: 11.725835 },
+						position: {
+							lat: 48.39568,
+							lng: 11.725835,
+						},
 					},
 					polyline: [
 						[48.3958, 11.7262],
@@ -1529,9 +1955,17 @@ export const transitousJourneysParsedRes = {
 						[48.395689, 11.725811],
 						[48.39568, 11.725835],
 					],
+					scheduledTime: {
+						arrival: "2026-12-28T07:05:00.000Z",
+						departure: "2026-12-28T07:06:00.000Z",
+					},
 					time: {
-						arrival: { time: "2026-12-28T07:05:00.000Z" },
-						departure: { time: "2026-12-28T07:06:00.000Z" },
+						arrival: {
+							time: "2026-12-28T07:05:00.000Z",
+						},
+						departure: {
+							time: "2026-12-28T07:06:00.000Z",
+						},
 					},
 					transferTime: 1,
 					travelTime: 1,
@@ -1546,9 +1980,19 @@ export const transitousJourneysParsedRes = {
 							name: "Freising,Weihenstephaner Berg",
 							id: "de-DELFI_de:09178:2617:0:1",
 							type: "station",
-							position: { lat: 48.39568, lng: 11.725835 },
+							position: {
+								lat: 48.39568,
+								lng: 11.725835,
+							},
 						},
-						time: { departure: { time: "2026-12-28T07:06:00.000Z" } },
+						scheduledTime: {
+							departure: "2026-12-28T07:06:00.000Z",
+						},
+						time: {
+							departure: {
+								time: "2026-12-28T07:06:00.000Z",
+							},
+						},
 						platformData: null,
 					},
 					arrivalData: {
@@ -1556,10 +2000,23 @@ export const transitousJourneysParsedRes = {
 							name: "Freising",
 							id: "de-DELFI_de:09178:2680:2:12",
 							type: "station",
-							position: { lat: 48.39444399999999, lng: 11.742939 },
+							position: {
+								lat: 48.39444399999999,
+								lng: 11.742939,
+							},
 						},
-						time: { arrival: { time: "2026-12-28T07:14:00.000Z" } },
-						platformData: { platform: "12", platformChanged: false },
+						scheduledTime: {
+							arrival: "2026-12-28T07:14:00.000Z",
+						},
+						time: {
+							arrival: {
+								time: "2026-12-28T07:14:00.000Z",
+							},
+						},
+						platformData: {
+							platform: "12",
+							platformChanged: false,
+						},
 					},
 					duration: 8,
 					direction: "Garching, Forschungszentrum (U)",
@@ -1567,8 +2024,14 @@ export const transitousJourneysParsedRes = {
 					productName: "X",
 					product: "bus",
 					lineShape: {
-						background: { type: "fixed", value: "#c8602e" },
-						text: { type: "fixed", value: "#ffffff" },
+						background: {
+							type: "fixed",
+							value: "#c8602e",
+						},
+						text: {
+							type: "fixed",
+							value: "#ffffff",
+						},
 						lineName: "X660",
 						shape: "pill",
 					},
@@ -1578,8 +2041,8 @@ export const transitousJourneysParsedRes = {
 						statuses: [],
 						hints: [],
 						isBikeAllowed: false,
-						isReservationRequired: false,
 						isWheelchairAccessible: false,
+						isReservationRequired: false,
 					},
 					stopovers: [
 						{
@@ -1587,11 +2050,22 @@ export const transitousJourneysParsedRes = {
 								name: "Freising, Weihenstephan",
 								id: "de-DELFI_de:09178:2911:0:1",
 								type: "station",
-								position: { lat: 48.39785, lng: 11.723930999999999 },
+								position: {
+									lat: 48.39785,
+									lng: 11.723930999999999,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:08:00.000Z",
+								departure: "2026-12-28T07:08:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:08:00.000Z" },
-								departure: { time: "2026-12-28T07:08:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:08:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:08:00.000Z",
+								},
 							},
 							platformData: null,
 						},
@@ -1600,11 +2074,22 @@ export const transitousJourneysParsedRes = {
 								name: "Freising, Weihenstephaner Str",
 								id: "de-DELFI_de:09178:2918:0:1",
 								type: "station",
-								position: { lat: 48.39813600000001, lng: 11.737395999999999 },
+								position: {
+									lat: 48.39813600000001,
+									lng: 11.737395999999999,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T07:10:00.000Z",
+								departure: "2026-12-28T07:10:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T07:10:00.000Z" },
-								departure: { time: "2026-12-28T07:10:00.000Z" },
+								arrival: {
+									time: "2026-12-28T07:10:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T07:10:00.000Z",
+								},
 							},
 							platformData: null,
 						},
@@ -1828,13 +2313,19 @@ export const transitousJourneysParsedRes = {
 						name: "Freising",
 						id: "de-DELFI_de:09178:2680:2:12",
 						type: "station",
-						position: { lat: 48.39444399999999, lng: 11.742939 },
+						position: {
+							lat: 48.39444399999999,
+							lng: 11.742939,
+						},
 					},
 					destinationLocation: {
 						name: "Freising",
 						id: "de-DELFI_de:09178:2680:21:22",
 						type: "station",
-						position: { lat: 48.395203, lng: 11.744528999999998 },
+						position: {
+							lat: 48.395203,
+							lng: 11.744528999999998,
+						},
 					},
 					polyline: [
 						[48.39444399999999, 11.742939],
@@ -1911,9 +2402,17 @@ export const transitousJourneysParsedRes = {
 						[48.395197, 11.74454],
 						[48.395203, 11.744528999999998],
 					],
+					scheduledTime: {
+						arrival: "2026-12-28T07:14:00.000Z",
+						departure: "2026-12-28T07:19:00.000Z",
+					},
 					time: {
-						arrival: { time: "2026-12-28T07:14:00.000Z" },
-						departure: { time: "2026-12-28T07:19:00.000Z" },
+						arrival: {
+							time: "2026-12-28T07:14:00.000Z",
+						},
+						departure: {
+							time: "2026-12-28T07:19:00.000Z",
+						},
 					},
 					transferTime: 15,
 					travelTime: 5,
@@ -1928,20 +2427,46 @@ export const transitousJourneysParsedRes = {
 							name: "Freising",
 							id: "de-DELFI_de:09178:2680:21:22",
 							type: "station",
-							position: { lat: 48.395203, lng: 11.744528999999998 },
+							position: {
+								lat: 48.395203,
+								lng: 11.744528999999998,
+							},
 						},
-						time: { departure: { time: "2026-12-28T07:29:00.000Z" } },
-						platformData: { platform: "Gl2", platformChanged: false },
+						scheduledTime: {
+							departure: "2026-12-28T07:29:00.000Z",
+						},
+						time: {
+							departure: {
+								time: "2026-12-28T07:29:00.000Z",
+							},
+						},
+						platformData: {
+							platform: "Gl2",
+							platformChanged: false,
+						},
 					},
 					arrivalData: {
 						location: {
 							name: "München Hbf",
 							id: "de-DELFI_de:09162:100:22:25",
 							type: "station",
-							position: { lat: 48.14097, lng: 11.557671 },
+							position: {
+								lat: 48.14097,
+								lng: 11.557671,
+							},
 						},
-						time: { arrival: { time: "2026-12-28T07:56:00.000Z" } },
-						platformData: { platform: "25", platformChanged: false },
+						scheduledTime: {
+							arrival: "2026-12-28T07:56:00.000Z",
+						},
+						time: {
+							arrival: {
+								time: "2026-12-28T07:56:00.000Z",
+							},
+						},
+						platformData: {
+							platform: "25",
+							platformChanged: false,
+						},
 					},
 					duration: 27,
 					direction: "München Hbf",
@@ -1949,8 +2474,14 @@ export const transitousJourneysParsedRes = {
 					productName: "RE",
 					product: "regional",
 					lineShape: {
-						background: { type: "fixed", value: "#800080" },
-						text: { type: "fixed", value: "#ffffff" },
+						background: {
+							type: "fixed",
+							value: "#800080",
+						},
+						text: {
+							type: "fixed",
+							value: "#ffffff",
+						},
 						lineName: "RE3",
 						shape: "pill",
 					},
@@ -1960,8 +2491,8 @@ export const transitousJourneysParsedRes = {
 						statuses: [],
 						hints: [],
 						isBikeAllowed: false,
-						isReservationRequired: false,
 						isWheelchairAccessible: false,
+						isReservationRequired: false,
 					},
 					stopovers: [],
 					polyline: [
@@ -2535,13 +3066,19 @@ export const transitousJourneysParsedRes = {
 						name: "München Hbf",
 						id: "de-DELFI_de:09162:100:22:25",
 						type: "station",
-						position: { lat: 48.14097, lng: 11.557671 },
+						position: {
+							lat: 48.14097,
+							lng: 11.557671,
+						},
 					},
 					destinationLocation: {
 						name: "Hauptbahnhof (U, Tram)",
 						id: "de-DELFI_de:09162:6:40",
 						type: "station",
-						position: { lat: 48.14117, lng: 11.560493000000001 },
+						position: {
+							lat: 48.14117,
+							lng: 11.560493000000001,
+						},
 					},
 					polyline: [
 						[48.14097, 11.557671],
@@ -2592,9 +3129,17 @@ export const transitousJourneysParsedRes = {
 						[48.141191, 11.560504],
 						[48.14117, 11.560493000000001],
 					],
+					scheduledTime: {
+						arrival: "2026-12-28T07:56:00.000Z",
+						departure: "2026-12-28T08:01:00.000Z",
+					},
 					time: {
-						arrival: { time: "2026-12-28T07:56:00.000Z" },
-						departure: { time: "2026-12-28T08:01:00.000Z" },
+						arrival: {
+							time: "2026-12-28T07:56:00.000Z",
+						},
+						departure: {
+							time: "2026-12-28T08:01:00.000Z",
+						},
 					},
 					transferTime: 5,
 					travelTime: 5,
@@ -2609,9 +3154,19 @@ export const transitousJourneysParsedRes = {
 							name: "Hauptbahnhof (U, Tram)",
 							id: "de-DELFI_de:09162:6:40",
 							type: "station",
-							position: { lat: 48.14117, lng: 11.560493000000001 },
+							position: {
+								lat: 48.14117,
+								lng: 11.560493000000001,
+							},
 						},
-						time: { departure: { time: "2026-12-28T08:01:00.000Z" } },
+						scheduledTime: {
+							departure: "2026-12-28T08:01:00.000Z",
+						},
+						time: {
+							departure: {
+								time: "2026-12-28T08:01:00.000Z",
+							},
+						},
 						platformData: null,
 					},
 					arrivalData: {
@@ -2619,9 +3174,19 @@ export const transitousJourneysParsedRes = {
 							name: "Marienplatz",
 							id: "de-DELFI_de:09162:2",
 							type: "station",
-							position: { lat: 48.137046999999995, lng: 11.575386000000002 },
+							position: {
+								lat: 48.137046999999995,
+								lng: 11.575386000000002,
+							},
 						},
-						time: { arrival: { time: "2026-12-28T08:05:00.000Z" } },
+						scheduledTime: {
+							arrival: "2026-12-28T08:05:00.000Z",
+						},
+						time: {
+							arrival: {
+								time: "2026-12-28T08:05:00.000Z",
+							},
+						},
 						platformData: null,
 					},
 					duration: 4,
@@ -2630,8 +3195,14 @@ export const transitousJourneysParsedRes = {
 					productName: "S",
 					product: "suburban",
 					lineShape: {
-						background: { type: "fixed", value: "#71bf44" },
-						text: { type: "fixed", value: "#ffffff" },
+						background: {
+							type: "fixed",
+							value: "#71bf44",
+						},
+						text: {
+							type: "fixed",
+							value: "#ffffff",
+						},
 						lineName: "S2",
 						shape: "pill",
 					},
@@ -2641,8 +3212,8 @@ export const transitousJourneysParsedRes = {
 						statuses: [],
 						hints: [],
 						isBikeAllowed: false,
-						isReservationRequired: false,
 						isWheelchairAccessible: false,
+						isReservationRequired: false,
 					},
 					stopovers: [
 						{
@@ -2650,13 +3221,27 @@ export const transitousJourneysParsedRes = {
 								name: "Karlsplatz (Stachus)",
 								id: "de-DELFI_de:09162:1:40:81",
 								type: "station",
-								position: { lat: 48.13937800000001, lng: 11.565710000000001 },
+								position: {
+									lat: 48.13937800000001,
+									lng: 11.565710000000001,
+								},
+							},
+							scheduledTime: {
+								arrival: "2026-12-28T08:03:00.000Z",
+								departure: "2026-12-28T08:03:00.000Z",
 							},
 							time: {
-								arrival: { time: "2026-12-28T08:03:00.000Z" },
-								departure: { time: "2026-12-28T08:03:00.000Z" },
+								arrival: {
+									time: "2026-12-28T08:03:00.000Z",
+								},
+								departure: {
+									time: "2026-12-28T08:03:00.000Z",
+								},
 							},
-							platformData: { platform: "81", platformChanged: false },
+							platformData: {
+								platform: "81",
+								platformChanged: false,
+							},
 						},
 					],
 					polyline: [
@@ -2707,13 +3292,19 @@ export const transitousJourneysParsedRes = {
 						name: "Marienplatz",
 						id: "de-DELFI_de:09162:2",
 						type: "station",
-						position: { lat: 48.137046999999995, lng: 11.575386000000002 },
+						position: {
+							lat: 48.137046999999995,
+							lng: 11.575386000000002,
+						},
 					},
 					destinationLocation: {
 						name: "END",
 						id: '{"type":"location","latitude":48.1372,"longitude":11.5755,"name":"END"}',
 						type: "address",
-						position: { lat: 48.1372, lng: 11.5755 },
+						position: {
+							lat: 48.1372,
+							lng: 11.5755,
+						},
 					},
 					polyline: [
 						[48.137046999999995, 11.575386000000002],
@@ -2735,9 +3326,17 @@ export const transitousJourneysParsedRes = {
 						[48.137209, 11.575504],
 						[48.1372, 11.5755],
 					],
+					scheduledTime: {
+						arrival: "2026-12-28T08:05:00.000Z",
+						departure: "2026-12-28T08:06:00.000Z",
+					},
 					time: {
-						arrival: { time: "2026-12-28T08:05:00.000Z" },
-						departure: { time: "2026-12-28T08:06:00.000Z" },
+						arrival: {
+							time: "2026-12-28T08:05:00.000Z",
+						},
+						departure: {
+							time: "2026-12-28T08:06:00.000Z",
+						},
 					},
 					transferTime: 1,
 					travelTime: 1,
@@ -2749,15 +3348,33 @@ export const transitousJourneysParsedRes = {
 						name: "END",
 						id: '{"type":"location","latitude":48.1372,"longitude":11.5755,"name":"END"}',
 						type: "address",
-						position: { lat: 48.1372, lng: 11.5755 },
+						position: {
+							lat: 48.1372,
+							lng: 11.5755,
+						},
 					},
-					time: { arrival: { time: "2026-12-28T08:06:00.000Z" } },
+					scheduledTime: {
+						arrival: "2026-12-28T08:06:00.000Z",
+					},
+					time: {
+						arrival: {
+							time: "2026-12-28T08:06:00.000Z",
+						},
+					},
 					hidden: false,
 				},
 			],
-			arrivalTime: { time: "2026-12-28T08:06:00.000Z" },
-			departureTime: { time: "2026-12-28T07:05:00.000Z" },
-			ticketData: { currency: "EUR" },
+			scheduledArrivalTime: "2026-12-28T08:06:00.000Z",
+			scheduledDepartureTime: "2026-12-28T07:05:00.000Z",
+			arrivalTime: {
+				time: "2026-12-28T08:06:00.000Z",
+			},
+			departureTime: {
+				time: "2026-12-28T07:05:00.000Z",
+			},
+			ticketData: {
+				currency: "EUR",
+			},
 		},
 	],
 	earlierRef: "EARLIER|1798441200",

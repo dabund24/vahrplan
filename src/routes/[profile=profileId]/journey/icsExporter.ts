@@ -53,7 +53,10 @@ export function journeyToIcs(journeyData: JourneyData, exportOption: "journey" |
 }
 
 function journeyToEvent(journeyData: JourneyData, now: string): [CalendarEvent] | undefined {
-	if (journeyData.departure === undefined || journeyData.arrival === undefined) {
+	if (
+		journeyData.scheduledDepartureTime === undefined ||
+		journeyData.scheduledArrivalTime === undefined
+	) {
 		return undefined;
 	}
 
@@ -64,8 +67,8 @@ function journeyToEvent(journeyData: JourneyData, now: string): [CalendarEvent] 
 			platform:
 				firstBlock.type === "leg" ? formatPlatform(firstBlock.departureData) : undefined,
 			summary: `${journeyData.locations[0].value.name} → ${journeyData.locations.at(-1)?.value.name}`,
-			start: journeyData.departure,
-			end: journeyData.arrival,
+			start: journeyData.scheduledDepartureTime,
+			end: journeyData.scheduledArrivalTime,
 			now,
 			id: journeyData.selectedSubJourneys.map(({ refreshToken }) => refreshToken).join(),
 			description: journeyToPlainText(journeyData, journeyData.url),

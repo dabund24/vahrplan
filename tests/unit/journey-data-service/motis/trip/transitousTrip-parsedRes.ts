@@ -13,6 +13,9 @@ export const transitousTripParsedRes = {
 					lng: 11.725835,
 				},
 			},
+			scheduledTime: {
+				departure: "2026-06-08T12:46:00.000Z",
+			},
 			time: {
 				departure: {
 					time: "2026-06-08T12:46:00.000Z",
@@ -30,6 +33,9 @@ export const transitousTripParsedRes = {
 					lng: 11.671226999999998,
 				},
 			},
+			scheduledTime: {
+				arrival: "2026-06-08T13:17:00.000Z",
+			},
 			time: {
 				arrival: {
 					time: "2026-06-08T13:17:00.000Z",
@@ -45,24 +51,24 @@ export const transitousTripParsedRes = {
 		name: "X660",
 		productName: "X",
 		product: "bus",
-		operator: "ExpressBus",
-		info: {
-			statuses: [],
-			hints: [],
-			isReservationRequired: false,
-			isWheelchairAccessible: false,
-		},
 		lineShape: {
+			lineName: "X660",
 			background: {
 				type: "preset",
 				value: "product",
 			},
-			lineName: "X660",
-			shape: "pill",
 			text: {
 				type: "preset",
 				value: "background",
 			},
+			shape: "pill",
+		},
+		operator: "ExpressBus",
+		info: {
+			statuses: [],
+			hints: [],
+			isWheelchairAccessible: false,
+			isReservationRequired: false,
 		},
 		stopovers: [
 			{
@@ -74,6 +80,10 @@ export const transitousTripParsedRes = {
 						lat: 48.39785,
 						lng: 11.723930999999999,
 					},
+				},
+				scheduledTime: {
+					arrival: "2026-06-08T12:48:00.000Z",
+					departure: "2026-06-08T12:48:00.000Z",
 				},
 				time: {
 					arrival: {
@@ -95,6 +105,10 @@ export const transitousTripParsedRes = {
 						lng: 11.737395999999999,
 					},
 				},
+				scheduledTime: {
+					arrival: "2026-06-08T12:50:00.000Z",
+					departure: "2026-06-08T12:50:00.000Z",
+				},
 				time: {
 					arrival: {
 						time: "2026-06-08T12:50:00.000Z",
@@ -114,6 +128,10 @@ export const transitousTripParsedRes = {
 						lat: 48.39444399999999,
 						lng: 11.742939,
 					},
+				},
+				scheduledTime: {
+					arrival: "2026-06-08T12:54:00.000Z",
+					departure: "2026-06-08T12:54:00.000Z",
 				},
 				time: {
 					arrival: {
@@ -138,6 +156,10 @@ export const transitousTripParsedRes = {
 						lng: 11.736856999999999,
 					},
 				},
+				scheduledTime: {
+					arrival: "2026-06-08T12:58:00.000Z",
+					departure: "2026-06-08T12:58:00.000Z",
+				},
 				time: {
 					arrival: {
 						time: "2026-06-08T12:58:00.000Z",
@@ -161,6 +183,10 @@ export const transitousTripParsedRes = {
 						lng: 11.709396,
 					},
 				},
+				scheduledTime: {
+					arrival: "2026-06-08T13:04:00.000Z",
+					departure: "2026-06-08T13:04:00.000Z",
+				},
 				time: {
 					arrival: {
 						time: "2026-06-08T13:04:00.000Z",
@@ -180,6 +206,10 @@ export const transitousTripParsedRes = {
 						lat: 48.317077999999995,
 						lng: 11.690702,
 					},
+				},
+				scheduledTime: {
+					arrival: "2026-06-08T13:08:00.000Z",
+					departure: "2026-06-08T13:08:00.000Z",
 				},
 				time: {
 					arrival: {
@@ -204,6 +234,10 @@ export const transitousTripParsedRes = {
 						lng: 11.676679,
 					},
 				},
+				scheduledTime: {
+					arrival: "2026-06-08T13:12:00.000Z",
+					departure: "2026-06-08T13:12:00.000Z",
+				},
 				time: {
 					arrival: {
 						time: "2026-06-08T13:12:00.000Z",
@@ -223,6 +257,10 @@ export const transitousTripParsedRes = {
 						lat: 48.27801500000001,
 						lng: 11.672933,
 					},
+				},
+				scheduledTime: {
+					arrival: "2026-06-08T13:13:00.000Z",
+					departure: "2026-06-08T13:13:00.000Z",
 				},
 				time: {
 					arrival: {

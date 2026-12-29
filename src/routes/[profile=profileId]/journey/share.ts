@@ -33,7 +33,7 @@ export async function shareJourney(
 	}
 
 	const tokens = selectedSubJourneys.map((subJourney) => subJourney?.refreshToken ?? "");
-	const journeyDeparture = displayedJourney?.departure ?? new Date(0).toISOString();
+	const journeyDeparture = displayedJourney?.scheduledDepartureTime ?? new Date(0).toISOString();
 
 	const profileConfig = page.data.profileConfig;
 	let url: string | undefined;

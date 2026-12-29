@@ -8,16 +8,25 @@ import { m } from "#lib/paraglide/messages.js";
 export function tripToDisplayedJourney(trip: Trip): DisplayedJourney {
 	const departureTime = trip.leg.departureData.time.departure;
 	const arrivalTime = trip.leg.arrivalData.time.arrival;
+	const scheduledDepartureTime = trip.leg.departureData.scheduledTime.departure;
+	const scheduledArrivalTime = trip.leg.arrivalData.scheduledTime.arrival;
 	return {
-		departure: departureTime?.time,
-		arrival: arrivalTime?.time,
+		departureTime: departureTime?.time,
+		arrivalTime: arrivalTime?.time,
 		blocks: [{ key: trip.leg.blockKey, value: [trip.leg] }],
 		locations: [
 			{ key: 0, value: trip.leg.departureData.location },
 			{ key: 0, value: trip.leg.arrivalData.location },
 		],
 		selectedSubJourneys: [
-			{ blocks: [trip.leg], departureTime, arrivalTime, refreshToken: trip.leg.tripId },
+			{
+				blocks: [trip.leg],
+				departureTime,
+				arrivalTime,
+				scheduledDepartureTime,
+				scheduledArrivalTime,
+				refreshToken: trip.leg.tripId,
+			},
 		],
 		statuses: new Set(),
 	};

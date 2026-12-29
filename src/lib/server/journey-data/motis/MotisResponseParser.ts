@@ -102,13 +102,15 @@ export class MotisResponseParser<
 
 	protected override readonly parseSubJourney = (itinerary: Itinerary): SubJourney => {
 		const blocks = this.parseJourneyBlocks(itinerary);
-		const { arrival, departure } = getFirstAndLastTime(blocks);
+		const { time, scheduledTime } = getFirstAndLastTime(blocks);
 		const ticketData = this.parseTicketData(itinerary);
 		const res = {
 			refreshToken: itinerary.id,
 			blocks,
-			arrivalTime: arrival.arrival ?? { time: new Date(0).toISOString() },
-			departureTime: departure.departure ?? { time: new Date(0).toISOString() },
+			scheduledArrivalTime: scheduledTime.arrival,
+			scheduledDepartureTime: scheduledTime.departure,
+			arrivalTime: time.arrival.arrival ?? { time: new Date(0).toISOString() },
+			departureTime: time.departure.departure ?? { time: new Date(0).toISOString() },
 		};
 		if (this.ticketUrlParser !== undefined && ticketData !== undefined) {
 			ticketData.url ??= this.ticketUrlParser.generateTicketUrl(res);
@@ -134,7 +136,7 @@ export class MotisResponseParser<
 						0,
 						0,
 						this.parseLocationBlock(
-							leg.startTime,
+							{ planned: leg.scheduledStartTime, realtime: leg.startTime },
 							thisBlock.originLocation,
 							"departure",
 						),
@@ -144,7 +146,7 @@ export class MotisResponseParser<
 					// journey ends with walk => location at end
 					blocks.push(
 						this.parseLocationBlock(
-							leg.endTime,
+							{ planned: leg.scheduledEndTime, realtime: leg.endTime },
 							thisBlock.destinationLocation,
 							"arrival",
 						),
@@ -192,7 +194,7 @@ export class MotisResponseParser<
 			departureData: {
 				location: departureLocation,
 				attribute: this.parseTransitAttribute(leg.from),
-				time: this.parseSingleTime(
+				...this.parseSingleTime(
 					{
 						planned: leg.scheduledStartTime,
 						realtime: leg.realTime ? leg.startTime : undefined,
@@ -205,7 +207,7 @@ export class MotisResponseParser<
 			arrivalData: {
 				location: arrivalLocation,
 				attribute: this.parseTransitAttribute(leg.to),
-				time: this.parseSingleTime(
+				...this.parseSingleTime(
 					{
 						planned: leg.scheduledEndTime,
 						realtime: leg.realTime ? leg.endTime : undefined,
@@ -261,13 +263,20 @@ export class MotisResponseParser<
 		undefined;
 
 	protected override readonly parseLocationBlock = (
-		time: string,
+		{ planned, realtime }: { planned: string | undefined; realtime: string },
 		location: ParsedLocation,
 		type: TransitType,
 	): LocationBlock => ({
 		type: "location",
 		location,
-		time: this.parseSingleTime({ planned: time, realtime: undefined, cancelled: false }, type),
+		time: this.parseSingleTime(
+			{ planned: realtime, realtime: undefined, cancelled: false },
+			type,
+		).time,
+		scheduledTime: this.parseSingleTime(
+			{ planned, realtime: undefined, cancelled: false },
+			type,
+		).scheduledTime,
 		hidden: false,
 	});
 
@@ -282,7 +291,7 @@ export class MotisResponseParser<
 			originLocation,
 			destinationLocation,
 			polyline: this.parsePolyline(walk.legGeometry, [originLocation, destinationLocation]),
-			time: this.parseTimePair(
+			...this.parseTimePair(
 				{
 					planned: walk.scheduledStartTime,
 					realtime: walk.realTime ? walk.startTime : undefined,
@@ -413,7 +422,7 @@ export class MotisResponseParser<
 		return {
 			location: this.parseStationStopLocation(stop),
 			attribute: this.parseTransitAttribute(stop),
-			time: this.parseTimePair(
+			...this.parseTimePair(
 				{
 					planned: stop.scheduledArrival,
 					realtime: legHasRealtime ? stop.arrival : undefined,
@@ -432,9 +441,9 @@ export class MotisResponseParser<
 	protected override readonly parseSingleTime = (
 		{ planned, realtime, cancelled }: MotisTimeData,
 		type: TransitType,
-	): ParsedTime => {
+	): Pick<TransitData, "time" | "scheduledTime"> => {
 		if (planned === undefined) {
-			return { [type]: null };
+			return { scheduledTime: {}, time: { [type]: null } };
 		}
 		const delay = realtime !== undefined ? dateDifference(planned, realtime) : undefined;
 
@@ -448,10 +457,15 @@ export class MotisResponseParser<
 		}
 
 		return {
-			[type]: {
-				time: new Date(realtime ?? planned).toISOString(),
-				delay: delay !== undefined ? Math.round(delay) : undefined,
-				status,
+			scheduledTime: {
+				[type]: new Date(planned ?? "").toISOString(),
+			},
+			time: {
+				[type]: {
+					time: new Date(realtime ?? planned ?? "").toISOString(),
+					delay: delay !== undefined ? Math.round(delay) : undefined,
+					status,
+				},
 			},
 		};
 	};
@@ -459,10 +473,20 @@ export class MotisResponseParser<
 	protected override readonly parseTimePair = (
 		arrivalTimeData: MotisTimeData,
 		departureTimeData: MotisTimeData,
-	): ParsedTime => ({
-		...this.parseSingleTime(arrivalTimeData, "arrival"),
-		...this.parseSingleTime(departureTimeData, "departure"),
-	});
+	): Pick<TransitData, "time" | "scheduledTime"> => {
+		const { scheduledTime: scheduledArrivalTime, time: arrivalTime } = this.parseSingleTime(
+			arrivalTimeData,
+			"arrival",
+		);
+		const { scheduledTime: scheduledDepartureTime, time: departureTime } = this.parseSingleTime(
+			departureTimeData,
+			"departure",
+		);
+		return {
+			scheduledTime: { ...scheduledArrivalTime, ...scheduledDepartureTime },
+			time: { ...arrivalTime, ...departureTime },
+		};
+	};
 
 	protected override readonly parsePlatformData = (
 		place: Place,
