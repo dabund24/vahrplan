@@ -182,7 +182,7 @@ const berlinToBerlinFernsehturmExpected = {
 				},
 			},
 			scheduledTime: {
-				arrival: "2025-05-27T19:24:00.000Z",
+				arrival: "2025-05-27T19:23:00.000Z",
 			},
 			time: {
 				arrival: {
@@ -192,7 +192,7 @@ const berlinToBerlinFernsehturmExpected = {
 			hidden: false,
 		},
 	],
-	scheduledArrivalTime: "2025-05-27T19:24:00.000Z",
+	scheduledArrivalTime: "2025-05-27T19:23:00.000Z",
 	scheduledDepartureTime: "2025-05-27T19:14:00.000Z",
 	arrivalTime: {
 		time: "2025-05-27T19:24:00.000Z",

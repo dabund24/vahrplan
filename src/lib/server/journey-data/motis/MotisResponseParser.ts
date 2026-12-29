@@ -136,7 +136,7 @@ export class MotisResponseParser<
 						0,
 						0,
 						this.parseLocationBlock(
-							leg.startTime,
+							{ planned: leg.scheduledStartTime, realtime: leg.startTime },
 							thisBlock.originLocation,
 							"departure",
 						),
@@ -146,7 +146,7 @@ export class MotisResponseParser<
 					// journey ends with walk => location at end
 					blocks.push(
 						this.parseLocationBlock(
-							leg.endTime,
+							{ planned: leg.scheduledEndTime, realtime: leg.endTime },
 							thisBlock.destinationLocation,
 							"arrival",
 						),
@@ -263,13 +263,20 @@ export class MotisResponseParser<
 		undefined;
 
 	protected override readonly parseLocationBlock = (
-		time: string,
+		{ planned, realtime }: { planned: string | undefined; realtime: string },
 		location: ParsedLocation,
 		type: TransitType,
 	): LocationBlock => ({
 		type: "location",
 		location,
-		...this.parseSingleTime({ planned: time, realtime: undefined, cancelled: false }, type),
+		time: this.parseSingleTime(
+			{ planned: realtime, realtime: undefined, cancelled: false },
+			type,
+		).time,
+		scheduledTime: this.parseSingleTime(
+			{ planned, realtime: undefined, cancelled: false },
+			type,
+		).scheduledTime,
 		hidden: false,
 	});
 

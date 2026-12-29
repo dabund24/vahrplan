@@ -116,7 +116,7 @@ export class FptfResponseParser<
 				if (i === 0) {
 					// journey starts with walk => location at beginning
 					const locationBlock = this.parseLocationBlock(
-						leg.departure,
+						{ time: leg.departure, timePlanned: leg.plannedDeparture },
 						thisBlock.originLocation,
 						"departure",
 					);
@@ -124,7 +124,7 @@ export class FptfResponseParser<
 				} else if (nextLeg === undefined) {
 					// journey ends with walk => location at end
 					const locationBlock = this.parseLocationBlock(
-						leg.arrival,
+						{ time: leg.arrival, timePlanned: leg.plannedArrival },
 						thisBlock.destinationLocation,
 						"arrival",
 					);
@@ -253,13 +253,17 @@ export class FptfResponseParser<
 	};
 
 	protected override readonly parseLocationBlock = (
-		time: string | undefined,
+		{ time, timePlanned }: Pick<HafasTimeData, "time" | "timePlanned">,
 		location: ParsedLocation,
 		type: TransitType,
 	): LocationBlock => ({
 		type: "location",
 		location,
-		...this.parseSingleTime({ time, timePlanned: time, delay: undefined }, type),
+		time: this.parseSingleTime({ time, timePlanned: time, delay: undefined }, type).time,
+		scheduledTime: this.parseSingleTime(
+			{ time: timePlanned, timePlanned, delay: undefined },
+			type,
+		).scheduledTime,
 		hidden: false,
 	});
 
