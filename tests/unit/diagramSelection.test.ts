@@ -4,7 +4,9 @@ import {
 	decodeSelection,
 	encodeSelection,
 	findSelectedRow,
+	mergeSelections,
 	selectionFromSession,
+	splitSelections,
 	subJourneyToSelection,
 	type SelectedLegKey,
 	type SubJourneySelection,
@@ -110,5 +112,64 @@ describe("matching", () => {
 		expect(selectionFromSession(diagramData, [-1, -1])).toEqual([]);
 		expect(selectionFromSession(diagramData, [1, -1])).toEqual([[iceKey, busKey], null]);
 		expect(selectionFromSession(diagramData, [2, 3])).toEqual([[], [iceKey]]);
+	});
+});
+
+describe("adding and removing vias", () => {
+	const a: SelectedLegKey = { scheduledDeparture: "1", name: "A", scheduledArrival: "2" };
+	const b: SelectedLegKey = { scheduledDeparture: "3", name: "B", scheduledArrival: "4" };
+	const c: SelectedLegKey = { scheduledDeparture: "5", name: "C", scheduledArrival: "6" };
+	const d: SelectedLegKey = { scheduledDeparture: "7", name: "D", scheduledArrival: "8" };
+
+	test("splitSelections splits the selection of the column at the passed leg", () => {
+		expect(splitSelections([[a, b, c], [d]], 0, 1)).toEqual([[a], [b, c], [d]]);
+		expect(splitSelections([[a, b, c], [d]], 0, 2)).toEqual([[a, b], [c], [d]]);
+		expect(splitSelections([[d], [a, b]], 1, 1)).toEqual([[d], [a], [b]]);
+	});
+
+	test("splitSelections unselects both parts if the selection can't be split", () => {
+		expect(splitSelections([[a, b], [d]], 0, -1)).toEqual([null, null, [d]]);
+		expect(splitSelections([[a, b], [d]], 0, 0)).toEqual([null, null, [d]]);
+		expect(splitSelections([[a, b], [d]], 0, 2)).toEqual([null, null, [d]]);
+		expect(splitSelections([null, [d]], 0, 1)).toEqual([null, null, [d]]);
+	});
+
+	test("splitSelections keeps an empty selection", () => {
+		expect(splitSelections([], 0, 1)).toEqual([]);
+	});
+
+	test("mergeSelections concatenates the selections around the location", () => {
+		expect(mergeSelections([[a], [b, c], [d]], 1, false)).toEqual([[a, b, c], [d]]);
+		expect(mergeSelections([[a], [b], [c, d]], 2, false)).toEqual([[a], [b, c, d]]);
+		expect(mergeSelections([[a], [], [d]], 1, false)).toEqual([[a], [d]]);
+	});
+
+	test("mergeSelections merges a leg passing the location", () => {
+		const firstPart = { scheduledDeparture: "1", name: "ICE", scheduledArrival: "2" };
+		const secondPart = { scheduledDeparture: "3", name: "ICE", scheduledArrival: "4" };
+		expect(
+			mergeSelections(
+				[
+					[a, firstPart],
+					[secondPart, d],
+				],
+				1,
+				true,
+			),
+		).toEqual([[a, { scheduledDeparture: "1", name: "ICE", scheduledArrival: "4" }, d]]);
+	});
+
+	test("mergeSelections unselects the merged column if a part is unselected", () => {
+		expect(mergeSelections([[a], null, [d]], 1, false)).toEqual([null, [d]]);
+		expect(mergeSelections([null, [b], [d]], 1, false)).toEqual([null, [d]]);
+	});
+
+	test("mergeSelections drops the first or last column when removing start or destination", () => {
+		expect(mergeSelections([[a], [b], [c]], 0, false)).toEqual([[b], [c]]);
+		expect(mergeSelections([[a], [b], [c]], 3, false)).toEqual([[a], [b]]);
+	});
+
+	test("mergeSelections keeps an empty selection", () => {
+		expect(mergeSelections([], 1, false)).toEqual([]);
 	});
 });

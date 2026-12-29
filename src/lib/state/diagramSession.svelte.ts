@@ -20,7 +20,12 @@ import {
 	type DisplayedJourney,
 	type SelectedData,
 } from "#lib/state/diagramSessionUtils.ts";
-import { selectionFromSession, type SubJourneySelection } from "#lib/diagramSelection.ts";
+import {
+	mergeSelections,
+	selectionFromSession,
+	splitSelections,
+	type SubJourneySelection,
+} from "#lib/diagramSelection.ts";
 
 export type { DiagramData, DisplayedFormData, DisplayedJourney, SelectedData };
 
@@ -288,9 +293,11 @@ export async function refreshSelectedJourney(): Promise<void> {
 /**
  * invokes {@linkcode searchDiagram} with the displayed locations updated according to the passed callback
  * @param updateLocationsFn
+ * @param selections the sub-journeys to select in the new diagram, if they can be found
  */
 export function updateDisplayedLocations(
 	updateLocationsFn: (formData: DisplayedFormData) => DisplayedFormData["locations"],
+	selections: SubJourneySelection[] = [],
 ): void {
 	const { formData } = session;
 	if (formData === undefined) {
@@ -307,26 +314,43 @@ export function updateDisplayedLocations(
 		return;
 	}
 
-	void searchDiagram({ ...formData, locations });
+	void searchDiagram({ ...formData, locations }, { selections });
 }
 
 /**
- * calls {@linkcode searchDiagram} with the passed location added to the displayed locations at the passed index
+ * calls {@linkcode searchDiagram} with the passed location added to the displayed locations at the passed index.
  */
 export function addDisplayedLocation(location: ParsedLocation, index: number): void {
-	updateDisplayedLocations(({ locations }) => [
-		...locations.slice(0, index),
-		{ value: location, key: Math.random() },
-		...locations.slice(index),
-	]);
+	const columnIndex = index - 1;
+	const splitSubJourney = displayedJourney.selectedSubJourneys[columnIndex];
+	const legIndex =
+		splitSubJourney?.blocks
+			.filter((block) => block.type === "leg")
+			.findIndex((leg, i) => i > 0 && leg.departureData.location.id === location.id) ?? -1;
+
+	updateDisplayedLocations(
+		({ locations }) => [
+			...locations.slice(0, index),
+			{ value: location, key: Math.random() },
+			...locations.slice(index),
+		],
+		splitSelections(selectionKeys, columnIndex, legIndex),
+	);
 }
 
 /**
- * calls {@linkcode searchDiagram} with the location at the passed index removed from the displayed locations
+ * calls {@linkcode searchDiagram} with the location at the passed index removed from the displayed locations.
  */
 export function removeDisplayedLocation(index: number): void {
-	updateDisplayedLocations(({ locations }) => [
-		...locations.slice(0, index),
-		...locations.slice(index + 1),
-	]);
+	const arrivingLeg = displayedJourney.selectedSubJourneys[index - 1]?.blocks.at(-1);
+	const departingLeg = displayedJourney.selectedSubJourneys[index]?.blocks.at(0);
+	const isStopover =
+		arrivingLeg?.type === "leg" &&
+		departingLeg?.type === "leg" &&
+		arrivingLeg.blockKey === departingLeg.blockKey;
+
+	updateDisplayedLocations(
+		({ locations }) => [...locations.slice(0, index), ...locations.slice(index + 1)],
+		mergeSelections(selectionKeys, index, isStopover),
+	);
 }
