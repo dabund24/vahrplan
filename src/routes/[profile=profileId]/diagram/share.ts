@@ -1,5 +1,5 @@
 import type { KeylessDatabaseEntry } from "#lib/types.ts";
-import type { DisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
+import { getSelectionKeys, type DisplayedFormData } from "#lib/state/diagramSession.svelte.ts";
 import { toast } from "#lib/state/toastStore.ts";
 import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { page } from "$app/state";
@@ -25,10 +25,13 @@ export async function shareDiagram(
 	}
 
 	const diagramApiClient = apiClient("GET", "diagram");
-	urlHref ??= diagramApiClient.formatNonApiUrl(diagramApiClient.formDataToRequestData(formData), {
-		profileConfig: page.data.profileConfig,
-		origin: location.origin,
-	}).href;
+	urlHref ??= diagramApiClient.formatNonApiUrl(
+		diagramApiClient.formDataToRequestData(formData, getSelectionKeys()),
+		{
+			profileConfig: page.data.profileConfig,
+			origin: location.origin,
+		},
+	).href;
 
 	urlHref = deLocalizeHref(urlHref);
 
@@ -41,7 +44,10 @@ export async function shareDiagram(
  */
 async function generateDiagramShortUrl(formData: DisplayedFormData): Promise<URL | undefined> {
 	const profileConfig = page.data.profileConfig;
-	const diagramRequestData = apiClient("GET", "diagram").formDataToRequestData(formData);
+	const diagramRequestData = apiClient("GET", "diagram").formDataToRequestData(
+		formData,
+		getSelectionKeys(),
+	);
 
 	const keylessDatabaseEntry: KeylessDatabaseEntry<typeof diagramRequestData> = {
 		type: "journeys",

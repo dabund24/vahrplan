@@ -5,6 +5,7 @@
 		getDisplayedFormData,
 		getSelectedData,
 		getDisplayedJourney,
+		getSelectionKeys,
 	} from "#lib/state/diagramSession.svelte.ts";
 	import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 	import type { Route } from "#lib/components/navbar/util.ts";
@@ -13,6 +14,7 @@
 	const displayedFormData = $derived(getDisplayedFormData());
 	const selectedData = $derived(getSelectedData());
 	const displayedJourney = $derived(getDisplayedJourney());
+	const selectionKeys = $derived(getSelectionKeys());
 
 	const diagramApiClient = apiClient("GET", "diagram");
 	const journeyApiClient = apiClient("GET", "journey");
@@ -21,7 +23,7 @@
 		if (!browser || displayedFormData === undefined) {
 			return undefined;
 		}
-		const reqData = diagramApiClient.formDataToRequestData(displayedFormData);
+		const reqData = diagramApiClient.formDataToRequestData(displayedFormData, selectionKeys);
 		return diagramApiClient.formatNonApiHref(reqData, {
 			profileConfig: displayedFormData.profileConfig,
 		});
