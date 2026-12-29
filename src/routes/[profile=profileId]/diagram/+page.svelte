@@ -20,8 +20,11 @@
 		getDisplayedFormData,
 		getDisplayedJourney,
 		getSelectedData,
+		getSelectionKeys,
 		searchDiagram,
 	} from "#lib/state/diagramSession.svelte.ts";
+	import { goto } from "$app/navigation";
+	import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 	import ScrollButton from "./ScrollButton.svelte";
 	import SvgDiagram from "./SvgDiagram.svelte";
 	import IconTimeAxes from "#lib/components/icons/IconTimeAxes.svelte";
@@ -36,6 +39,7 @@
 	const displayedJourney = $derived(getDisplayedJourney());
 	const selectedData = $derived(getSelectedData());
 	const diagramData = $derived(getDiagramData());
+	const selectionKeys = $derived(getSelectionKeys());
 
 	let { pageTitle, pageDescription } = $derived.by(() => {
 		const { scheduledDepartureTime, locations } = displayedJourney;
@@ -79,7 +83,31 @@
 		const loadedFormData = page.data.formData;
 		if (browser && loadedFormData !== undefined) {
 			// the url points to a diagram that is not displayed yet => display it
-			untrack(() => void searchDiagram(loadedFormData, { replaceUrl: true }));
+			untrack(() => {
+				const selections = page.state.diagramSelections ?? page.data.selections;
+				void searchDiagram(loadedFormData, { replaceUrl: true, selections });
+			});
+		}
+	});
+
+	const diagramApiClient = apiClient("GET", "diagram");
+
+	// handle selection changes
+	$effect(() => {
+		// keep the selection in the url
+		if (!browser || diagramData === undefined || displayedFormData === undefined) {
+			return;
+		}
+		const href = diagramApiClient.formatNonApiHref(
+			diagramApiClient.formDataToRequestData(displayedFormData, selectionKeys),
+			{ profileConfig: displayedFormData.profileConfig },
+		);
+		if (href !== `${location.pathname}${location.search}`) {
+			untrack(() => {
+				const state = { ...page.state, diagramSelections: selectionKeys };
+				// eslint-disable-next-line svelte/no-navigation-without-resolve
+				void goto(href, { replace: true, shallow: true, state });
+			});
 		}
 	});
 
