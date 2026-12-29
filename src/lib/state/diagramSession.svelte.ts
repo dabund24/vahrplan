@@ -20,6 +20,7 @@ import {
 	type DisplayedJourney,
 	type SelectedData,
 } from "#lib/state/diagramSessionUtils.ts";
+import { selectionFromSession, type SubJourneySelection } from "#lib/diagramSelection.ts";
 
 export type { DiagramData, DisplayedFormData, DisplayedJourney, SelectedData };
 
@@ -46,6 +47,9 @@ let session: DiagramSession = $state.raw({
 });
 
 const selectedData: SelectedData = $derived(computeSelectedData(session.selection));
+const selectionKeys: SubJourneySelection[] = $derived(
+	selectionFromSession(session.diagramData, session.selection),
+);
 const displayedJourney: DisplayedJourney = $derived(
 	computeDisplayedJourney(session.formData, session.diagramData, session.selection),
 );
@@ -98,6 +102,17 @@ export function getSelectedData(): SelectedData {
 	return browser ? selectedData : computeSelectedData(getServerSession()?.selection ?? []);
 }
 
+/**
+ * @returns for each column the legs of the selected sub-journey, or an empty array if nothing is selected
+ */
+export function getSelectionKeys(): SubJourneySelection[] {
+	if (browser) {
+		return selectionKeys;
+	}
+	const serverSession = getServerSession();
+	return selectionFromSession(serverSession?.diagramData, serverSession?.selection ?? []);
+}
+
 export function getDisplayedJourney(): DisplayedJourney {
 	if (browser) {
 		return displayedJourney;
@@ -127,15 +142,20 @@ function startNewSession(
 
 /**
  * - shows the passed form data, with nothing selected and the diagram loading
- * - fetches the diagram for it
+ * - fetches the diagram for it and selects the sub-journeys matching `selections`
  * - navigates to the url corresponding to the form data if the current url is different
  * @param formData
- * @param options `replaceUrl`: replace the current history entry instead of pushing a new one
+ * @param options
+ * - `replaceUrl`: replace the current history entry instead of pushing a new one
+ * - `selections`: the sub-journeys to select once the diagram has loaded
  * @returns a promise that resolves once the diagram has loaded
  */
 export async function searchDiagram(
 	formData: DisplayedFormData,
-	{ replaceUrl = false }: { replaceUrl?: boolean } = {},
+	{
+		replaceUrl = false,
+		selections = [],
+	}: { replaceUrl?: boolean; selections?: SubJourneySelection[] } = {},
 ): Promise<void> {
 	const diagramApiClient = apiClient("GET", "diagram");
 	const columnCount = formData.locations.length - 1;
@@ -145,7 +165,7 @@ export async function searchDiagram(
 		Array.from({ length: columnCount }, () => -1),
 	);
 
-	const requestData = diagramApiClient.formDataToRequestData(formData);
+	const requestData = diagramApiClient.formDataToRequestData(formData, selections);
 	const diagramRequest = diagramApiClient.request(requestData);
 
 	const diagramHref = diagramApiClient.formatNonApiHref(requestData, {
@@ -160,10 +180,12 @@ export async function searchDiagram(
 	if (session.generation !== generation) {
 		return;
 	}
-	session = {
-		...session,
-		diagramData: result.isError ? getEmptyDiagramData(columnCount) : result.content,
-	};
+	if (result.isError) {
+		session = { ...session, diagramData: getEmptyDiagramData(columnCount) };
+		return;
+	}
+	const { selection, ...diagramData } = result.content;
+	session = { ...session, diagramData, selection };
 }
 
 /**
