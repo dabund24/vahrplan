@@ -6,6 +6,7 @@
 		getDisplayedFormData,
 		getDisplayedJourney,
 		getSelectedData,
+		getSelectionKeys,
 		provideJourney,
 		showJourney,
 	} from "#lib/state/diagramSession.svelte.ts";
@@ -27,6 +28,7 @@
 	const displayedFormData = $derived(getDisplayedFormData());
 	const displayedJourney = $derived(getDisplayedJourney());
 	const selectedData = $derived(getSelectedData());
+	const selectionKeys = $derived(getSelectionKeys());
 
 	$effect.pre(() => {
 		const { formData, diagramData } = page.data;
@@ -64,7 +66,7 @@
 		}
 
 		return diagramApiClient.formatNonApiHref(
-			diagramApiClient.formDataToRequestData(displayedFormData),
+			diagramApiClient.formDataToRequestData(displayedFormData, selectionKeys),
 			{ profileConfig: page.data.profileConfig },
 		);
 	});

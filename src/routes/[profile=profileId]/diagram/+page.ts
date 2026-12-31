@@ -11,18 +11,21 @@ import { m } from "#lib/paraglide/messages.js";
 
 const diagramApiClient = apiClient("GET", "diagram");
 
+type DiagramRequestData = Parameters<GetDiagramApiClient["formatNonApiUrl"]>[0];
+
 export const load: PageLoad = async ({ url, fetch, parent }) => {
 	if (url.searchParams.size === 0) {
 		redirect(303, "/");
 	}
 	const { profileConfig, lang } = await parent();
 
-	if (browser && formDataMatchesUrl(url, getDisplayedFormData(), { profileConfig })) {
-		// no need to re-fetch the diagram, displayed diagram is already correct
-		return { formData: undefined };
+	const { reqContent } = diagramApiClient.parseNonApiUrl(url, { profileConfig });
+
+	if (browser && formDataMatchesRequest(reqContent, getDisplayedFormData(), { profileConfig })) {
+		// no need to re-fetch the diagram, displayed diagram is already correct.
+		return { formData: undefined, selections: undefined };
 	}
 
-	const { reqContent } = diagramApiClient.parseNonApiUrl(url, { profileConfig });
 	const formData = await diagramRequestDataToFormData(reqContent, {
 		fetchFn: fetch,
 		lang,
@@ -30,17 +33,18 @@ export const load: PageLoad = async ({ url, fetch, parent }) => {
 	});
 	return {
 		formData,
+		selections: reqContent.selections,
 	};
 };
 
 /**
- * checks if the passed form data matches the passed url
- * @param url
+ * checks if the passed form data describes the same search as the passed request, ignoring selections
+ * @param reqContent
  * @param formData
  * @param ctx
  */
-function formDataMatchesUrl(
-	url: URL,
+function formDataMatchesRequest(
+	reqContent: DiagramRequestData,
 	formData: DisplayedFormData | undefined,
 	ctx: Pick<Ctx, "profileConfig">,
 ): boolean {
@@ -48,20 +52,14 @@ function formDataMatchesUrl(
 		return false;
 	}
 
-	const currentDiagramData: Parameters<(typeof diagramApiClient)["formatNonApiUrl"]>[0] = {
-		stops: formData.locations.map((l) => l.value.id),
-		timeData: formData.timeData,
-		filters: formData.filters,
-	};
-
 	return (
-		diagramApiClient.formatNonApiHref(currentDiagramData, ctx) ===
-		`${url.pathname}${url.search}`
+		diagramApiClient.formatNonApiHref(diagramApiClient.formDataToRequestData(formData), ctx) ===
+		diagramApiClient.formatNonApiHref({ ...reqContent, selections: [] }, ctx)
 	);
 }
 
 async function diagramRequestDataToFormData(
-	diagramRequestData: Parameters<GetDiagramApiClient["formatNonApiUrl"]>[0],
+	diagramRequestData: DiagramRequestData,
 	serverRequestData: ServerRequestData,
 ): Promise<DisplayedFormData> {
 	const locationApiClient = apiClient("GET", "location/[locationId]");

@@ -5,6 +5,7 @@ import type { DisplayedFormData, DiagramData } from "#lib/state/diagramSession.s
 import { type VahrplanError } from "#lib/VahrplanError.ts";
 import type { ProfileConfig } from "#lib/server/profiles/profile.ts";
 import type { Locale } from "#lib/paraglide/runtime.js";
+import type { SubJourneySelection } from "#lib/diagramSelection.ts";
 
 /**
  * can be used for modals showing trip info. suffix is id of block
@@ -38,6 +39,7 @@ declare global {
 			showSaveJourneyToCalendarModal?: boolean;
 			showTicketModal?: boolean;
 			showPrivacyStoreModal?: boolean;
+			diagramSelections?: SubJourneySelection[];
 		}
 		// interface Platform {}
 	}

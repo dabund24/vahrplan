@@ -20,6 +20,12 @@ import {
 	type DisplayedJourney,
 	type SelectedData,
 } from "#lib/state/diagramSessionUtils.ts";
+import {
+	mergeSelections,
+	selectionFromSession,
+	splitSelections,
+	type SubJourneySelection,
+} from "#lib/diagramSelection.ts";
 
 export type { DiagramData, DisplayedFormData, DisplayedJourney, SelectedData };
 
@@ -46,6 +52,9 @@ let session: DiagramSession = $state.raw({
 });
 
 const selectedData: SelectedData = $derived(computeSelectedData(session.selection));
+const selectionKeys: SubJourneySelection[] = $derived(
+	selectionFromSession(session.diagramData, session.selection),
+);
 const displayedJourney: DisplayedJourney = $derived(
 	computeDisplayedJourney(session.formData, session.diagramData, session.selection),
 );
@@ -98,6 +107,17 @@ export function getSelectedData(): SelectedData {
 	return browser ? selectedData : computeSelectedData(getServerSession()?.selection ?? []);
 }
 
+/**
+ * @returns for each column the legs of the selected sub-journey, or an empty array if nothing is selected
+ */
+export function getSelectionKeys(): SubJourneySelection[] {
+	if (browser) {
+		return selectionKeys;
+	}
+	const serverSession = getServerSession();
+	return selectionFromSession(serverSession?.diagramData, serverSession?.selection ?? []);
+}
+
 export function getDisplayedJourney(): DisplayedJourney {
 	if (browser) {
 		return displayedJourney;
@@ -127,15 +147,20 @@ function startNewSession(
 
 /**
  * - shows the passed form data, with nothing selected and the diagram loading
- * - fetches the diagram for it
+ * - fetches the diagram for it and selects the sub-journeys matching `selections`
  * - navigates to the url corresponding to the form data if the current url is different
  * @param formData
- * @param options `replaceUrl`: replace the current history entry instead of pushing a new one
+ * @param options
+ * - `replaceUrl`: replace the current history entry instead of pushing a new one
+ * - `selections`: the sub-journeys to select once the diagram has loaded
  * @returns a promise that resolves once the diagram has loaded
  */
 export async function searchDiagram(
 	formData: DisplayedFormData,
-	{ replaceUrl = false }: { replaceUrl?: boolean } = {},
+	{
+		replaceUrl = false,
+		selections = [],
+	}: { replaceUrl?: boolean; selections?: SubJourneySelection[] } = {},
 ): Promise<void> {
 	const diagramApiClient = apiClient("GET", "diagram");
 	const columnCount = formData.locations.length - 1;
@@ -145,7 +170,7 @@ export async function searchDiagram(
 		Array.from({ length: columnCount }, () => -1),
 	);
 
-	const requestData = diagramApiClient.formDataToRequestData(formData);
+	const requestData = diagramApiClient.formDataToRequestData(formData, selections);
 	const diagramRequest = diagramApiClient.request(requestData);
 
 	const diagramHref = diagramApiClient.formatNonApiHref(requestData, {
@@ -160,10 +185,12 @@ export async function searchDiagram(
 	if (session.generation !== generation) {
 		return;
 	}
-	session = {
-		...session,
-		diagramData: result.isError ? getEmptyDiagramData(columnCount) : result.content,
-	};
+	if (result.isError) {
+		session = { ...session, diagramData: getEmptyDiagramData(columnCount) };
+		return;
+	}
+	const { selection, ...diagramData } = result.content;
+	session = { ...session, diagramData, selection };
 }
 
 /**
@@ -266,9 +293,11 @@ export async function refreshSelectedJourney(): Promise<void> {
 /**
  * invokes {@linkcode searchDiagram} with the displayed locations updated according to the passed callback
  * @param updateLocationsFn
+ * @param selections the sub-journeys to select in the new diagram, if they can be found
  */
 export function updateDisplayedLocations(
 	updateLocationsFn: (formData: DisplayedFormData) => DisplayedFormData["locations"],
+	selections: SubJourneySelection[] = [],
 ): void {
 	const { formData } = session;
 	if (formData === undefined) {
@@ -285,26 +314,43 @@ export function updateDisplayedLocations(
 		return;
 	}
 
-	void searchDiagram({ ...formData, locations });
+	void searchDiagram({ ...formData, locations }, { selections });
 }
 
 /**
- * calls {@linkcode searchDiagram} with the passed location added to the displayed locations at the passed index
+ * calls {@linkcode searchDiagram} with the passed location added to the displayed locations at the passed index.
  */
 export function addDisplayedLocation(location: ParsedLocation, index: number): void {
-	updateDisplayedLocations(({ locations }) => [
-		...locations.slice(0, index),
-		{ value: location, key: Math.random() },
-		...locations.slice(index),
-	]);
+	const columnIndex = index - 1;
+	const splitSubJourney = displayedJourney.selectedSubJourneys[columnIndex];
+	const legIndex =
+		splitSubJourney?.blocks
+			.filter((block) => block.type === "leg")
+			.findIndex((leg, i) => i > 0 && leg.departureData.location.id === location.id) ?? -1;
+
+	updateDisplayedLocations(
+		({ locations }) => [
+			...locations.slice(0, index),
+			{ value: location, key: Math.random() },
+			...locations.slice(index),
+		],
+		splitSelections(selectionKeys, columnIndex, legIndex),
+	);
 }
 
 /**
- * calls {@linkcode searchDiagram} with the location at the passed index removed from the displayed locations
+ * calls {@linkcode searchDiagram} with the location at the passed index removed from the displayed locations.
  */
 export function removeDisplayedLocation(index: number): void {
-	updateDisplayedLocations(({ locations }) => [
-		...locations.slice(0, index),
-		...locations.slice(index + 1),
-	]);
+	const arrivingLeg = displayedJourney.selectedSubJourneys[index - 1]?.blocks.at(-1);
+	const departingLeg = displayedJourney.selectedSubJourneys[index]?.blocks.at(0);
+	const isStopover =
+		arrivingLeg?.type === "leg" &&
+		departingLeg?.type === "leg" &&
+		arrivingLeg.blockKey === departingLeg.blockKey;
+
+	updateDisplayedLocations(
+		({ locations }) => [...locations.slice(0, index), ...locations.slice(index + 1)],
+		mergeSelections(selectionKeys, index, isStopover),
+	);
 }

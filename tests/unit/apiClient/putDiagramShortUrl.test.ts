@@ -37,6 +37,7 @@ const input: Parameters<(typeof client)["request"]>[0] = {
 				maxTransfers: 4,
 			},
 		},
+		selections: [null, [{ scheduledDeparture: "a", name: "b", scheduledArrival: "c" }]],
 	},
 	expirationDate: 69420,
 };
