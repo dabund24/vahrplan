@@ -39,6 +39,8 @@ declare global {
 			showSaveJourneyToCalendarModal?: boolean;
 			showTicketModal?: boolean;
 			showPrivacyStoreModal?: boolean;
+			showDiagramTab?: number;
+			showJourneyTab?: number;
 			diagramSelections?: SubJourneySelection[];
 		}
 		// interface Platform {}
