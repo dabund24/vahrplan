@@ -63,6 +63,7 @@
 	"error_invalid_connection_count": "Invalid number of stops",
 	"error_invalid_time": "Invalid time",
 	"error_no_connections_found_from_m_to_n": "Could not find connections from stop {m} to stop {n}",
+	"error_bookmarked_station_unavailable": "The saved stop “{stop}” is no longer available. Please select it again from the suggestions.",
 	"error_link_invalid": "Your link is either erroneous or no longer valid",
 	"error_less_than_2_stops_specified": "Specified less than 2 stops",
 

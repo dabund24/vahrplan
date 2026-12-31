@@ -43,7 +43,7 @@
 		);
 		const filteredApiSuggestions = await apiSuggestions.then((unfilteredSuggestions) =>
 			unfilteredSuggestions.filter((suggestion) =>
-				bookmarkSuggestions.every((s) => s.name !== suggestion.name),
+				bookmarkSuggestions.every((s) => s.id !== suggestion.id),
 			),
 		);
 		return [...bookmarkSuggestions, ...filteredApiSuggestions];
@@ -179,6 +179,15 @@
 					isInputBlurredBySelection = false;
 					isFocused = true;
 					isSuggestionsHidden = false;
+					// A failed search may have refreshed the cached suggestions for this stop.
+					if (
+						page.data.profileConfig.id === "transitous" &&
+						selectedLocation?.type === "station" &&
+						selectedLocation.name === inputText &&
+						bookmarkedLocations.some((s) => s.id === selectedLocation?.id)
+					) {
+						apiSuggestions = getApiSuggestionsFromInput(inputText.trim());
+					}
 				}}
 				role="combobox"
 				aria-label={m.stop_n({ n: stationInputId + 1 })}

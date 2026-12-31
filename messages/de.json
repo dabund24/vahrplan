@@ -63,6 +63,7 @@
 	"error_invalid_connection_count": "Ungültige Anzahl an Zwischenstationen",
 	"error_invalid_time": "Ungültige Zeitangabe",
 	"error_no_connections_found_from_m_to_n": "Keine Verbindungen von {m}. zu {n}. Stopp gefunden",
+	"error_bookmarked_station_unavailable": "Der gespeicherte Halt „{stop}“ ist nicht mehr verfügbar. Bitte wähle ihn erneut aus den Vorschlägen aus.",
 	"error_link_invalid": "Der angegebene Link ist fehlerhaft oder nicht mehr gültig.",
 	"error_less_than_2_stops_specified": "Weniger als 2 Stopps angegeben",
 

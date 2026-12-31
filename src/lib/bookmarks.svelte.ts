@@ -12,6 +12,9 @@ import type { ProfileConfig } from "#lib/server/profiles/profile.ts";
 import { m } from "./paraglide/messages.js";
 import { deLocalizeUrl } from "#lib/paraglide/runtime.js";
 import type { LocalizedString } from "@inlang/paraglide-js";
+import { VahrplanError } from "#lib/VahrplanError.ts";
+import { type VahrplanResult, VahrplanSuccess } from "#lib/VahrplanResult.ts";
+import { SvelteMap } from "svelte/reactivity";
 
 export type BookmarkType = "diagram" | "journey" | "location" | "profile";
 
@@ -243,6 +246,83 @@ export const bookmarkToString: {
  */
 export function getBookmarks<T extends BookmarkType>(type: T): Bookmarks[T] {
 	return bookmarks[type];
+}
+
+/**
+ * Transitous stop IDs can change when a feed is updated. Only look for a replacement
+ * if the ID itself is gone, and bypass the year-long cache on both location endpoints.
+ */
+export async function findStationReplacements({
+	locations,
+	profileConfig,
+}: DisplayedFormData): Promise<VahrplanResult<Map<string, ParsedLocation>>> {
+	const replacements = new SvelteMap<string, ParsedLocation>();
+	const stops = bookmarks.location.filter(
+		(bookmark) =>
+			bookmark.profile === profileConfig.id &&
+			bookmark.type === "station" &&
+			bookmark.position &&
+			locations.some(({ value }) => value.type === "station" && value.id === bookmark.id),
+	);
+	const ctx = { profileConfig, lang: profileConfig.lang };
+	const options = { cache: "reload", silent: true } as const;
+	const locationClient = apiClient("GET", "location/[locationId]");
+	const suggestionsClient = apiClient("GET", "locations/[name]");
+	const lookups = await Promise.all(
+		stops.map((stop) => locationClient.request(stop.id, ctx, options)),
+	);
+	for (const [index, current] of lookups.entries()) {
+		if (!current.isError) {
+			continue;
+		}
+		if (current.type !== "HAFAS_NOT_FOUND") {
+			return current;
+		}
+
+		const stop = stops[index];
+		const suggestions = await suggestionsClient.request(stop.name, ctx, options);
+		if (suggestions.isError) {
+			return suggestions;
+		}
+		const matches = suggestions.content.filter(
+			(candidate) =>
+				candidate.type === "station" &&
+				candidate.name === stop.name &&
+				candidate.position.lat === stop.position.lat &&
+				candidate.position.lng === stop.position.lng,
+		);
+		if (matches.length !== 1 || matches[0].id === stop.id) {
+			return VahrplanError.withMessage(
+				"NOT_FOUND",
+				m.error_bookmarked_station_unavailable({ stop: stop.name }),
+			);
+		}
+		replacements.set(stop.id, matches[0]);
+	}
+	return new VahrplanSuccess(replacements);
+}
+
+/** Commit only replacements that worked, respecting bookmarks removed during the search. */
+export function replaceStationBookmarks(
+	profile: ProfileId,
+	replacements: ReadonlyMap<string, ParsedLocation>,
+): void {
+	// Another tab may have edited the bookmarks while the request was in flight.
+	initBookmarks("location");
+	for (const [oldId, station] of replacements) {
+		const index = bookmarks.location.findIndex(
+			(b) => b.profile === profile && b.type === "station" && b.id === oldId,
+		);
+		if (index === -1) {
+			continue;
+		}
+		if (bookmarks.location.some((b) => b.profile === profile && b.id === station.id)) {
+			bookmarks.location.splice(index, 1);
+		} else {
+			bookmarks.location[index] = { ...station, profile };
+		}
+	}
+	syncLocalStorage("location");
 }
 
 /**
