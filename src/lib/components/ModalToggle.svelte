@@ -21,7 +21,7 @@
 			await goto(url.substring(0, url.indexOf("#")), { shallow: true, replace: true });
 		}
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		return goto("", { shallow: true, state: { [showModalKey]: true } });
+		return goto("", { shallow: true, state: { ...page.state, [showModalKey]: true } });
 	}
 </script>
 

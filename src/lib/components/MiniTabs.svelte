@@ -1,7 +1,12 @@
-<script lang="ts">
+<script
+	lang="ts"
+	generics="T extends keyof {[K in keyof App.PageState as App.PageState[K] extends number | undefined? K : never]: undefined}"
+>
 	import type { ComponentProps, Snippet } from "svelte";
 	import SingleSelect, { getTabId } from "#lib/components/SingleSelect.svelte";
 	import type { LocalizedString } from "@inlang/paraglide-js";
+	import { page } from "$app/state";
+	import { goto } from "$app/navigation";
 
 	type Props = {
 		label: LocalizedString; // accessible name of the tab list
@@ -14,6 +19,7 @@
 		}[];
 		tabEnvironment: Snippet<[Snippet, Snippet, number?]>;
 		startingTab?: number;
+		showTabKey?: T;
 	};
 
 	const {
@@ -22,6 +28,7 @@
 		tabs,
 		tabEnvironment,
 		startingTab = 0,
+		showTabKey = undefined,
 	}: Props = $props();
 	const tabsWithType: ComponentProps<SingleSelect<"icon">>["titles"] = $derived(
 		tabs.map((tab) => ({
@@ -31,7 +38,21 @@
 		})),
 	);
 
-	let activeTab = $derived(startingTab);
+	let activeTab = $derived(
+		showTabKey !== undefined ? (page.state[showTabKey] ?? startingTab) : startingTab,
+	);
+
+	function setActiveTab(newTab: number): void {
+		activeTab = newTab;
+		if (showTabKey === undefined || page.state[showTabKey] === newTab) {
+			return;
+		}
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
+		void goto("", {
+			shallow: true,
+			state: { ...page.state, [showTabKey]: newTab },
+		});
+	}
 
 	const tabPanelId = $props.id();
 </script>
@@ -42,7 +63,7 @@
 		{label}
 		{tabPanelId}
 		titles={tabsWithType}
-		bind:selected={activeTab}
+		bind:selected={(): number => activeTab, setActiveTab}
 	/>
 {/snippet}
 

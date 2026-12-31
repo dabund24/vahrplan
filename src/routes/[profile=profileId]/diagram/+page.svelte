@@ -220,7 +220,11 @@
 				</section>
 				<section class="diagram">
 					{#if displayedFormData !== undefined}
-						<MiniTabs label={m.diagram_view()} tabs={diagramTabData}>
+						<MiniTabs
+							label={m.diagram_view()}
+							tabs={diagramTabData}
+							showTabKey="showDiagramTab"
+						>
 							{#snippet tabEnvironment(
 								miniTabs: Snippet,
 								tabContent: Snippet,
@@ -264,6 +268,7 @@
 							},
 							{ title: m.journey_map_view(), icon: mapIcon, content: map },
 						]}
+						showTabKey="showJourneyTab"
 					>
 						{#snippet tabEnvironment(miniTabSelector: Snippet, tabContent: Snippet)}
 							<div class="flex-row journey-actions actions--desktop">
