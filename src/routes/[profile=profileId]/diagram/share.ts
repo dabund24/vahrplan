@@ -14,6 +14,7 @@ import { shareUrl } from "#lib/share/share.ts";
 export async function shareDiagram(
 	formData: DisplayedFormData | undefined,
 	isGenerateShortUrl: boolean,
+	isShareWithSelection: boolean,
 ): Promise<void> {
 	if (formData === undefined) {
 		return;
@@ -21,12 +22,15 @@ export async function shareDiagram(
 
 	let urlHref: string | undefined;
 	if (isGenerateShortUrl) {
-		urlHref = (await generateDiagramShortUrl(formData))?.href;
+		urlHref = (await generateDiagramShortUrl(formData, isShareWithSelection))?.href;
 	}
 
 	const diagramApiClient = apiClient("GET", "diagram");
 	urlHref ??= diagramApiClient.formatNonApiUrl(
-		diagramApiClient.formDataToRequestData(formData, getSelectionKeys()),
+		diagramApiClient.formDataToRequestData(
+			formData,
+			isShareWithSelection ? getSelectionKeys() : undefined,
+		),
 		{
 			profileConfig: page.data.profileConfig,
 			origin: location.origin,
@@ -40,13 +44,15 @@ export async function shareDiagram(
 
 /**
  * generates a short url for a diagram from the given form data
- * @param formData
  */
-async function generateDiagramShortUrl(formData: DisplayedFormData): Promise<URL | undefined> {
+async function generateDiagramShortUrl(
+	formData: DisplayedFormData,
+	isShareWithSelection: boolean,
+): Promise<URL | undefined> {
 	const profileConfig = page.data.profileConfig;
 	const diagramRequestData = apiClient("GET", "diagram").formDataToRequestData(
 		formData,
-		getSelectionKeys(),
+		isShareWithSelection ? getSelectionKeys() : undefined,
 	);
 
 	const keylessDatabaseEntry: KeylessDatabaseEntry<typeof diagramRequestData> = {
