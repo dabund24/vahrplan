@@ -78,7 +78,7 @@
 	function showLegModal(leg: LegBlock): Promise<void> {
 		modalLeg = { ...leg };
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		return goto("", { shallow: true, state: { showLegModal: true } });
+		return goto("", { shallow: true, state: { ...page.state, showLegModal: true } });
 	}
 
 	const areStopovers = $derived(computeAreStopovers(displayedJourney));
