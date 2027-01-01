@@ -148,9 +148,17 @@
 		padding: 0;
 	}
 
-	.hoverable--accent:not(:hover, :active) {
-		background-color: transparent;
-		border-color: transparent;
+	@media (hover: hover) {
+		.hoverable--accent:not(:hover, :active) {
+			background-color: transparent;
+			border-color: transparent;
+		}
+	}
+	@media not (hover: hover) {
+		.hoverable--accent:not(:active) {
+			background-color: transparent;
+			border-color: transparent;
+		}
 	}
 
 	@supports (left: anchor(right)) {

@@ -450,8 +450,10 @@
 			border-radius: 50vh;
 			margin: 0 -16px;
 			padding: 0 12px;
-			&:hover {
-				z-index: 1;
+			@media (hover: hover) {
+				&:hover {
+					z-index: 1;
+				}
 			}
 			& .line--product {
 				width: 100%;

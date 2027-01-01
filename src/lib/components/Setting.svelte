@@ -86,8 +86,10 @@
 		flex-shrink: 0;
 	}
 
-	input[type="checkbox"]:hover {
-		background-color: var(--foreground-color--transparent);
+	@media (hover: hover) {
+		input[type="checkbox"]:hover {
+			background-color: var(--foreground-color--transparent);
+		}
 	}
 
 	input[type="checkbox"]:after {

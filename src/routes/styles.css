@@ -471,16 +471,28 @@ h2 {
 	font-weight: bolder;
 }
 
-.hoverable:hover,
 .hoverable:active {
 	border: var(--line-width) solid var(--foreground-color--transparent);
 	background-color: var(--foreground-color--transparent);
 }
 
-.hoverable--accent:hover,
+@media (hover: hover) {
+	.hoverable:hover {
+		border: var(--line-width) solid var(--foreground-color--transparent);
+		background-color: var(--foreground-color--transparent);
+	}
+}
+
 .hoverable--accent:active {
 	border-color: var(--foreground-color--constant);
 	background-color: var(--accent-color);
+}
+
+@media (hover: hover) {
+	.hoverable--accent:hover {
+		border-color: var(--foreground-color--constant);
+		background-color: var(--accent-color);
+	}
 }
 
 .hoverable--visible--group {
@@ -495,20 +507,30 @@ h2 {
 		padding: 0.5rem calc(var(--base-padding) + var(--line-width));
 		min-height: 100%;
 	}
-	:where(button, input):hover,
 	:where(button, input):active {
 		background-color: var(--foreground-color--transparent);
 		border: var(--border);
 		padding: 0.5rem var(--base-padding);
+	}
+	@media (hover: hover) {
+		:where(button, input):hover {
+			background-color: var(--foreground-color--transparent);
+			border: var(--border);
+			padding: 0.5rem var(--base-padding);
+		}
 	}
 	> :first-child :where(button, input) {
 		border-top-left-radius: 50vh;
 		border-bottom-left-radius: 50vh;
 		border-left: var(--border--very-transparant);
 		padding-left: calc(var(--base-padding) + 0.25rem);
-		&:hover,
 		&:active {
 			border-left-color: var(--foreground-color--transparent);
+		}
+		@media (hover: hover) {
+			&:hover {
+				border-left-color: var(--foreground-color--transparent);
+			}
 		}
 	}
 	> :last-child :where(button, input) {
@@ -516,9 +538,13 @@ h2 {
 		border-bottom-right-radius: 50vh;
 		border-right: var(--border--very-transparant);
 		padding-right: calc(var(--base-padding) + 0.25rem);
-		&:hover,
 		&:active {
 			border-right-color: var(--foreground-color--transparent);
+		}
+		@media (hover: hover) {
+			&:hover {
+				border-right-color: var(--foreground-color--transparent);
+			}
 		}
 	}
 	> .hoverable--visible--group--sep {
