@@ -18,7 +18,7 @@ export const GET: RequestHandler = async ({ url, route, params }) => {
 
 function postprocessLocations(req: string, locations: ParsedLocation[]): ParsedLocation[] {
 	const firstMatchingStationIndex = locations.findIndex(
-		({ type, name }) => type === "station" && name.startsWith(req),
+		({ type, name }) => type === "station" && name.toLowerCase().startsWith(req.toLowerCase()),
 	);
 	if (firstMatchingStationIndex === -1) {
 		return locations;
