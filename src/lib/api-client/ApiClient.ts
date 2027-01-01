@@ -77,10 +77,12 @@ export abstract class ApiClient<
 	 * @sealed
 	 * @param content
 	 * @param serverRequestData needs to be set if the method is called from the server
+	 * @param options optional browser cache policy
 	 */
 	public async request(
 		content: ReqT,
 		serverRequestData?: ServerRequestData,
+		options: Pick<RequestInit, "cache"> = {},
 	): Promise<VahrplanResult<ResT>> {
 		serverRequestData ??= (await import("$app/state").then(({ page }) => ({
 			lang: page.data.lang,
@@ -97,7 +99,7 @@ export abstract class ApiClient<
 			url: new URL(`${apiPathBase}${this.route}`, urlBase),
 			profileConfig,
 			apiPathBase,
-			requestInit: {},
+			requestInit: { ...options },
 			plausibleProps: {},
 		};
 		return this.requestInternal(content, requestData, fetchFn);

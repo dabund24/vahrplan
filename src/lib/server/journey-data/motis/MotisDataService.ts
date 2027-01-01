@@ -7,6 +7,7 @@ import {
 	geocode,
 	plan,
 	refreshItinerary,
+	reverseGeocode,
 	stoptimes,
 	trip,
 	type Mode,
@@ -24,6 +25,8 @@ import type { LineShapeParser } from "#lib/server/journey-data/line-shapes/LineS
 import type { TicketUrlParser } from "#lib/server/journey-data/TicketUrlParser.ts";
 import type { Locale } from "#lib/paraglide/runtime.js";
 import { m } from "#lib/paraglide/messages.js";
+import { isStationId, parseStationId } from "#lib/motisStation.ts";
+import { MotisStationResolver } from "./resolveStation.ts";
 
 export type MotisOptionId = Extract<
 	OptionId,
@@ -75,6 +78,7 @@ export class MotisDataService<ProductT extends Product> extends JourneyDataServi
 	protected override readonly requestFormatter: MotisRequestFormatter<ProductT>;
 	protected override readonly responseParser: MotisResponseParser<ProductT>;
 
+	private readonly stations = new MotisStationResolver();
 	private readonly requestConfig: {
 		baseUrl: string;
 		headers: Record<string, string>;
@@ -137,19 +141,32 @@ export class MotisDataService<ProductT extends Product> extends JourneyDataServi
 			return data;
 		};
 
-	public override journeys = (
-		...params: Parameters<JourneyDataService<ProductT, MotisOptionId>["journeys"]>
-	): Promise<VahrplanResult<JourneyNodesWithRefs>> =>
-		this.performRequest(
-			"journeys",
-			{
-				formatReqParams: this.requestFormatter.formatRequest.journeys,
-				request: this.request(plan),
-				parseRes: this.responseParser.parseResponse.journeys,
+	public override journeys = async (
+		...[stops, options, ctx]: Parameters<
+			JourneyDataService<ProductT, MotisOptionId>["journeys"]
+		>
+	): Promise<VahrplanResult<JourneyNodesWithRefs>> => {
+		const requestPlan = this.request(plan);
+		const result = await this.stations.planJourney(
+			stops,
+			(ids) => {
+				const [query] = this.requestFormatter.formatRequest.journeys(ids, options, ctx);
+				return this.requestWithQuota(() => requestPlan(query), ctx.lang);
 			},
-			params[2].lang,
-			...params,
+			({ lat, lon }) => {
+				const requestStops = this.request(reverseGeocode);
+				const place = `${lat},${lon}`;
+				return this.requestWithQuota(
+					() => requestStops({ place, type: ["STOP"], numResults: 10 }),
+					ctx.lang,
+				);
+			},
+			ctx.lang,
 		);
+		return result.isError
+			? result
+			: new VahrplanSuccess(this.responseParser.parseResponse.journeys(result.content));
+	};
 
 	public override refresh = (
 		...params: Parameters<JourneyDataService<ProductT, MotisOptionId>["refresh"]>
@@ -182,10 +199,24 @@ export class MotisDataService<ProductT extends Product> extends JourneyDataServi
 	public override location = (
 		...params: Parameters<JourneyDataService<ProductT, MotisOptionId>["location"]>
 	): Promise<VahrplanResult<ParsedLocation>> => {
-		const lang = params[1].lang;
-		if (MotisRequestFormatter.isCoordinateLocationId(params[0])) {
+		const [id, { lang }] = params;
+		if (isStationId(id)) {
+			const station = parseStationId(id);
+			if (!station) {
+				return Promise.resolve(new VahrplanError("HAFAS_INVALID_REQUEST", lang));
+			}
+			return Promise.resolve(
+				new VahrplanSuccess<ParsedLocation>({
+					type: "station",
+					id,
+					name: station.name,
+					position: { lat: station.lat, lng: station.lon },
+				}),
+			);
+		}
+		if (MotisRequestFormatter.isCoordinateLocationId(id)) {
 			// addresses and pois are encoded in their id, no request necessary
-			const parsedLocation = this.responseParser.parseCoordinateLocationId(params[0]);
+			const parsedLocation = this.responseParser.parseCoordinateLocationId(id);
 			if (parsedLocation === undefined) {
 				return Promise.resolve(new VahrplanError("HAFAS_INVALID_REQUEST", lang));
 			}

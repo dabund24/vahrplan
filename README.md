@@ -28,6 +28,16 @@ This app can...
 
 - show journeys on a map
 
+### Using saved stations with Transitous
+
+The **Worldwide** profile uses Transitous. A timetable update can change a station's ID even when the station stays in the same place. Keep using your saved stations as usual. Vahrplan can recover a changed ID when it finds one station with the same name and coordinates.
+
+If Vahrplan asks you to select a station again, reopen the stop field. The entry marked **Saved station** is your bookmark. Choose the current suggestion and check its location before saving it. Vahrplan leaves your original bookmark untouched.
+
+New diagram links include station names and coordinates, so you can open them in another browser without copying your bookmarks. An older link containing only an expired ID may need a new search.
+
+See [how Vahrplan resolves Transitous stations](docs/transitous-stations.md) for the matching rules and tests.
+
 ## Build instructions
 
 ### Build with Docker

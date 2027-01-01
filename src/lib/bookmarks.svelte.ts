@@ -11,6 +11,7 @@ import type { ProfileId } from "../params.ts";
 import type { ProfileConfig } from "#lib/server/profiles/profile.ts";
 import { m } from "./paraglide/messages.js";
 import { deLocalizeUrl } from "#lib/paraglide/runtime.js";
+import { parseStationId } from "#lib/motisStation.ts";
 import type { LocalizedString } from "@inlang/paraglide-js";
 
 export type BookmarkType = "diagram" | "journey" | "location" | "profile";
@@ -108,7 +109,10 @@ const formatBookmarkId: {
 		});
 		return deLocalizeUrl(url).href;
 	},
-	location: (bookmarkData) => bookmarkData.id,
+	// Location bookmarks already contain the name and coordinates. Keep their
+	// existing storage format so old and new clients can read the same data.
+	location: ({ id }, { profileConfig }) =>
+		profileConfig.id === "transitous" ? (parseStationId(id)?.id ?? id) : id,
 	profile: (bookmarkData) => bookmarkData.id,
 };
 
@@ -166,8 +170,8 @@ const addBookmark: {
 			departure: bookmarkData.scheduledDepartureTime ?? new Date(0).toISOString(),
 			arrival: bookmarkData.scheduledArrivalTime ?? new Date(0).toISOString(),
 		}),
-	location: (_id, bookmarkData, { profileConfig }) =>
-		void bookmarks.location.push({ ...bookmarkData, profile: profileConfig.id }),
+	location: (id, bookmarkData, { profileConfig }) =>
+		void bookmarks.location.push({ ...bookmarkData, id, profile: profileConfig.id }),
 	profile: (_id, bookmarkData, _ctx) =>
 		void bookmarks.profile.push({ id: bookmarkData.id, name: bookmarkData.name }),
 };
@@ -178,6 +182,15 @@ function syncLocalStorage(type: BookmarkType): void {
 		return;
 	}
 	localStorage.setItem(`${type}Bookmarks`, JSON.stringify(bookmarks[type]));
+}
+
+// A stop id is only unique within its profile. Use the same identity for the
+// state of the bookmark button and for the action it performs.
+function findBookmarkIndex(type: BookmarkType, id: string, profile: ProfileId): number {
+	return bookmarks[type].findIndex(
+		(bookmark) =>
+			bookmark.id === id && (!("profile" in bookmark) || bookmark.profile === profile),
+	);
 }
 
 /**
@@ -192,7 +205,7 @@ export function toggleBookmark<T extends BookmarkType>(
 	ctx: Pick<Ctx, "profileConfig">,
 ): void {
 	const id = formatBookmarkId[type](bookmarkData, ctx);
-	const indexInOldData = bookmarks[type].findIndex((bookmark) => bookmark.id === id);
+	const indexInOldData = findBookmarkIndex(type, id, ctx.profileConfig.id);
 	if (indexInOldData !== -1) {
 		// remove bookmark
 		bookmarks[type].splice(indexInOldData, 1);
@@ -221,11 +234,7 @@ export function getIsBookmarked<T extends BookmarkType>(
 		return false;
 	}
 	const bookmarkId = formatBookmarkId[type](bookmarkData, ctx);
-	return bookmarks[type].some(
-		(bookmark) =>
-			(!("profile" in bookmark) || bookmark.profile == ctx.profileConfig.id) &&
-			bookmark.id === bookmarkId,
-	);
+	return findBookmarkIndex(type, bookmarkId, ctx.profileConfig.id) !== -1;
 }
 
 export const bookmarkToString: {
