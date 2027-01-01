@@ -5,6 +5,7 @@ import { version } from "$app/env";
 import { type Locale } from "#lib/paraglide/runtime.js";
 import type { ProfileId } from "../../../params.ts";
 import type { LocalizedString } from "@inlang/paraglide-js";
+import { m } from "#lib/paraglide/messages.js";
 
 type LocaleString = Record<Locale, LocalizedString>;
 
@@ -156,6 +157,26 @@ export abstract class Profile<
 	 */
 	protected static translingual(name: LocalizedString): LocaleString {
 		return { de: name, en: name };
+	}
+
+	/**
+	 * use this to create a locale string, which is the same in every language
+	 * @protected
+	 * @sealed
+	 */
+	protected static translatedMessage<
+		T extends keyof {
+			[
+				K in keyof typeof m as (typeof m)[K] extends (
+					arg0: EmptyRecord,
+					...rest: never[]
+				) => unknown
+					? K
+					: never
+			]: unknown;
+		},
+	>(key: T): LocaleString {
+		return { de: m[key]({}, { locale: "de" }), en: m[key]({}, { locale: "en" }) };
 	}
 
 	/**

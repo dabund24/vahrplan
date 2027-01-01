@@ -44,37 +44,17 @@ export class TransitousProfile extends Profile<
 	protected override readonly supportedLanguages = ["de", "en"] as const satisfies string[];
 	protected override readonly fallbackLanguage = "en";
 	protected override readonly products = {
-		longDistanceExpress: {
-			name: {
-				de: "Hochgeschwindigkeits-Zug" as LocalizedString,
-				en: "High-Speed Train" as LocalizedString,
-			},
-		},
-		longDistance: {
-			name: {
-				de: "Fernzug" as LocalizedString,
-				en: "Long-Distance Train" as LocalizedString,
-			},
-		},
-		regionalExpress: {
-			name: { de: "Nachtzug" as LocalizedString, en: "Night Train" as LocalizedString },
-		},
-		regional: {
-			name: { de: "Regionalzug" as LocalizedString, en: "Regional Train" as LocalizedString },
-		},
-		suburban: {
-			name: { de: "S-Bahn" as LocalizedString, en: "Commuter Train" as LocalizedString },
-		},
-		subway: {
-			name: { de: "U-Bahn" as LocalizedString, en: "Underground Railway" as LocalizedString },
-		},
-		tram: { name: { de: "Straßenbahn" as LocalizedString, en: "Tram" as LocalizedString } },
-		coach: { name: { de: "Fernbus" as LocalizedString, en: "Coach" as LocalizedString } },
-		bus: { name: { de: "Bus" as LocalizedString, en: "Bus" as LocalizedString } },
-		taxi: {
-			name: { de: "Ruftaxi" as LocalizedString, en: "On-Demand Service" as LocalizedString },
-		},
-		ferry: { name: { de: "Schiff" as LocalizedString, en: "Ferry" as LocalizedString } },
+		longDistanceExpress: { name: Profile.translatedMessage("product_high_speed_train") },
+		longDistance: { name: Profile.translatedMessage("product_long_distance_train") },
+		regionalExpress: { name: Profile.translatedMessage("product_regional_train") },
+		regional: { name: Profile.translatedMessage("product_regional_train") },
+		suburban: { name: Profile.translatedMessage("product_suburban_train") },
+		subway: { name: Profile.translatedMessage("product_subway") },
+		tram: { name: Profile.translatedMessage("product_tram") },
+		coach: { name: Profile.translatedMessage("product_coach") },
+		bus: { name: Profile.translatedMessage("product_bus") },
+		taxi: { name: Profile.translatedMessage("product_on_demand") },
+		ferry: { name: Profile.translatedMessage("product_ferry") },
 	};
 
 	protected override readonly options = {

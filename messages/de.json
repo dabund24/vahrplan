@@ -246,5 +246,17 @@
 	"navigation": "Navigation",
 	"current_location": "Standort",
 	"remember_my_choices": "Auswahl merken",
-	"remember_my_choices_help": "Diese Einstellungen lokal im Browser speichern"
+	"remember_my_choices_help": "Diese Einstellungen lokal im Browser speichern",
+
+	"product_high_speed_train": "Hochgeschwindigkeits-Zug",
+	"product_long_distance_train": "Fernzug",
+	"product_night_train": "Nachtzug",
+	"product_regional_train": "Regionalzug",
+	"product_suburban_train": "S-Bahn",
+	"product_subway": "U-Bahn",
+	"product_tram": "Tram",
+	"product_coach": "Fernbus",
+	"product_bus": "Bus",
+	"product_on_demand": "Ruftaxi",
+	"product_ferry": "Fähre"
 }

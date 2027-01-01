@@ -38,19 +38,12 @@ export class SbahnmuenchenProfile extends Profile<
 				en: "other Long-Distance Trains" as LocalizedString,
 			},
 		},
-		regional: {
-			name: {
-				de: "Regionalzüge" as LocalizedString,
-				en: "Regional Trains" as LocalizedString,
-			},
-		},
+		regional: { name: Profile.translatedMessage("product_regional_train") },
 		suburban: { name: Profile.translingual("S-Bahn" as LocalizedString) },
 		subway: { name: Profile.translingual("U-Bahn" as LocalizedString) },
-		tram: { name: { de: "Tram" as LocalizedString, en: "Tram" as LocalizedString } },
-		bus: { name: { de: "Bus" as LocalizedString, en: "Bus" as LocalizedString } },
-		taxi: {
-			name: { de: "Ruftaxi" as LocalizedString, en: "On-Demand Service" as LocalizedString },
-		},
+		tram: { name: Profile.translatedMessage("product_tram") },
+		bus: { name: Profile.translatedMessage("product_bus") },
+		taxi: { name: Profile.translatedMessage("product_on_demand") },
 	};
 	protected override readonly options = {
 		bike: {},
