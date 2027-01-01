@@ -121,20 +121,25 @@ export abstract class JourneyDataService<ProductT extends Product, OptionT exten
 		...reqData: Parameters<JourneyDataService<ProductT, OptionT>[EndpointT]>
 	): ReturnType<JourneyDataService<ProductT, OptionT>[EndpointT]> => {
 		const formattedReqParams = callbacks.formatReqParams(...reqData);
-		const res = this.rateLimiter.accessResource(
-			"global",
-			() =>
-				callbacks.request(...formattedReqParams).then(
-					(r) => new VahrplanSuccess(callbacks.parseRes(r)),
-					(err) => this.parseError(err, lang),
-				) as ReturnType<JourneyDataService<ProductT, OptionT>[EndpointT]>, // this assertion is stupid. Why is this necessary ts????
-			lang,
-		);
-		if (res.isError) {
-			return Promise.resolve(new VahrplanError("QUOTA_EXCEEDED", lang)) as ReturnType<
-				JourneyDataService<ProductT, OptionT>[EndpointT]
-			>;
-		}
-		return res.content;
+		return this.requestWithQuota(() => callbacks.request(...formattedReqParams), lang).then(
+			(result) =>
+				result.isError ? result : new VahrplanSuccess(callbacks.parseRes(result.content)),
+		) as ReturnType<JourneyDataService<ProductT, OptionT>[EndpointT]>;
 	};
+
+	/** Count each upstream call, including lookups and retries within a single journey search. */
+	protected async requestWithQuota<T>(
+		request: () => Promise<T>,
+		lang: Locale,
+	): Promise<VahrplanResult<T>> {
+		const result = this.rateLimiter.accessResource("global", request, lang);
+		if (result.isError) {
+			return result;
+		}
+		try {
+			return new VahrplanSuccess(await result.content);
+		} catch (err) {
+			return this.parseError(err, lang);
+		}
+	}
 }

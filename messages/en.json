@@ -53,6 +53,7 @@
 	"error_data_source_invalid_request": "Data source says: invalid request :(",
 	"error_data_source_access_denied": "Data source says: access denied :(",
 	"error_data_source_not_found": "Data source says: not found :(",
+	"error_station_unavailable": "We couldn’t find a unique match for “{stop}”. Please select the station again.",
 	"error_data_source_server": "Data source says: server error :(",
 	"error_date_source_server_possibly_invalid_request": "Data source says: server error. The request may be invalid",
 	"error_data_source_something": "Data source says: {something} :(",
@@ -63,7 +64,6 @@
 	"error_invalid_connection_count": "Invalid number of stops",
 	"error_invalid_time": "Invalid time",
 	"error_no_connections_found_from_m_to_n": "Could not find connections from stop {m} to stop {n}",
-	"error_bookmarked_station_unavailable": "The saved stop “{stop}” is no longer available. Please select it again from the suggestions.",
 	"error_link_invalid": "Your link is either erroneous or no longer valid",
 	"error_less_than_2_stops_specified": "Specified less than 2 stops",
 
@@ -71,6 +71,7 @@
 	"geolocation_generic_error": "Your location could not be determined",
 
 	"bookmarks": "Bookmarks",
+	"saved_station": "Saved station",
 	"bookmarks_subtitle": "Saved search queries and journeys",
 	"bookmarks_none_yet": "No bookmarks, yet. Save search queries and journeys by clicking the bookmark symbol.",
 	"bookmarks_old": "Old bookmarks",

@@ -5,6 +5,7 @@
 	import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 	import { flip } from "svelte/animate";
 	import BookmarkToggle from "#lib/components/bookmarks/BookmarkToggle.svelte";
+	import { withStationId } from "#lib/motisStation.ts";
 	import { getBookmarks } from "#lib/bookmarks.svelte.js";
 	import IconBookmark from "#lib/components/icons/IconBookmark.svelte";
 	import { getParsedGeolocation } from "#lib/geolocation.svelte.js";
@@ -30,9 +31,18 @@
 	let isInputBlurredBySelection = $state(true);
 	let isSuggestionsHidden = $state(false);
 
+	const isTransitous = $derived(page.data.profileConfig.id === "transitous");
+
+	// Old bookmarks and cached API results can still contain bare MOTIS ids.
+	function forSearch(location: ParsedLocation): ParsedLocation {
+		return isTransitous ? withStationId(location) : location;
+	}
+
 	let bookmarkedLocations: ParsedLocation[] = $derived([
 		getParsedGeolocation(new Date(), { lat: 0, lng: 0 }),
-		...getBookmarks("location").filter(({ profile }) => profile === page.data.profileConfig.id),
+		...getBookmarks("location")
+			.filter(({ profile }) => profile === page.data.profileConfig.id)
+			.map(forSearch),
 	]);
 	let apiSuggestions: Promise<ParsedLocation[]> = $derived(
 		getApiSuggestionsFromInput(inputText.trim()),
@@ -41,13 +51,41 @@
 		const bookmarkSuggestions = bookmarkedLocations.filter((suggestion) =>
 			suggestion.name.toLowerCase().startsWith(inputText.trim().toLowerCase()),
 		);
-		const filteredApiSuggestions = await apiSuggestions.then((unfilteredSuggestions) =>
-			unfilteredSuggestions.filter((suggestion) =>
-				bookmarkSuggestions.every((s) => s.id !== suggestion.id),
-			),
-		);
-		return [...bookmarkSuggestions, ...filteredApiSuggestions];
+		// Do not hide a current station behind a stale bookmark with the same name.
+		const result = [...bookmarkSuggestions];
+		for (const suggestion of (await apiSuggestions).map(forSearch)) {
+			const isDuplicate =
+				isTransitous && suggestion.type === "station"
+					? result.some((s) => s.id === suggestion.id)
+					: bookmarkSuggestions.some((s) => s.name === suggestion.name);
+			if (!isDuplicate) {
+				result.push(suggestion);
+			}
+		}
+		return result;
 	});
+
+	function handleInputFocus(event: FocusEvent): void {
+		isInputBlurredBySelection = false;
+		isFocused = true;
+		isSuggestionsHidden = false;
+		// Choosing a suggestion can briefly move focus back here before blur.
+		if (
+			event.relatedTarget instanceof Element &&
+			event.relatedTarget.closest('[role="option"]')
+		) {
+			return;
+		}
+		// Autocomplete is cached for a year. Reopening a selected station must
+		// let the user choose a fresh result after a timetable change.
+		if (
+			isTransitous &&
+			selectedLocation?.type === "station" &&
+			selectedLocation.name === inputText
+		) {
+			apiSuggestions = getApiSuggestionsFromInput(inputText.trim(), "reload");
+		}
+	}
 
 	/**
 	 * selects the first suggested location if the user leaves the input without a selection
@@ -80,13 +118,16 @@
 	 * return autocomplete suggestions from api for some user input
 	 * @param input input from the user
 	 */
-	async function getApiSuggestionsFromInput(input: string): Promise<ParsedLocation[]> {
+	async function getApiSuggestionsFromInput(
+		input: string,
+		cache?: RequestCache,
+	): Promise<ParsedLocation[]> {
 		if (input.length < 2) {
 			// don't show suggestions for input of length 1 or 0 since they're bullshit
 			return Promise.resolve([]);
 		}
 		return apiClient("GET", "locations/[name]")
-			.request(input)
+			.request(input, undefined, { cache })
 			.then((res) => (res.isError ? [] : res.content));
 	}
 
@@ -175,20 +216,7 @@
 				bind:value={inputText}
 				onkeydown={handleInputKeydown}
 				onblur={handleInputBlur}
-				onfocus={(): void => {
-					isInputBlurredBySelection = false;
-					isFocused = true;
-					isSuggestionsHidden = false;
-					// A failed search may have refreshed the cached suggestions for this stop.
-					if (
-						page.data.profileConfig.id === "transitous" &&
-						selectedLocation?.type === "station" &&
-						selectedLocation.name === inputText &&
-						bookmarkedLocations.some((s) => s.id === selectedLocation?.id)
-					) {
-						apiSuggestions = getApiSuggestionsFromInput(inputText.trim());
-					}
-				}}
+				onfocus={handleInputFocus}
 				role="combobox"
 				aria-label={m.stop_n({ n: stationInputId + 1 })}
 				aria-autocomplete="list"
@@ -253,7 +281,12 @@
 							</span>
 							<span class="flex-column">
 								<span>{suggestion.name}</span>
-								<small>{suggestion.address}</small>
+								<small>
+									{#if isTransitous && suggestion.type === "station" && bookmarkedLocations.includes(suggestion)}
+										{m.saved_station()}{suggestion.address ? " · " : ""}
+									{/if}
+									{suggestion.address}
+								</small>
 							</span>
 						</button>
 						{#if suggestion.name !== m.current_location()}

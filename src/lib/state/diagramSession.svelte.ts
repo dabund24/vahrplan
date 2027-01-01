@@ -5,7 +5,6 @@ import { apiClient } from "#lib/api-client/apiClientFactory.ts";
 import { DIAGRAM_MAX_COLUMNS, DIAGRAM_MIN_COLUMNS } from "#lib/constants.ts";
 import { m } from "#lib/paraglide/messages.js";
 import { toast } from "#lib/state/toastStore.ts";
-import { findStationReplacements, replaceStationBookmarks } from "#lib/bookmarks.svelte.ts";
 import type { ParsedLocation, RelativeTimeType } from "#lib/types.ts";
 import {
 	applyRefresh,
@@ -172,7 +171,7 @@ export async function searchDiagram(
 	);
 
 	const requestData = diagramApiClient.formDataToRequestData(formData, selections);
-	const diagramRequest = diagramApiClient.request(requestData, undefined, { silent: true });
+	const diagramRequest = diagramApiClient.request(requestData);
 
 	const diagramHref = diagramApiClient.formatNonApiHref(requestData, {
 		profileConfig: formData.profileConfig,
@@ -182,45 +181,11 @@ export async function searchDiagram(
 		await goto(diagramHref, { replace: replaceUrl, reset: false });
 	}
 
-	let result = await diagramRequest;
+	const result = await diagramRequest;
 	if (session.generation !== generation) {
 		return;
 	}
-	if (
-		result.isError &&
-		result.type === "HAFAS_NOT_FOUND" &&
-		formData.profileConfig.id === "transitous"
-	) {
-		const replacements = await findStationReplacements(formData);
-		if (session.generation !== generation) {
-			return;
-		}
-		if (replacements.isError) {
-			result = replacements;
-		} else if (replacements.content.size > 0) {
-			const locations = formData.locations.map(({ key, value }) => ({
-				key,
-				value:
-					value.type === "station"
-						? (replacements.content.get(value.id) ?? value)
-						: value,
-			}));
-			const retry = diagramApiClient.formDataToRequestData(
-				{ ...formData, locations },
-				selections,
-			);
-			result = await diagramApiClient.request(retry, undefined, { silent: true });
-			if (session.generation !== generation) {
-				return;
-			}
-			if (!result.isError) {
-				replaceStationBookmarks(formData.profileConfig.id, replacements.content);
-				session = { ...session, formData: { ...formData, locations } };
-			}
-		}
-	}
 	if (result.isError) {
-		toast(result.message, "red");
 		session = { ...session, diagramData: getEmptyDiagramData(columnCount) };
 		return;
 	}

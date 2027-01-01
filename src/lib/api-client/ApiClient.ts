@@ -77,12 +77,12 @@ export abstract class ApiClient<
 	 * @sealed
 	 * @param content
 	 * @param serverRequestData needs to be set if the method is called from the server
-	 * @param options use a fresh browser response or handle errors in the caller
+	 * @param options optional browser cache policy
 	 */
 	public async request(
 		content: ReqT,
 		serverRequestData?: ServerRequestData,
-		options: { cache?: RequestCache; silent?: boolean } = {},
+		options: Pick<RequestInit, "cache"> = {},
 	): Promise<VahrplanResult<ResT>> {
 		serverRequestData ??= (await import("$app/state").then(({ page }) => ({
 			lang: page.data.lang,
@@ -99,14 +99,10 @@ export abstract class ApiClient<
 			url: new URL(`${apiPathBase}${this.route}`, urlBase),
 			profileConfig,
 			apiPathBase,
-			requestInit: { cache: options.cache },
+			requestInit: { ...options },
 			plausibleProps: {},
 		};
-		const result = await this.requestInternal(content, requestData, fetchFn);
-		if (browser && result.isError && !options.silent) {
-			toast(result.message, "red");
-		}
-		return result;
+		return this.requestInternal(content, requestData, fetchFn);
 	}
 
 	/**
@@ -181,6 +177,10 @@ export abstract class ApiClient<
 		if (browser && loadingId !== undefined) {
 			stopLoading(loadingId, result.isError);
 		}
+		if (browser && result.isError) {
+			toast(result.message, "red");
+		}
+
 		return result;
 	}
 

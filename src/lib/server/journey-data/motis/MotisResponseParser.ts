@@ -18,6 +18,8 @@ import type {
 	MotisDataService,
 	MotisDataServiceConfig,
 } from "#lib/server/journey-data/motis/MotisDataService.ts";
+import type { JourneyNodesWithRefs } from "#lib/server/journey-data/JourneyDataService.ts";
+import { withStationId } from "#lib/motisStation.ts";
 import type { MotisCoordinateLocation } from "#lib/server/journey-data/motis/MotisRequestFormatter.ts";
 import type { LineShapeParser } from "#lib/server/journey-data/line-shapes/LineShapeParser.ts";
 import type { TicketUrlParser } from "#lib/server/journey-data/TicketUrlParser.ts";
@@ -353,13 +355,14 @@ export class MotisResponseParser<
 	private readonly parseMatch = (match: Match): ParsedLocation => {
 		const address = MotisResponseParser.parseAreas(match);
 		if (match.type === "STOP") {
-			return {
+			const station: ParsedLocation = {
 				name: match.name,
 				address,
 				id: match.id,
 				type: "station",
 				position: { lat: match.lat, lng: match.lon },
 			};
+			return withStationId(station);
 		}
 		return this.parseCoordinateLocation({
 			type: "location",
@@ -561,9 +564,7 @@ export class MotisResponseParser<
 	};
 
 	public override readonly parseResponse = {
-		journeys: (
-			res: PlanResponse,
-		): UnpackedVahrplanResult<Awaited<ReturnType<MotisDataService<ProductT>["journeys"]>>> => ({
+		journeys: (res: PlanResponse): JourneyNodesWithRefs => ({
 			journeys: res.itineraries.map(this.parseSubJourney),
 			earlierRef: res.previousPageCursor,
 			laterRef: res.nextPageCursor,
