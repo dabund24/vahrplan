@@ -198,10 +198,15 @@
 		transition: height 0.2s ease-out;
 	}
 
-	.divider:hover,
 	.divider:active,
 	.divider.dragging {
 		&::before {
+			height: calc(1.5 * var(--line-length));
+		}
+	}
+
+	@media (hover: hover) {
+		.divider:hover::before {
 			height: calc(1.5 * var(--line-length));
 		}
 	}

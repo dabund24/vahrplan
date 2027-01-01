@@ -212,8 +212,15 @@
 			border-top-right-radius: 50vh;
 			border-bottom-right-radius: 50vh;
 			padding-right: calc(var(--base-padding) + 0.25rem);
-			&:not(:hover) {
-				border-right: var(--border--very-transparant);
+			@media (hover: hover) {
+				&:not(:hover) {
+					border-right: var(--border--very-transparant);
+				}
+			}
+			@media not (hover: hover) {
+				&:not(:active) {
+					border-right: var(--border--very-transparant);
+				}
 			}
 		}
 	}
@@ -225,8 +232,15 @@
 		.time-input-container > :nth-child(1) input {
 			border-radius: 50vh;
 			padding-right: calc(var(--base-padding) + 0.25rem);
-			&:not(:hover) {
-				border-right: var(--border--very-transparant);
+			@media (hover: hover) {
+				&:not(:hover) {
+					border-right: var(--border--very-transparant);
+				}
+			}
+			@media not (hover: hover) {
+				&:not(:active) {
+					border-right: var(--border--very-transparant);
+				}
 			}
 		}
 	}

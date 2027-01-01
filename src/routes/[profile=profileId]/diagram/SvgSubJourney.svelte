@@ -113,14 +113,21 @@
 		stroke-dasharray: 6 9;
 		opacity: 0.5;
 	}
-	.svg-journey--hoverable:hover {
-		cursor: pointer;
+	@media (hover: hover) {
+		.svg-journey--hoverable:hover {
+			cursor: pointer;
+		}
 	}
 	.svg-journey--hoverable:where(:focus-visible, :focus, :active) {
 		outline: none;
 	}
-	.svg-journey--hoverable:where(:hover, :focus-visible) {
+	.svg-journey--hoverable:where(:focus-visible) {
 		stroke: var(--foreground-color--transparent);
+	}
+	@media (hover: hover) {
+		.svg-journey--hoverable:where(:hover) {
+			stroke: var(--foreground-color--transparent);
+		}
 	}
 
 	.is-new .hoverable__background {
