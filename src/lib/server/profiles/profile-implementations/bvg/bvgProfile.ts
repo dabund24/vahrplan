@@ -24,23 +24,13 @@ export class BvgProfile extends Profile<
 	protected override readonly supportedLanguages = ["de", "en"] as const satisfies string[];
 	protected override readonly fallbackLanguage = "en";
 	protected override readonly products = {
-		longDistanceExpress: {
-			name: {
-				de: "Fernverkehr" as LocalizedString,
-				en: "Long-Distance Services" as LocalizedString,
-			},
-		},
-		regional: {
-			name: {
-				de: "Regionalverkehr" as LocalizedString,
-				en: "Regional Services" as LocalizedString,
-			},
-		},
+		longDistanceExpress: { name: Profile.translatedMessage("product_long_distance_train") },
+		regional: { name: Profile.translatedMessage("product_regional_train") },
 		suburban: { name: Profile.translingual("S-Bahn" as LocalizedString) },
 		subway: { name: Profile.translingual("U-Bahn" as LocalizedString) },
-		tram: { name: { de: "Straßenbahn" as LocalizedString, en: "Tram" as LocalizedString } },
-		bus: { name: { de: "Bus" as LocalizedString, en: "Bus" as LocalizedString } },
-		ferry: { name: { de: "Fähre" as LocalizedString, en: "Ferry" as LocalizedString } },
+		tram: { name: Profile.translatedMessage("product_tram") },
+		bus: { name: Profile.translatedMessage("product_bus") },
+		ferry: { name: Profile.translatedMessage("product_ferry") },
 	};
 	protected override readonly options = {
 		bike: {},

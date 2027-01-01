@@ -43,19 +43,13 @@ export class OebbProfile extends Profile<
 				en: "Night Train/Fast Train" as LocalizedString,
 			},
 		},
-		regional: {
-			name: { de: "Regionalzug" as LocalizedString, en: "Regional Train" as LocalizedString },
-		},
-		suburban: { name: Profile.translingual("S-Bahn" as LocalizedString) },
-		subway: {
-			name: { de: "U-Bahn" as LocalizedString, en: "Underground Railway" as LocalizedString },
-		},
-		tram: { name: { de: "Straßenbahn" as LocalizedString, en: "Tram" as LocalizedString } },
-		bus: { name: { de: "Bus" as LocalizedString, en: "Bus" as LocalizedString } },
-		taxi: {
-			name: { de: "Ruftaxi" as LocalizedString, en: "On-Demand Service" as LocalizedString },
-		},
-		ferry: { name: { de: "Schiff" as LocalizedString, en: "Ferry" as LocalizedString } },
+		regional: { name: Profile.translatedMessage("product_regional_train") },
+		suburban: { name: Profile.translatedMessage("product_suburban_train") },
+		subway: { name: Profile.translatedMessage("product_subway") },
+		tram: { name: Profile.translatedMessage("product_tram") },
+		bus: { name: Profile.translatedMessage("product_bus") },
+		taxi: { name: Profile.translatedMessage("product_on_demand") },
+		ferry: { name: Profile.translatedMessage("product_ferry") },
 	};
 	protected override readonly options = {
 		bike: {},
