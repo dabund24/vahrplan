@@ -5,9 +5,8 @@
 	import StationInput from "./StationInput.svelte";
 	import StopActions from "./StopActions.svelte";
 	import IconPlus from "#lib/components/icons/IconPlus.svelte";
-	import { flip } from "svelte/animate";
-	import { scale } from "svelte/transition";
 	import { m } from "#lib/paraglide/messages.js";
+	import { fastFlip, fastScale } from "#lib/transitions.ts";
 
 	type Props = {
 		stops: KeyedItem<ParsedLocation | undefined, number>[];
@@ -46,7 +45,7 @@
 		{#each stops as stop, i (stop.key)}
 			<li
 				class="flex-row input-container"
-				transition:scale
+				transition:fastScale
 				onintrostart={(e) =>
 					void (
 						e.target instanceof Element &&
@@ -62,7 +61,7 @@
 						e.target instanceof Element &&
 						e.target.classList.add("input-container--transitioning")
 					)}
-				animate:flip={{ duration: 400 }}
+				animate:fastFlip
 			>
 				<button
 					class="add-button add-button--before hoverable hoverable--visible"
@@ -124,7 +123,7 @@
 		left: 0;
 		top: 50%;
 		z-index: 5;
-		transition: scale 0.4s var(--cubic-bezier--regular);
+		transition: scale var(--timing--fast);
 	}
 
 	.input-container:first-child :global(.remove-button) {
@@ -151,7 +150,7 @@
 
 	.input-container :global(:is(.switch-button, .remove-button)) {
 		align-self: center;
-		transition: translate 0.4s var(--cubic-bezier--regular);
+		transition: translate var(--timing--fast);
 	}
 
 	.location-inputs:not(.first-station-defined) .input-container:first-child .add-button--before {

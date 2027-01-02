@@ -100,8 +100,8 @@
 		background: var(--foreground-color);
 		border-radius: 90px;
 		transition:
-			margin-left 0.4s var(--cubic-bezier--regular),
-			margin-right 0.4s var(--cubic-bezier--regular) 0.1s;
+			margin-left var(--timing--fast),
+			margin-right var(--timing--fast--delayed);
 	}
 
 	input:checked {
@@ -112,8 +112,8 @@
 		margin: 4px 4px 4px calc(100% - 1rem + 4px);
 		background-color: var(--accent-color);
 		transition:
-			margin-left 0.4s var(--cubic-bezier--regular) 0.1s,
-			margin-right 0.4s var(--cubic-bezier--regular);
+			margin-left var(--timing--fast--delayed),
+			margin-right var(--timing--fast);
 	}
 
 	select {

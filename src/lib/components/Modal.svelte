@@ -81,7 +81,7 @@
 	}
 
 	dialog[open] {
-		animation: zoom 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+		animation: zoom var(--timing--fast--bounce);
 	}
 	@keyframes zoom {
 		from {
@@ -89,17 +89,6 @@
 		}
 		to {
 			transform: scale(1);
-		}
-	}
-	dialog[open]::backdrop {
-		animation: fade 0.2s ease-out;
-	}
-	@keyframes fade {
-		from {
-			opacity: 0;
-		}
-		to {
-			opacity: 1;
 		}
 	}
 

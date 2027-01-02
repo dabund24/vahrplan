@@ -129,7 +129,7 @@
 		padding: var(--line-width) 0;
 		text-align: center;
 		align-items: stretch;
-		transition: border-radius 0.4s;
+		transition: border-radius var(--timing--fast);
 		&[aria-current="true"] {
 			border-color: var(--accent-color);
 		}

@@ -368,7 +368,6 @@
 		height: calc(1lh + 1rem + 6px);
 		background-color: var(--foreground-color);
 		border-radius: 2px;
-		transition: background-color 0.4s var(--cubic-bezier--regular);
 	}
 
 	.suggestion-icon--input::after {

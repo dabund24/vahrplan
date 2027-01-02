@@ -174,7 +174,7 @@
 			var(--foreground-color--transparent)
 		);
 		translate: -50% 0;
-		transition: width 0.2s ease-out;
+		transition: width var(--timing--fast);
 		border-left: transparent solid calc(1rem - 8px);
 		border-right: transparent solid calc(1rem - 8px);
 		background-clip: padding-box;
@@ -195,7 +195,7 @@
 		border-radius: var(--border-radius--small);
 		translate: -50% -50%;
 		top: 50%;
-		transition: height 0.2s ease-out;
+		transition: height var(--timing--fast);
 	}
 
 	.divider:active,

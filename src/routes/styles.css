@@ -50,6 +50,14 @@
 	--border--very-transparant: var(--line-width) solid var(--foreground-color--very-transparent);
 	--cubic-bezier--regular: cubic-bezier(0.22, 0.61, 0.36, 1);
 	--cubic-bezier--bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--timing--fast: 0.4s var(--cubic-bezier--regular) -0.2s;
+	--timing--fast--delayed: 0.4s var(--cubic-bezier--regular) -0.1s;
+	--timing--fast--bounce: 0.2s var(--cubic-bezier--bounce);
+	@media (prefers-reduced-motion: reduce) {
+		--timing--fast: 0s;
+		--timing--fast--delayed: 0s;
+		--timing--fast--bounce: 0s;
+	}
 
 	accent-color: var(--accent-color);
 	color-scheme: light dark;
@@ -574,6 +582,9 @@ h2 {
 		animation: skeleton-loading 0.5s linear infinite alternate;
 		user-select: none;
 		-webkit-user-select: none;
+		@media (prefers-reduced-motion: reduce) {
+			animation: none;
+		}
 	}
 	.skeleton-text {
 		border-radius: 50vh;
@@ -596,7 +607,7 @@ h2 {
 
 @keyframes zoom {
 	from {
-		transform: scale(0.8);
+		transform: scale(0.9);
 	}
 	to {
 		transform: scale(1);

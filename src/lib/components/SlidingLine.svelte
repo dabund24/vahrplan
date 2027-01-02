@@ -33,13 +33,13 @@
 			calc(var(--position) - var(--line-length) / 2);
 		height: var(--line-width);
 		transition:
-			margin-left 0.4s var(--cubic-bezier--regular),
-			margin-right 0.4s var(--cubic-bezier--regular) 0.1s;
+			margin-left var(--timing--fast),
+			margin-right var(--timing--fast--delayed);
 	}
 	.line--accent.slides-to-right {
 		transition:
-			margin-left 0.4s var(--cubic-bezier--regular) 0.1s,
-			margin-right 0.4s var(--cubic-bezier--regular);
+			margin-left var(--timing--fast--delayed),
+			margin-right var(--timing--fast);
 	}
 
 	.short {

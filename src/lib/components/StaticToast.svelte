@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { scale } from "svelte/transition";
 	import IconClose from "#lib/components/icons/IconClose.svelte";
 	import { m } from "#lib/paraglide/messages.js";
+	import { slowScale } from "#lib/transitions.ts";
 
 	type Props = {
 		isVisible?: boolean;
@@ -20,7 +20,7 @@
 </script>
 
 {#if isVisible}
-	<div transition:scale class="flex-row" role="status">
+	<div transition:slowScale class="flex-row" role="status">
 		<span> {@render text()} </span>
 		<div class="flex-row">
 			{#if buttons !== undefined}

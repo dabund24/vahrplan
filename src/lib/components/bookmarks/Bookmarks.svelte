@@ -3,11 +3,10 @@
 	import { dateDifference } from "#lib/util.ts";
 	import DiagramBookmark from "#lib/components/bookmarks/DiagramBookmark.svelte";
 	import JourneyBookmark from "#lib/components/bookmarks/JourneyBookmark.svelte";
-	import { scale } from "svelte/transition";
-	import { flip } from "svelte/animate";
 	import AccordionElement from "#lib/components/AccordionElement.svelte";
 	import IconBookmark from "#lib/components/icons/IconBookmark.svelte";
 	import { m } from "#lib/paraglide/messages.js";
+	import { slowFlip, slowScale } from "#lib/transitions.ts";
 
 	function splitBookmarksByDate<T extends "diagram" | "journey">(
 		bookmarks: Bookmarks[T],
@@ -77,7 +76,7 @@
 {#snippet bookmarks(bookmarkList: BookmarkList, bookmarkIdPrefix: string)}
 	<ol class="flex-column">
 		{#each bookmarkList as bookmark, i (bookmark.bookmark.id)}
-			<li class="flex-row" transition:scale animate:flip={{ duration: 400 }}>
+			<li class="flex-row" transition:slowScale animate:slowFlip>
 				{#if bookmark.type === "diagram"}
 					<DiagramBookmark
 						bookmark={bookmark.bookmark}

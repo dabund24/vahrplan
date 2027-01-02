@@ -57,6 +57,15 @@
 			backwards extend-loading-est;
 	}
 
+	@media (prefers-reduced-motion: reduce) {
+		.progress {
+			transition: none;
+			&::after {
+				animation: none;
+			}
+		}
+	}
+
 	@keyframes extend-loading-est {
 		from {
 			margin-left: -3rem;

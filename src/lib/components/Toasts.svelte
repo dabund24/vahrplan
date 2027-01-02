@@ -1,13 +1,12 @@
 <script lang="ts">
 	import { toasts } from "#lib/state/toastStore.ts";
-	import { flip } from "svelte/animate";
-	import { scale } from "svelte/transition";
 	import IconClose from "#lib/components/icons/IconClose.svelte";
 	import IconInfo from "#lib/components/icons/IconInfo.svelte";
 	import IconCheckmark from "#lib/components/icons/IconCheckmark.svelte";
 	import ServiceWorkerUpdates from "#lib/components/ServiceWorkerUpdates.svelte";
 	import ServerNotifications from "#lib/components/ServerNotifications.svelte";
 	import type { ServerNews } from "../server/news.server";
+	import { slowFlip, slowScale } from "#lib/transitions.ts";
 
 	type Props = {
 		news: ServerNews[];
@@ -17,7 +16,7 @@
 
 <div popover="manual" class="toasts flex-column">
 	{#each $toasts as toast (toast.id)}
-		<div class="toast" transition:scale animate:flip={{ duration: 400 }} role="alert">
+		<div class="toast" transition:slowScale animate:slowFlip role="alert">
 			<div class="flex-row">
 				{#if toast.color === "red"}
 					<IconClose />
@@ -74,6 +73,9 @@
 		width: calc(100% + 1rem);
 		translate: 0 0.5rem;
 		transition: width 3s var(--cubic-bezier--regular);
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
 	}
 
 	@starting-style {
