@@ -1,6 +1,6 @@
 <script lang="ts">
 	import IconStationLocation from "#lib/components/icons/IconStationLocation.svelte";
-	import { fade, fly } from "svelte/transition";
+	import { fly } from "svelte/transition";
 	import type { ParsedLocation } from "#lib/types.ts";
 	import IconClose from "#lib/components/icons/IconClose.svelte";
 	import IconPlus from "#lib/components/icons/IconPlus.svelte";
@@ -11,6 +11,7 @@
 	} from "#lib/state/diagramSession.svelte.ts";
 	import { getLocationRepresentative } from "../api/diagram/locationRepresentativesUtils";
 	import { m } from "#lib/paraglide/messages.js";
+	import { fastCubicOut } from "#lib/transitions.ts";
 
 	type Props = {
 		location: ParsedLocation;
@@ -48,7 +49,10 @@
 </script>
 
 {#if isPressed && !isDisplayedLocation}
-	<div class="icon-neighbor location-name" transition:fade={{ duration: 200 }}>
+	<div
+		class="icon-neighbor location-name"
+		transition:fly={{ y: 36, duration: 200, easing: fastCubicOut, opacity: 0 }}
+	>
 		{locationName}
 	</div>
 {/if}
@@ -64,7 +68,7 @@
 	<button
 		class="icon-neighbor action-button"
 		onclick={() => void removeDisplayedLocation(locationIndex)}
-		transition:fly={{ y: -36 }}
+		transition:fly={{ y: -36, duration: 200, easing: fastCubicOut }}
 		title={m.diagram_unsplit_journey()}
 	>
 		<IconClose />
@@ -72,7 +76,7 @@
 {:else if isPressed}
 	<button
 		class="icon-neighbor action-button"
-		transition:fly={{ y: -36 }}
+		transition:fly={{ y: -36, duration: 200, easing: fastCubicOut }}
 		onclick={() => void addDisplayedLocation(location, locationIndex + 1)}
 		title={m.diagram_split_journey()}
 	>
