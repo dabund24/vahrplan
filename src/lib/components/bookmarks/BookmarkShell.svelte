@@ -41,7 +41,7 @@
 			{
 				type: "function",
 				name: m.bookmarks_remove(),
-				onClick: () => removeBookmark(bookmarkType, url),
+				onClick: () => removeBookmark(bookmarkType, bookmark.id),
 				icon: iconClose,
 			},
 		];
