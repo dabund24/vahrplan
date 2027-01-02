@@ -6,9 +6,8 @@
 	import ProfileSelection from "#lib/components/profiles/ProfileSelection.svelte";
 	import { getBookmarks } from "#lib/bookmarks.svelte.ts";
 	import Warning from "#lib/components/Warning.svelte";
-	import { scale } from "svelte/transition";
-	import { flip } from "svelte/animate";
 	import { m } from "#lib/paraglide/messages.js";
+	import { slowFlip, slowScale } from "#lib/transitions.ts";
 
 	const bookmarkedProfiles = $derived(
 		getBookmarks("profile").filter(({ id }) => page.data.profileConfig.id !== id),
@@ -30,8 +29,8 @@
 			<a
 				href="/{page.data.lang}/{id}"
 				class="hoverable hoverable--visible"
-				transition:scale
-				animate:flip={{ duration: 400 }}
+				transition:slowScale
+				animate:slowFlip
 			>
 				{name}
 			</a>

@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { scale } from "svelte/transition";
-	import { flip } from "svelte/animate";
 	import type { JourneyBlock, LegBlock, ParsedTime } from "#lib/types.js";
 	import Time from "#lib/components/Time.svelte";
 	import Modal from "#lib/components/Modal.svelte";
@@ -27,6 +25,7 @@
 	import DiagramOptions from "./DiagramOptions.svelte";
 	import { page } from "$app/state";
 	import { m } from "#lib/paraglide/messages.js";
+	import { fastFlip, fastScale, slowFlip, slowScale } from "#lib/transitions.ts";
 
 	type Props = {
 		miniTabsSnippet: Snippet;
@@ -106,7 +105,7 @@
 				)}
 				class="hoverable hoverable--accent"
 				title={m.diagram_view_journey()}
-				transition:scale
+				transition:fastScale
 			>
 				{m.journey()}
 				<IconRightArrow />
@@ -122,8 +121,8 @@
 			<div
 				class="summary-element flex-column"
 				class:station--selected={journeyInfo[i].legs.length > 0}
-				transition:scale
-				animate:flip={{ duration: 400 }}
+				transition:slowScale
+				animate:slowFlip
 			>
 				<strong class="station-name limit-lines"
 					>{location.value.type === "currentLocation"
@@ -143,11 +142,7 @@
 					<div class="visuals--selected">
 						<div class="intermediate-stations flex-row">
 							{#each journeyInfo[i]?.legs.slice(1) ?? [] as leg (leg.departureData.location.id)}
-								<div
-									class="station-icon-container"
-									transition:scale
-									animate:flip={{ duration: 400 }}
-								>
+								<div class="station-icon-container" in:fastScale animate:fastFlip>
 									<SummaryStationIcon
 										location={leg.departureData.location}
 										locationIndex={i}
@@ -159,11 +154,7 @@
 						</div>
 						<div class="lines flex-row">
 							{#each journeyInfo[i]?.legs ?? [] as leg (leg.blockKey)}
-								<div
-									class="leg-container flex-row"
-									in:scale
-									animate:flip={{ duration: 400 }}
-								>
+								<div class="leg-container flex-row" in:fastScale animate:fastFlip>
 									<TrainProgressIndicator
 										orientation="horizontal"
 										product={leg.product}

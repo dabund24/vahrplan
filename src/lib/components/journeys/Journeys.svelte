@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { flip } from "svelte/animate";
-	import { scale } from "svelte/transition";
 	import LegRegular from "#lib/components/journeys/LegRegular.svelte";
 	import Filler from "#lib/components/journeys/Filler.svelte";
 	import Location from "#lib/components/journeys/Location.svelte";
@@ -9,6 +7,7 @@
 	import Warning from "#lib/components/Warning.svelte";
 	import type { DisplayedJourney, SelectedData } from "#lib/state/diagramSession.svelte.ts";
 	import { m } from "#lib/paraglide/messages.js";
+	import { fastFlip, fastScale } from "#lib/transitions.ts";
 
 	type Props = {
 		displayedJourney: DisplayedJourney;
@@ -42,7 +41,7 @@
 		<Warning>{m.journey_none_selected_split_view()}</Warning>
 	{/if}
 	{#each displayedJourney.blocks as subJourney (subJourney.key)}
-		<div in:scale animate:flip={{ duration: 400 }}>
+		<div in:fastScale animate:fastFlip>
 			{#each subJourney.value as block, i (i)}
 				{#if block.type === "leg"}
 					<LegRegular {block} {isCompact} />
