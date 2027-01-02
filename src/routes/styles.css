@@ -599,7 +599,7 @@ h2 {
 
 @keyframes zoom {
 	from {
-		transform: scale(0.8);
+		transform: scale(0.9);
 	}
 	to {
 		transform: scale(1);
