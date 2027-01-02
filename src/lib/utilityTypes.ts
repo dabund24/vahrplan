@@ -19,6 +19,11 @@ export type AssertIncludesAll<T extends readonly unknown[], U> = [U] extends [T[
 	? T
 	: never;
 
+export type ParamsExceptLast<T extends (..._: never[]) => unknown> =
+	Parameters<T> extends [_: infer Head, ..._: infer Tail]
+		? [Head, ...ParamsExceptLast<(..._: Tail) => unknown>]
+		: [];
+
 export type EmptyRecord = Record<string | number | symbol, never>;
 
 export type MaybePromise<T> = T | Promise<T>;
