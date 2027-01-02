@@ -73,6 +73,9 @@
 		width: calc(100% + 1rem);
 		translate: 0 0.5rem;
 		transition: width 3s var(--cubic-bezier--regular);
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
 	}
 
 	@starting-style {

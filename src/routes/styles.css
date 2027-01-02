@@ -53,6 +53,11 @@
 	--timing--fast: 0.4s var(--cubic-bezier--regular) -0.2s;
 	--timing--fast--delayed: 0.4s var(--cubic-bezier--regular) -0.1s;
 	--timing--fast--bounce: 0.2s var(--cubic-bezier--bounce);
+	@media (prefers-reduced-motion: reduce) {
+		--timing--fast: 0s;
+		--timing--fast--delayed: 0s;
+		--timing--fast--bounce: 0s;
+	}
 
 	accent-color: var(--accent-color);
 	color-scheme: light dark;
@@ -577,6 +582,9 @@ h2 {
 		animation: skeleton-loading 0.5s linear infinite alternate;
 		user-select: none;
 		-webkit-user-select: none;
+		@media (prefers-reduced-motion: reduce) {
+			animation: none;
+		}
 	}
 	.skeleton-text {
 		border-radius: 50vh;
