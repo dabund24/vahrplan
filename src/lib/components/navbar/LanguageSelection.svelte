@@ -50,7 +50,7 @@
 	[popover]:popover-open {
 		display: flex;
 		flex-direction: column;
-		animation: zoom 0.2s var(--cubic-bezier--bounce);
+		animation: zoom var(--timing--fast--bounce);
 	}
 
 	a {
